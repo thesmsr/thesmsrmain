@@ -460,10 +460,18 @@ function LoginPage({ session }) {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   useEffect(() => {
-    if (session?.user) {
+    if (session?.user && !busy) {
       window.location.hash = "#/dashboard";
     }
-  }, [session]);
+  }, [session, busy]);
+
+  useEffect(() => {
+    const storedError = sessionStorage.getItem("smsr_auth_error");
+    if (storedError) {
+      setStatus(storedError);
+      sessionStorage.removeItem("smsr_auth_error");
+    }
+  }, []);
 
   useEffect(() => {
     const handleHash = () => {
@@ -493,6 +501,7 @@ function LoginPage({ session }) {
     setBusy(true);
     const target = (selected === "Admin" || isSuperAdminEmail(email)) ? "admin" : "dashboard";
     localStorage.setItem("smsr_auth_target", target);
+    localStorage.setItem("smsr_selected_portal", selected || "Member");
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -533,12 +542,73 @@ function LoginPage({ session }) {
     if (!cleanOtp) return setStatus("Enter the verification code received by email.");
     setBusy(true);
     setStatus("");
-    const { error } = await verifyEmailOtp(supabase, cleanEmail, cleanOtp);
+
+    const { data: authData, error } = await verifyEmailOtp(supabase, cleanEmail, cleanOtp);
     if (error) {
       setStatus(getAuthErrorMessage(error));
       setBusy(false);
       return;
     }
+
+    const authUser = authData?.user || (await supabase.auth.getUser()).data?.user;
+    if (!authUser) {
+      setStatus("Could not retrieve user session.");
+      setBusy(false);
+      return;
+    }
+
+    // Portal restriction enforcement
+    const isSuper = isSuperAdminEmail(cleanEmail);
+
+    if (selected === "Admin") {
+      if (!isSuper) {
+        const { data: prof } = await supabase.from("profiles").select("role, category").eq("id", authUser.id).maybeSingle();
+        if (prof?.role !== "admin") {
+          await supabase.auth.signOut();
+          const cat = prof?.category || "user";
+          setStatus(`Access restricted: This account is registered as ${cat} and does not have administrator privileges.`);
+          setBusy(false);
+          return;
+        }
+      }
+    } else {
+      // selected is "Student", "Faculty", or "Member"
+      const [{ data: prof }, { data: app }] = await Promise.all([
+        supabase.from("profiles").select("role, category, status").eq("id", authUser.id).maybeSingle(),
+        supabase.from("membership_applications").select("category, status").eq("user_id", authUser.id).order("created_at", { ascending: false }).limit(1).maybeSingle()
+      ]);
+
+      let registeredCategory = prof?.category || app?.category;
+      if (!registeredCategory && cleanEmail) {
+        const { data: emailApp } = await supabase
+          .from("membership_applications")
+          .select("category, status")
+          .ilike("email", cleanEmail)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (emailApp?.category) registeredCategory = emailApp.category;
+      }
+      if (!registeredCategory && authUser.user_metadata?.category) {
+        registeredCategory = authUser.user_metadata.category;
+      }
+
+      if (registeredCategory) {
+        const norm = s => String(s || "").trim().toLowerCase();
+        if (norm(registeredCategory) !== norm(selected)) {
+          await supabase.auth.signOut();
+          setStatus(`Access restricted: This account is registered as "${registeredCategory}". You can only log in through the "${registeredCategory}" portal.`);
+          setBusy(false);
+          return;
+        }
+      } else if (!isSuper && prof?.role !== "admin") {
+        await supabase.auth.signOut();
+        setStatus(`No registration found for this email. Please complete the registration form to join as a ${selected}.`);
+        setBusy(false);
+        return;
+      }
+    }
+
     setStatus("Login successful!");
     setBusy(false);
     const dest = (selected === "Admin" || isSuperAdminEmail(cleanEmail)) ? "#/admin" : "#/dashboard";

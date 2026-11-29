@@ -93,6 +93,68 @@ export default function App() {
       window.scrollTo(0, 0);
     };
 
+    const validateAndRedirect = async (sessionUser, target) => {
+      const selectedPortal = localStorage.getItem("smsr_selected_portal");
+      localStorage.removeItem("smsr_selected_portal");
+
+      if (selectedPortal && sessionUser) {
+        const email = (sessionUser.email || "").toLowerCase();
+        const isSuper = isSuperAdminEmail(email);
+
+        if (selectedPortal === "Admin") {
+          if (!isSuper) {
+            const { data: prof } = await supabase.from("profiles").select("role, category").eq("id", sessionUser.id).maybeSingle();
+            if (prof?.role !== "admin") {
+              await supabase.auth.signOut();
+              sessionStorage.setItem("smsr_auth_error", `Access restricted: This account is registered as ${prof?.category || "user"} and does not have administrator privileges.`);
+              localStorage.removeItem(AUTH_TARGET_KEY);
+              window.history.replaceState(null, "", window.location.pathname + "#/membership?role=Admin");
+              setPage("membership");
+              setActiveSection("#/membership");
+              return;
+            }
+          }
+        } else {
+          const [{ data: prof }, { data: app }] = await Promise.all([
+            supabase.from("profiles").select("category, role").eq("id", sessionUser.id).maybeSingle(),
+            supabase.from("membership_applications").select("category").eq("user_id", sessionUser.id).order("created_at", { ascending: false }).limit(1).maybeSingle()
+          ]);
+
+          let regCat = prof?.category || app?.category;
+          if (!regCat && email) {
+            const { data: eApp } = await supabase.from("membership_applications").select("category").ilike("email", email).order("created_at", { ascending: false }).limit(1).maybeSingle();
+            if (eApp?.category) regCat = eApp.category;
+          }
+          if (!regCat && sessionUser.user_metadata?.category) {
+            regCat = sessionUser.user_metadata.category;
+          }
+
+          if (regCat) {
+            const norm = s => String(s || "").trim().toLowerCase();
+            if (norm(regCat) !== norm(selectedPortal)) {
+              await supabase.auth.signOut();
+              sessionStorage.setItem("smsr_auth_error", `Access restricted: This account is registered as "${regCat}". You can only log in through the "${regCat}" portal.`);
+              localStorage.removeItem(AUTH_TARGET_KEY);
+              window.history.replaceState(null, "", window.location.pathname + `#/membership?role=${regCat}`);
+              setPage("membership");
+              setActiveSection("#/membership");
+              return;
+            }
+          } else if (!isSuper && prof?.role !== "admin") {
+            await supabase.auth.signOut();
+            sessionStorage.setItem("smsr_auth_error", `No membership registration found for this email. Please complete the registration form to join as a ${selectedPortal}.`);
+            localStorage.removeItem(AUTH_TARGET_KEY);
+            window.history.replaceState(null, "", window.location.pathname + `#/membership?role=${selectedPortal}&mode=register`);
+            setPage("membership");
+            setActiveSection("#/membership");
+            return;
+          }
+        }
+      }
+
+      finishAuthRedirect(target);
+    };
+
     supabase.auth.getSession().then(({ data }) => {
       if (!data?.session) return;
       setSession(data.session);
@@ -100,9 +162,9 @@ export default function App() {
       const defaultTarget = isSuperAdminEmail(email) ? "admin" : "dashboard";
       const target = getAuthTarget();
       if (target) {
-        finishAuthRedirect(target);
+        validateAndRedirect(data.session.user, target);
       } else if (window.location.hash.includes("access_token=") || window.location.search.includes("code=")) {
-        finishAuthRedirect(defaultTarget);
+        validateAndRedirect(data.session.user, defaultTarget);
       }
     });
 
@@ -111,7 +173,7 @@ export default function App() {
       if (event === "SIGNED_IN" && newSession) {
         const email = newSession.user?.email?.toLowerCase();
         const defaultTarget = isSuperAdminEmail(email) ? "admin" : "dashboard";
-        finishAuthRedirect(getAuthTarget() || defaultTarget);
+        validateAndRedirect(newSession.user, getAuthTarget() || defaultTarget);
       }
     });
 

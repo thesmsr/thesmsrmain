@@ -238,6 +238,19 @@ function AdminLogin({ onAuthenticated }) {
       setBusy(false);
       return;
     }
+
+    const isSuper = isSuperAdminEmail(cleanEmail);
+    if (!isSuper) {
+      const { data: prof } = await supabase.from("profiles").select("role, category").eq("id", data.session?.user?.id).maybeSingle();
+      if (prof?.role !== "admin") {
+        await supabase.auth.signOut();
+        const cat = prof?.category || "regular member";
+        setStatus(`Access restricted: This account is registered as ${cat} and does not have administrator privileges. Please log in through the ${cat} portal.`);
+        setBusy(false);
+        return;
+      }
+    }
+
     onAuthenticated(data.session);
   };
 
