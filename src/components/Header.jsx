@@ -83,7 +83,7 @@ export default function Header({ open, setOpen, activeSection, onSelectSection, 
         setOpen(false);
         if (onSelectSection) onSelectSection("#home");
       }
-    }, h("img", { src: "/logo.png", alt: "The Society of Mathematical Sciences and Research" })),
+    }, h("img", { src: "/logo.png", alt: "The SMSR" })),
     h("nav", { className: open ? "open" : "", id: "nav" },
       navItems.map(item => {
         const isActive = activeSection === item.href;

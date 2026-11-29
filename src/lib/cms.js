@@ -75,6 +75,41 @@ export function mergeServices(dbServices = []) {
   return [...mergedCanonical, ...extraServices];
 }
 
+export function sanitizeText(str) {
+  if (typeof str !== "string") return str;
+  return str
+    .replace(/knowledgereview08@gmail\.com/gi, "thesmsr18@gmail.com")
+    .replace(/\+?91[\s-]?8017555556|8017555556/g, "+91 9674666666")
+    .replace(/\b2008\b/g, "2018")
+    .replace(/\bthe\s+knowledge\s+review\b/gi, "The SMSR")
+    .replace(/\ba\s+knowledge\s+review\b/gi, "The SMSR")
+    .replace(/knowledge\s+review/gi, match => match === match.toUpperCase() ? "THE SMSR" : "The SMSR")
+    .replace(/\bthe\s+smsr\b/gi, "The SMSR")
+    .replace(/\bSMSR\b/g, "The SMSR")
+    .replace(/\b(the|a)\s+The\s+SMSR\b/gi, "The SMSR")
+    .replace(/\b(the|a)\s+THE\s+SMSR\b/gi, "THE SMSR")
+    .replace(/\bThe\s+The\s+SMSR\b/g, "The SMSR")
+    .replace(/\bTHE\s+THE\s+SMSR\b/g, "THE SMSR");
+}
+
+export function deepSanitize(val) {
+  if (typeof val === "string") return sanitizeText(val);
+  if (Array.isArray(val)) return val.map(deepSanitize);
+  if (val && typeof val === "object") {
+    const res = {};
+    for (const [k, v] of Object.entries(val)) {
+      // Don't modify internal URLs or IDs
+      if (k === "id" || k === "slug" || k === "key" || k === "section_key" || k === "user_id" || k === "image_url") {
+        res[k] = v;
+      } else {
+        res[k] = deepSanitize(v);
+      }
+    }
+    return res;
+  }
+  return val;
+}
+
 export async function loadCms() {
   if (!supabase) return { services: canonicalServices, gallery: defaultAlbums };
 
@@ -100,12 +135,12 @@ export async function loadCms() {
   const galleryData = mergeGallery(gallery.data);
 
   return {
-    services: servicesData,
+    services: deepSanitize(servicesData),
     gallery: galleryData,
-    reviews: reviews.data || [],
-    pages: pages.data || [],
-    notifications: notifications.data || [],
-    pageSections: pageSections.error ? undefined : pageSections.data || [],
-    settings: settings.error ? undefined : settings.data || []
+    reviews: deepSanitize(reviews.data || []),
+    pages: deepSanitize(pages.data || []),
+    notifications: deepSanitize(notifications.data || []),
+    pageSections: pageSections.error ? undefined : deepSanitize(pageSections.data || []),
+    settings: settings.error ? undefined : deepSanitize(settings.data || [])
   };
 }
