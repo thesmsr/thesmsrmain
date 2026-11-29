@@ -42,11 +42,11 @@ export default function Header({ open, setOpen, activeSection, onSelectSection, 
     { href: "#/notifications", label: "Notifications" },
     { href: "#/reviews", label: "Reviews" },
     { href: "#/gallery", label: "Gallery" },
-    { href: "#/donate", label: "Donate" },
     { href: "#/contact", label: "Contact" }
   ];
 
-  let navItems = menuItems.length ? menuItems.map(item => ({ href: item.href, label: item.label })) : [...defaultNavItems];
+  let navItems = (menuItems.length ? menuItems.map(item => ({ href: item.href, label: item.label })) : [...defaultNavItems])
+    .filter(item => item.label?.toLowerCase() !== "donate" && item.href !== "#/donate");
   if (session?.user) {
     navItems = navItems.filter(item => !(item.label.toLowerCase() === "login" || item.href === "#/membership"));
     if (isAdmin) {

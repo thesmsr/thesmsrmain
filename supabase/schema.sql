@@ -405,7 +405,8 @@ values
   ('mock_test', 'Mock Test', 'Practise under exam conditions before the real thing.', 9),
   ('intelligence_test', 'Intelligence Test', 'A structured assessment of cognitive ability and learning style.', 10),
   ('research_guidance', 'Research Guidance', 'One-to-one mentoring for your research project from start to finish.', 11),
-  ('research_collaboration', 'Research Collaboration', 'Cross-institutional partnerships and collaborative academic initiatives.', 12)
+  ('research_collaboration', 'Research Collaboration', 'Cross-institutional partnerships and collaborative academic initiatives.', 12),
+  ('donation', 'Donation', 'Support underprivileged students and educational experiments with tax-exempt contributions (80G/12A).', 13)
 on conflict (slug) do update set
   title = excluded.title,
   summary = excluded.summary,
@@ -648,8 +649,7 @@ values
   ('Notifications', '#/notifications', 3),
   ('Reviews', '#/reviews', 4),
   ('Gallery', '#/gallery', 5),
-  ('Donate', '#/donate', 6),
-  ('Contact', '#/contact', 7)
+  ('Contact', '#/contact', 6)
 on conflict do nothing;
 
 alter table public.menu_items enable row level security;

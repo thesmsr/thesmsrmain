@@ -345,6 +345,10 @@ function DonatePage({ content, sections }) {
           )
         )
       )
+    ),
+
+    h("div", { className: "service-page-actions wrap", style: { marginTop: "20px", marginBottom: "28px", display: "flex", gap: "12px", justifyContent: "center" } },
+      h("a", { className: "btn alt", href: "#/services" }, "← Back to all services")
     )
   );
 }
@@ -1051,6 +1055,10 @@ function RefundPolicyPage() {
           )
         )
       )
+    ),
+
+    h("div", { className: "service-page-actions wrap", style: { marginTop: "20px", marginBottom: "28px", display: "flex", gap: "12px", justifyContent: "center" } },
+      h("a", { className: "btn alt", href: "#/services" }, "← Back to all services")
     )
   );
 }
@@ -1077,6 +1085,12 @@ export default function LocalPage({ page, cms = {}, session }) {
   const sectionsFor = slug => pageSections?.filter(section => section.page_slug === slug);
   if (page.startsWith("service/")) {
     const slug = page.slice("service/".length);
+    if (slug === "donation" || slug === "donate") {
+      return h(DonatePage, {
+        content: cms.pages?.find(pageItem => pageItem.slug === "donate") || cms.services?.find(s => s.slug === "donation"),
+        sections: sectionsFor("donate") || sectionsFor("donation")
+      });
+    }
     return h(ServicePage, {
       slug,
       content: cms.services?.find(service => service.slug === slug),

@@ -135,6 +135,25 @@ const serviceDetails = {
       ["Joint publications & grants", "Facilitating co-authored papers in peer-reviewed journals, collaborative grant applications and book projects."],
       ["Academic exchange network", "Enabling faculty and scholar exchange programmes, shared lab resources and joint conference hosting."]
     ]
+  },
+  "donation": {
+    title: "Donation",
+    intro: "“KNOWLEDGE REVIEW” is a non-profit Public Charitable Trust situated in Kolkata. Main aim of the organization is to help impecunious talents. Your little contribution can fortify their backbone and they can pursue their educational dreams without hindrance.",
+    sections: [
+      [
+        "Tier 1: Up to Rs. 2000/-",
+        "Accepted modes: cash / cheque / DD / online transfer."
+      ],
+      [
+        "Tier 2: Above Rs. 2000/-",
+        "Accepted modes: cheque / DD / online transfer."
+      ],
+      [
+        "Tax Exemption (80G & 12A)",
+        "Contributions made to Knowledge Review are eligible for tax exemption under sections 80G and 12A of the Income Tax Act."
+      ]
+    ],
+    callout: "Together we can make a difference. Contributions are eligible for tax deduction under Section 80G."
   }
 };
 

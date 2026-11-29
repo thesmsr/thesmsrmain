@@ -756,8 +756,8 @@ function AdminServicesManager() {
   };
 
   const syncOfficialServices = async () => {
-    if (!window.confirm("Sync all 12 official services with official chronology to database? This will update the 12 services and remove deprecated items.")) return;
-    setStatus("Syncing 12 official services to database...");
+    if (!window.confirm("Sync official services with official chronology to database? This will update the official services and remove deprecated items.")) return;
+    setStatus("Syncing official services to database...");
     try {
       for (const item of canonicalServices) {
         await supabase.from("services").upsert({
@@ -772,7 +772,7 @@ function AdminServicesManager() {
       for (const slug of ["coaching_institute", "career-counseling", "teachers_bureau", "training_placement"]) {
         await supabase.from("services").delete().eq("slug", slug);
       }
-      setStatus("Official 12 services synchronized successfully!");
+      setStatus("Official services synchronized successfully!");
       load();
     } catch (err) {
       setStatus(`Sync error: ${err.message}`);

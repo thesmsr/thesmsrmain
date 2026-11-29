@@ -17,6 +17,7 @@ export default function ServiceIcon3D({ index, slug = "", title = "", size = 32 
   else if (norm.includes("intelligence")) iconCase = 5;
   else if (norm.includes("guidance")) iconCase = 4;
   else if (norm.includes("collab")) iconCase = 8;
+  else if (norm.includes("donat")) iconCase = 12;
 
   switch (iconCase) {
     case 0:
@@ -383,6 +384,44 @@ export default function ServiceIcon3D({ index, slug = "", title = "", size = 32 
           h("circle", { cx: "24", cy: "27", r: "2", fill: "#DC2626" }),
           // Glass shine
           h("path", { d: "M15 22C18 17 30 17 33 22", stroke: "#FFFFFF", strokeWidth: "1.5", strokeLinecap: "round", opacity: "0.6" })
+        )
+      );
+
+    case 12:
+      // Donation: 3D Heart with caring hands & golden contribution shine
+      return h("svg", { width: size, height: size, viewBox: "0 0 48 48", fill: "none", "aria-hidden": "true" },
+        h("defs", null,
+          h("linearGradient", { id: "ic12-hrt", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#FB7185" }),
+            h("stop", { offset: "50%", stopColor: "#E11D48" }),
+            h("stop", { offset: "100%", stopColor: "#9F1239" })),
+          h("linearGradient", { id: "ic12-hrt-hlt", x1: "0%", y1: "0%", x2: "0%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#FFFFFF", stopOpacity: "0.8" }),
+            h("stop", { offset: "100%", stopColor: "#FB7185", stopOpacity: "0" })),
+          h("linearGradient", { id: "ic12-hnd", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#93C5FD" }),
+            h("stop", { offset: "100%", stopColor: "#2563EB" })),
+          h("linearGradient", { id: "ic12-gld", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#FDE047" }),
+            h("stop", { offset: "100%", stopColor: "#D97706" })),
+          h("filter", { id: "ic12-sh" },
+            h("feDropShadow", { dx: "0", dy: "3", stdDeviation: "2.5", floodColor: "#000", floodOpacity: "0.35" }))
+        ),
+        h("g", { filter: "url(#ic12-sh)" },
+          // Supporting caring hands / wings at base
+          h("path", { d: "M7 32C11 28 17 29 23 34C18 39 12 39 7 35L7 32Z", fill: "url(#ic12-hnd)", opacity: "0.9" }),
+          h("path", { d: "M41 32C37 28 31 29 25 34C30 39 36 39 41 35L41 32Z", fill: "url(#ic12-hnd)", opacity: "0.9" }),
+          h("path", { d: "M14 36C19 39 29 39 34 36C29 42 19 42 14 36Z", fill: "#1D4ED8" }),
+          // 3D Heart in center
+          h("path", { d: "M24 14C20.5 7 11 8 11 17.5C11 25.5 20 31 24 35C28 31 37 25.5 37 17.5C37 8 27.5 7 24 14Z", fill: "url(#ic12-hrt)" }),
+          // Heart depth / bevel shadow on right lobe
+          h("path", { d: "M24 14C27.5 7 37 8 37 17.5C37 25.5 28 31 24 35C26 31 34 25.5 34 18C34 10 26 9.5 24 14Z", fill: "#881337", opacity: "0.45" }),
+          // Specular highlights on left lobe
+          h("path", { d: "M14 17C14 11 20 10.5 22.5 14C20 12 15 13 15 18Z", fill: "url(#ic12-hrt-hlt)" }),
+          // Floating golden contribution spark / coin
+          h("circle", { cx: "34", cy: "10", r: "4.5", fill: "url(#ic12-gld)" }),
+          h("circle", { cx: "34", cy: "10", r: "3.2", stroke: "#FFF", strokeWidth: "0.8", strokeOpacity: "0.7", fill: "none" }),
+          h("path", { d: "M34 8V12M32 10H36", stroke: "#FFFFFF", strokeWidth: "1.2", strokeLinecap: "round" })
         )
       );
 

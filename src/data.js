@@ -72,6 +72,12 @@ export const canonicalServices = [
     title: "Research Collaboration",
     summary: "Cross-institutional partnerships and collaborative academic initiatives.",
     sort_order: 12
+  },
+  {
+    slug: "donation",
+    title: "Donation",
+    summary: "Support underprivileged students and educational experiments with tax-exempt contributions (80G/12A).",
+    sort_order: 13
   }
 ];
 
