@@ -84,6 +84,7 @@ export default function App() {
 
     const finishAuthRedirect = target => {
       localStorage.removeItem(AUTH_TARGET_KEY);
+      localStorage.removeItem("smsr_selected_portal");
       const nextHash = "#/" + target;
       if (window.location.hash !== nextHash || window.location.search) {
         window.history.replaceState(null, "", window.location.pathname + nextHash);
@@ -163,20 +164,40 @@ export default function App() {
       setSession(data.session);
       const email = data.session.user?.email?.toLowerCase();
       const defaultTarget = isSuperAdminEmail(email) ? "admin" : "dashboard";
-      const target = getAuthTarget();
-      if (target) {
-        validateAndRedirect(data.session.user, target);
-      } else if (window.location.hash.includes("access_token=") || window.location.search.includes("code=")) {
-        validateAndRedirect(data.session.user, defaultTarget);
+      const isOAuth = window.location.hash.includes("access_token=") || window.location.search.includes("code=") || new URLSearchParams(window.location.search).has("auth_target");
+      const currentRoute = getRoute();
+      const isAtLoginPage = currentRoute === "membership" || window.location.hash.startsWith("#/membership");
+
+      if (isOAuth || (isAtLoginPage && localStorage.getItem("smsr_selected_portal"))) {
+        validateAndRedirect(data.session.user, getAuthTarget() || defaultTarget);
+      } else {
+        localStorage.removeItem(AUTH_TARGET_KEY);
+        localStorage.removeItem("smsr_selected_portal");
+        if (new URLSearchParams(window.location.search).has("auth_target")) {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("auth_target");
+          window.history.replaceState(null, "", url.pathname + (url.search ? url.search : "") + url.hash);
+        }
       }
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, newSession) => {
       setSession(newSession);
       if (event === "SIGNED_IN" && newSession) {
-        const email = newSession.user?.email?.toLowerCase();
-        const defaultTarget = isSuperAdminEmail(email) ? "admin" : "dashboard";
-        validateAndRedirect(newSession.user, getAuthTarget() || defaultTarget);
+        const isOAuth = window.location.hash.includes("access_token=") || window.location.search.includes("code=") || new URLSearchParams(window.location.search).has("auth_target");
+        const currentRoute = getRoute();
+        const isAtLoginPage = currentRoute === "membership" || window.location.hash.startsWith("#/membership");
+
+        // Only redirect if explicitly completing OAuth or actively logging in from the login page
+        if (isOAuth || (isAtLoginPage && (getAuthTarget() || localStorage.getItem("smsr_selected_portal")))) {
+          const email = newSession.user?.email?.toLowerCase();
+          const defaultTarget = isSuperAdminEmail(email) ? "admin" : "dashboard";
+          validateAndRedirect(newSession.user, getAuthTarget() || defaultTarget);
+        } else {
+          // User is navigating or viewing another page: never redirect them away
+          localStorage.removeItem(AUTH_TARGET_KEY);
+          localStorage.removeItem("smsr_selected_portal");
+        }
       }
     });
 
