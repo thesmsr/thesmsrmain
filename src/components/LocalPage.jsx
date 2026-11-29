@@ -461,9 +461,24 @@ function LoginPage({ session }) {
   const [sent, setSent] = useState(false);
   useEffect(() => {
     if (session?.user && !busy) {
-      window.location.hash = "#/dashboard";
+      const email = session.user.email?.toLowerCase();
+      if (selected === "Admin" || isSuperAdminEmail(email)) {
+        window.location.hash = "#/admin";
+        return;
+      }
+      if (supabase) {
+        supabase.from("profiles").select("role").eq("id", session.user.id).maybeSingle().then(({ data }) => {
+          if (data?.role === "admin" || selected === "Admin") {
+            window.location.hash = "#/admin";
+          } else {
+            window.location.hash = "#/dashboard";
+          }
+        });
+      } else {
+        window.location.hash = "#/dashboard";
+      }
     }
-  }, [session, busy]);
+  }, [session, busy, selected]);
 
   useEffect(() => {
     const storedError = sessionStorage.getItem("smsr_auth_error");
@@ -846,7 +861,7 @@ function AccountPage({ cms = {}, session: appSession }) {
         return;
       }
       const [{ data: profileData, error: profileError }, { data: applicationData, error: applicationError }] = await Promise.all([
-        supabase.from("profiles").select("email, full_name, category, status, phone, whatsapp, affiliation, address, created_at").eq("id", currentUser.id).maybeSingle(),
+        supabase.from("profiles").select("email, full_name, category, role, status, phone, whatsapp, affiliation, address, created_at").eq("id", currentUser.id).maybeSingle(),
         supabase.from("membership_applications").select("id, category, status, created_at, admin_note").eq("user_id", currentUser.id).order("created_at", { ascending: false }).limit(1).maybeSingle()
       ]);
       if (!mounted) return;
@@ -860,6 +875,10 @@ function AccountPage({ cms = {}, session: appSession }) {
       }
       setProfile(profileData);
       setApplication(applicationData);
+      if (profileData?.role === "admin" || isSuperAdminEmail(currentUser.email)) {
+        window.location.hash = "#/admin";
+        return;
+      }
     };
     load();
     return () => { mounted = false; };

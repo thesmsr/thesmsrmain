@@ -14,7 +14,26 @@ export default function Header({ open, setOpen, activeSection, onSelectSection, 
     load();
   }, []);
 
-  const isAdmin = isSuperAdminEmail(session?.user?.email);
+  const [isAdmin, setIsAdmin] = useState(() => isSuperAdminEmail(session?.user?.email));
+
+  useEffect(() => {
+    let mounted = true;
+    const email = session?.user?.email?.toLowerCase();
+    if (isSuperAdminEmail(email)) {
+      setIsAdmin(true);
+      return;
+    }
+    if (!session?.user?.id || !supabase) {
+      setIsAdmin(false);
+      return;
+    }
+    supabase.from("profiles").select("role").eq("id", session.user.id).maybeSingle().then(({ data }) => {
+      if (mounted) {
+        setIsAdmin(data?.role === "admin");
+      }
+    });
+    return () => { mounted = false; };
+  }, [session]);
 
   const defaultNavItems = [
     { href: "#/home", label: "Home" },

@@ -152,6 +152,9 @@ export default function App() {
         }
       }
 
+      if (selectedPortal === "Admin") {
+        target = "admin";
+      }
       finishAuthRedirect(target);
     };
 
@@ -181,11 +184,24 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    // For super admin, route #/dashboard directly to #/admin so the editable sections are always accessible
-    if (page === "dashboard" && isSuperAdminEmail(session?.user?.email)) {
-      setPage("admin");
-      setActiveSection("#/admin");
-      window.history.replaceState(null, "", window.location.pathname + "#/admin");
+    // For admin, route #/dashboard directly to #/admin so the control center is always accessible
+    if (page === "dashboard" && session?.user) {
+      const email = session.user.email?.toLowerCase();
+      if (isSuperAdminEmail(email)) {
+        setPage("admin");
+        setActiveSection("#/admin");
+        window.history.replaceState(null, "", window.location.pathname + "#/admin");
+        return;
+      }
+      if (supabase) {
+        supabase.from("profiles").select("role").eq("id", session.user.id).maybeSingle().then(({ data }) => {
+          if (data?.role === "admin") {
+            setPage("admin");
+            setActiveSection("#/admin");
+            window.history.replaceState(null, "", window.location.pathname + "#/admin");
+          }
+        });
+      }
     }
   }, [page, session]);
 
