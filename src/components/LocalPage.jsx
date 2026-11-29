@@ -1091,10 +1091,14 @@ export default function LocalPage({ page, cms = {}, session }) {
         sections: sectionsFor("donate") || sectionsFor("donation")
       });
     }
+    if (slug === "membership") {
+      return h(LoginPage, { session });
+    }
+    const targetSlug = (slug === "iq_test") ? "intelligence_test" : slug;
     return h(ServicePage, {
-      slug,
-      content: cms.services?.find(service => service.slug === slug),
-      sections: sectionsFor(slug),
+      slug: targetSlug,
+      content: cms.services?.find(service => service.slug === slug || service.slug === targetSlug),
+      sections: sectionsFor(targetSlug) || sectionsFor(slug),
       cmsAvailable: Array.isArray(cms.services),
       session
     });

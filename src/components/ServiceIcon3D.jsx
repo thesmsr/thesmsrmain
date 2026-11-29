@@ -7,17 +7,21 @@ export default function ServiceIcon3D({ index, slug = "", title = "", size = 32 
   let iconCase = index;
   if (norm.includes("award")) iconCase = 6;
   else if (norm.includes("merit") || norm.includes("scholarship")) iconCase = 3;
+  else if (norm.includes("member")) iconCase = 13;
+  else if (norm.includes("donat")) iconCase = 12;
   else if (norm.includes("journal")) iconCase = 0;
   else if (norm.includes("book")) iconCase = 1;
   else if (norm.includes("conference")) iconCase = 2;
-  else if (norm.includes("faculty")) iconCase = 7;
-  else if (norm.includes("seminar") || norm.includes("webinar")) iconCase = 11;
+  else if (norm.includes("faculty") || norm.includes("fdp") || norm.includes("seminar") || norm.includes("webinar") || norm.includes("workshop")) iconCase = 7;
+  else if (norm.includes("guidance") || norm.includes("career") || norm.includes("counsel")) iconCase = 4;
+  else if (norm.includes("collab")) iconCase = 8;
   else if (norm.includes("gate") || norm.includes("pass")) iconCase = 9;
   else if (norm.includes("mock")) iconCase = 10;
-  else if (norm.includes("intelligence")) iconCase = 5;
-  else if (norm.includes("guidance")) iconCase = 4;
-  else if (norm.includes("collab")) iconCase = 8;
-  else if (norm.includes("donat")) iconCase = 12;
+  else if (norm.includes("intelligence") || norm.includes("iq")) iconCase = 5;
+  else if (norm.includes("upcoming")) iconCase = 14;
+  else if (norm.includes("teacher") || norm.includes("association")) iconCase = 15;
+  else if (norm.includes("trad")) iconCase = 16;
+  else if (norm.includes("internship") || norm.includes("training") || norm.includes("placement")) iconCase = 11;
 
   switch (iconCase) {
     case 0:
@@ -422,6 +426,121 @@ export default function ServiceIcon3D({ index, slug = "", title = "", size = 32 
           h("circle", { cx: "34", cy: "10", r: "4.5", fill: "url(#ic12-gld)" }),
           h("circle", { cx: "34", cy: "10", r: "3.2", stroke: "#FFF", strokeWidth: "0.8", strokeOpacity: "0.7", fill: "none" }),
           h("path", { d: "M34 8V12M32 10H36", stroke: "#FFFFFF", strokeWidth: "1.2", strokeLinecap: "round" })
+        )
+      );
+
+    case 13:
+      // Membership: 3D Royal Shield with golden star and user crest
+      return h("svg", { width: size, height: size, viewBox: "0 0 48 48", fill: "none", "aria-hidden": "true" },
+        h("defs", null,
+          h("linearGradient", { id: "ic13-shd", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#3B82F6" }),
+            h("stop", { offset: "100%", stopColor: "#1E3A8A" })),
+          h("linearGradient", { id: "ic13-gld", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#FDE047" }),
+            h("stop", { offset: "100%", stopColor: "#D97706" })),
+          h("filter", { id: "ic13-sh" },
+            h("feDropShadow", { dx: "0", dy: "3", stdDeviation: "2.5", floodColor: "#000", floodOpacity: "0.35" }))
+        ),
+        h("g", { filter: "url(#ic13-sh)" },
+          // Golden outer shield rim
+          h("path", { d: "M24 6L38 11V23C38 32 24 40 24 40C24 40 10 32 10 23V11L24 6Z", fill: "url(#ic13-gld)" }),
+          // Inner deep blue shield face
+          h("path", { d: "M24 8.5L35.5 12.8V22.5C35.5 30 24 37 24 37C24 37 12.5 30 12.5 22.5V12.8L24 8.5Z", fill: "url(#ic13-shd)" }),
+          // User profile silhouette
+          h("circle", { cx: "24", cy: "19", r: "4.5", fill: "#FFFFFF" }),
+          h("path", { d: "M16 31C16 25.5 20 25 24 25C28 25 32 25.5 32 31V32H16V31Z", fill: "#FFFFFF", opacity: "0.9" }),
+          // Top honor star
+          h("circle", { cx: "24", cy: "12", r: "1.8", fill: "url(#ic13-gld)" })
+        )
+      );
+
+    case 14:
+      // Upcoming: 3D cosmic launch star with orbit ring & diamond core
+      return h("svg", { width: size, height: size, viewBox: "0 0 48 48", fill: "none", "aria-hidden": "true" },
+        h("defs", null,
+          h("linearGradient", { id: "ic14-star", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#A78BFA" }),
+            h("stop", { offset: "50%", stopColor: "#7C3AED" }),
+            h("stop", { offset: "100%", stopColor: "#4C1D95" })),
+          h("linearGradient", { id: "ic14-cyn", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#67E8F9" }),
+            h("stop", { offset: "100%", stopColor: "#06B6D4" })),
+          h("linearGradient", { id: "ic14-gld", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#FDE047" }),
+            h("stop", { offset: "100%", stopColor: "#F59E0B" })),
+          h("filter", { id: "ic14-sh" },
+            h("feDropShadow", { dx: "0", dy: "3", stdDeviation: "2.5", floodColor: "#000", floodOpacity: "0.35" }))
+        ),
+        h("g", { filter: "url(#ic14-sh)" },
+          // Orbit ring
+          h("ellipse", { cx: "24", cy: "24", rx: "18", ry: "7", transform: "rotate(-30 24 24)", stroke: "url(#ic14-cyn)", strokeWidth: "1.8", strokeDasharray: "4 2", fill: "none", opacity: "0.85" }),
+          // 8-point 3D faceted launch star
+          h("path", { d: "M24 6L27.5 19L40 22.5L27.5 26L24 39L20.5 26L8 22.5L20.5 19Z", fill: "url(#ic14-star)" }),
+          // Inner faceted diamond core
+          h("path", { d: "M24 14L30 22.5L24 31L18 22.5Z", fill: "url(#ic14-cyn)", opacity: "0.85" }),
+          // Sparkling center core
+          h("circle", { cx: "24", cy: "22.5", r: "3", fill: "#FFFFFF" }),
+          // Orbiting satellite stars
+          h("circle", { cx: "37", cy: "14", r: "2.2", fill: "url(#ic14-gld)" }),
+          h("circle", { cx: "11", cy: "33", r: "1.8", fill: "url(#ic14-gld)" })
+        )
+      );
+
+    case 15:
+      // Teachers' Association: 3D Laurel wreath & golden academic emblem
+      return h("svg", { width: size, height: size, viewBox: "0 0 48 48", fill: "none", "aria-hidden": "true" },
+        h("defs", null,
+          h("linearGradient", { id: "ic15-emr", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#34D399" }),
+            h("stop", { offset: "100%", stopColor: "#047857" })),
+          h("linearGradient", { id: "ic15-gld", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#FDE047" }),
+            h("stop", { offset: "100%", stopColor: "#D97706" })),
+          h("filter", { id: "ic15-sh" },
+            h("feDropShadow", { dx: "0", dy: "3", stdDeviation: "2.5", floodColor: "#000", floodOpacity: "0.35" }))
+        ),
+        h("g", { filter: "url(#ic15-sh)" },
+          // Laurel wreath left branch
+          h("path", { d: "M11 34C7 24 10 14 17 9C16 14 14 22 16 28C14 30 12 32 11 34Z", fill: "url(#ic15-emr)" }),
+          // Laurel wreath right branch
+          h("path", { d: "M37 34C41 24 38 14 31 9C32 14 34 22 32 28C34 30 36 32 37 34Z", fill: "url(#ic15-emr)" }),
+          // Open textbook / podium base
+          h("path", { d: "M14 26L24 30L34 26V32L24 36L14 32Z", fill: "url(#ic15-emr)", opacity: "0.9" }),
+          // Scholarly emblem
+          h("circle", { cx: "24", cy: "18", r: "5.5", fill: "url(#ic15-gld)" }),
+          h("circle", { cx: "24", cy: "18", r: "4", stroke: "#FFFFFF", strokeWidth: "0.8", strokeOpacity: "0.8", fill: "none" }),
+          h("path", { d: "M24 14.5V21.5M20.5 18H27.5", stroke: "#FFFFFF", strokeWidth: "1.2", strokeLinecap: "round" })
+        )
+      );
+
+    case 16:
+      // Trading Academy: 3D Candlesticks & energetic profit growth arrow
+      return h("svg", { width: size, height: size, viewBox: "0 0 48 48", fill: "none", "aria-hidden": "true" },
+        h("defs", null,
+          h("linearGradient", { id: "ic16-grn", x1: "0%", y1: "0%", x2: "0%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#34D399" }),
+            h("stop", { offset: "100%", stopColor: "#059669" })),
+          h("linearGradient", { id: "ic16-cyn", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            h("stop", { offset: "0%", stopColor: "#38BDF8" }),
+            h("stop", { offset: "100%", stopColor: "#0284C7" })),
+          h("filter", { id: "ic16-sh" },
+            h("feDropShadow", { dx: "0", dy: "3", stdDeviation: "2.5", floodColor: "#000", floodOpacity: "0.35" }))
+        ),
+        h("g", { filter: "url(#ic16-sh)" },
+          // Base grid line
+          h("path", { d: "M8 38H40", stroke: "#64748B", strokeWidth: "2", strokeLinecap: "round", opacity: "0.6" }),
+          // Candlestick 1
+          h("line", { x1: "15", y1: "26", x2: "15", y2: "36", stroke: "url(#ic16-cyn)", strokeWidth: "4.5", strokeLinecap: "round" }),
+          // Candlestick 2
+          h("line", { x1: "24", y1: "20", x2: "24", y2: "36", stroke: "url(#ic16-grn)", strokeWidth: "4.5", strokeLinecap: "round" }),
+          // Candlestick 3 (highest)
+          h("line", { x1: "33", y1: "14", x2: "33", y2: "36", stroke: "url(#ic16-grn)", strokeWidth: "4.5", strokeLinecap: "round" }),
+          // Bold green ascending trendline arrow
+          h("path", { d: "M10 32L19 23L27 27L38 12", stroke: "#10B981", strokeWidth: "2.8", strokeLinecap: "round", strokeLinejoin: "round" }),
+          h("path", { d: "M32 12H38V18", stroke: "#10B981", strokeWidth: "2.8", strokeLinecap: "round", strokeLinejoin: "round" }),
+          // Apex glow dot
+          h("circle", { cx: "38", cy: "12", r: "2.5", fill: "#34D399" })
         )
       );
 

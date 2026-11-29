@@ -2,7 +2,7 @@ import { supabase } from "./supabase.js";
 import { canonicalServices } from "../data.js";
 import { mergeGallery, defaultAlbums } from "./gallery.js";
 
-const deprecatedSlugs = new Set(["coaching_institute", "career-counseling", "teachers_bureau", "training_placement"]);
+const deprecatedSlugs = new Set(["coaching_institute", "teachers_bureau"]);
 
 const legacySeedTitles = new Set([
   "research journal",

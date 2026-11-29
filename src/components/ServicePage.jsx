@@ -10,12 +10,20 @@ const upcomingSlugs = new Set([
   "gatepass",
   "mock_test",
   "research_guidance",
-  "research_collaboration"
+  "research_collaboration",
+  "upcoming_14",
+  "upcoming_15",
+  "upcoming_16",
+  "career_counseling",
+  "career-counseling",
+  "teachers_association",
+  "trading_academy",
+  "training_placement"
 ]);
 
 const upcomingDetails = {
   "award": {
-    title: "Award",
+    title: "Awards",
     tagline: "Recognising excellence in education, research and academic leadership.",
     desc: "The SMSR Academic and Research Awards programme is launching soon. Nominations, categories, and eligibility criteria will be announced shortly."
   },
@@ -25,17 +33,17 @@ const upcomingDetails = {
     desc: "Our scholarship portal and application guidelines are currently being prepared to support motivated, impecunious students across the country."
   },
   "research-journal": {
-    title: "Research Journals",
+    title: "Research Journal",
     tagline: "Publish original peer-reviewed research across scientific disciplines.",
     desc: "Our peer-reviewed research journal platform is under development. Call for papers, editorial board announcements, and submission guidelines will be published soon."
   },
   "seminar_webinar": {
-    title: "Seminar & Webinar",
+    title: "FDP, Seminar, Webinar & Workshop",
     tagline: "Interactive virtual and in-person sessions with leading experts.",
-    desc: "Upcoming schedule for academic seminars, global webinars, and student symposiums will be updated shortly."
+    desc: "Upcoming schedule for academic seminars, global webinars, faculty development programmes, and student symposiums will be updated shortly."
   },
   "gatepass": {
-    title: "GATEpass",
+    title: "GATEpass Academy",
     tagline: "Gateway access to academic resources, exams and institutional opportunities.",
     desc: "The GATEpass academic assessment and resource access system is launching soon. Registration details will be available on this portal."
   },
@@ -53,6 +61,46 @@ const upcomingDetails = {
     title: "Research Collaboration",
     tagline: "Fostering inter-institutional partnerships, joint research initiatives and interdisciplinary scholarship.",
     desc: "Our cross-institutional Research Collaboration network is launching soon. Institutional partnership frameworks, joint grant proposals, and collaborative exchange programmes will be available shortly."
+  },
+  "upcoming_14": {
+    title: "Upcoming",
+    tagline: "Exciting new educational initiative launching soon.",
+    desc: "A new academic initiative is being prepared by SMSR. Application dates, eligibility criteria, and participation details will be announced shortly."
+  },
+  "upcoming_15": {
+    title: "Upcoming",
+    tagline: "Exciting new academic initiative launching soon.",
+    desc: "Our next educational outreach initiative is launching soon. Program guidelines and registration access will be available on this portal."
+  },
+  "upcoming_16": {
+    title: "Upcoming",
+    tagline: "Exciting new research initiative launching soon.",
+    desc: "An innovative research initiative curated by our distinguished academic council is coming soon. Stay tuned for dates and participation details."
+  },
+  "career_counseling": {
+    title: "Career Counseling",
+    tagline: "Personalised career counselling, stream selection and professional path planning.",
+    desc: "Our structured career counseling programme connects learners with experienced academic mentors to identify core strengths and plan realistic, fulfilling career pathways."
+  },
+  "career-counseling": {
+    title: "Career Counseling",
+    tagline: "Personalised career counselling, stream selection and professional path planning.",
+    desc: "Our structured career counseling programme connects learners with experienced academic mentors to identify core strengths and plan realistic, fulfilling career pathways."
+  },
+  "teachers_association": {
+    title: "Teachers' Association",
+    tagline: "Connecting educators, institutions and researchers in a dedicated professional network.",
+    desc: "The SMSR Teachers' Association brings together school, college, and university educators to foster pedagogical exchange, academic representation, and collaborative growth."
+  },
+  "trading_academy": {
+    title: "Trading Academy",
+    tagline: "Educational programmes on financial markets, analytical strategies and quantitative methods.",
+    desc: "The SMSR Trading Academy provides structured training in financial literacy, market mathematics, data-driven analysis, and risk management principles."
+  },
+  "training_placement": {
+    title: "Internship, Training & Placement",
+    tagline: "Industry-focused training, corporate internships and career placement assistance.",
+    desc: "Comprehensive skills training, corporate internship connections, and dedicated placement support to empower students embarking on their professional journeys."
   }
 };
 

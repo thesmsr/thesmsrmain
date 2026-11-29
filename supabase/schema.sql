@@ -394,19 +394,26 @@ create policy "Admins manage site settings" on public.site_settings for all usin
 
 insert into public.services (slug, title, summary, sort_order)
 values
-  ('award', 'Award', 'Recognising excellence in education, research and academic leadership.', 1),
+  ('award', 'Awards', 'Recognising excellence in education, research and academic leadership.', 1),
   ('merit_scholarship', 'Merit Scholarship', 'Support for talented students who can’t pay tuition fees.', 2),
-  ('research-journal', 'Research Journals', 'Publish original peer-reviewed research across scientific disciplines.', 3),
-  ('book-publication', 'Book Publication', 'Take a manuscript all the way to a published book with ISBN.', 4),
-  ('conference_workshop', 'Conferences', 'Host or attend academic conferences and meet global peers.', 5),
-  ('faculty_development_programme', 'Faculty Development Program', 'Practical programmes that strengthen pedagogy and research.', 6),
-  ('seminar_webinar', 'Seminar & Webinar', 'Interactive virtual and in-person sessions with leading experts.', 7),
-  ('gatepass', 'GATEpass', 'Gateway access to academic resources, exams and institutional opportunities.', 8),
-  ('mock_test', 'Mock Test', 'Practise under exam conditions before the real thing.', 9),
-  ('intelligence_test', 'Intelligence Test', 'A structured assessment of cognitive ability and learning style.', 10),
-  ('research_guidance', 'Research Guidance', 'One-to-one mentoring for your research project from start to finish.', 11),
-  ('research_collaboration', 'Research Collaboration', 'Cross-institutional partnerships and collaborative academic initiatives.', 12),
-  ('donation', 'Donation', 'Support underprivileged students and educational experiments with tax-exempt contributions (80G/12A).', 13)
+  ('membership', 'Membership', 'Join our academic community as a student, faculty, or registered member.', 3),
+  ('donation', 'Donation', 'Support underprivileged students and educational experiments with tax-exempt contributions (80G/12A).', 4),
+  ('research-journal', 'Research Journal', 'Publish original peer-reviewed research across scientific disciplines.', 5),
+  ('book-publication', 'Book Publication', 'Take a manuscript all the way to a published book with ISBN.', 6),
+  ('conference_workshop', 'International Conferences', 'Host or attend international academic conferences and meet global peers.', 7),
+  ('seminar_webinar', 'FDP, Seminar, Webinar & Workshop', 'Practical programmes, virtual webinars and interactive workshops that strengthen pedagogy.', 8),
+  ('research_guidance', 'Research Guidance', 'One-to-one mentoring for your research project from start to finish.', 9),
+  ('research_collaboration', 'Research Collaboration', 'Cross-institutional partnerships and collaborative academic initiatives.', 10),
+  ('gatepass', 'GATEpass Academy', 'Gateway access to academic resources, exams and institutional opportunities.', 11),
+  ('mock_test', 'Mock Test', 'Practise under exam conditions before the real thing.', 12),
+  ('intelligence_test', 'IQ Test', 'Brain Fingerprinting Analysis (BFA) and Dermatoglyphics Multiple Intelligence Test (DMIT).', 13),
+  ('upcoming_14', 'Upcoming', 'Exciting new educational initiative launching soon.', 14),
+  ('upcoming_15', 'Upcoming', 'Exciting new academic initiative launching soon.', 15),
+  ('upcoming_16', 'Upcoming', 'Exciting new research initiative launching soon.', 16),
+  ('career_counseling', 'Career Counseling', 'Personalised career counselling, stream selection and professional path planning.', 17),
+  ('teachers_association', 'Teachers'' Association', 'Connecting educators, institutions and researchers in a dedicated professional network.', 18),
+  ('trading_academy', 'Trading Academy', 'Educational programmes on financial markets, analytical strategies and quantitative methods.', 19),
+  ('training_placement', 'Internship, Training & Placement', 'Industry-focused training, corporate internships and career placement assistance.', 20)
 on conflict (slug) do update set
   title = excluded.title,
   summary = excluded.summary,

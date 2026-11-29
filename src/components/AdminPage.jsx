@@ -769,7 +769,7 @@ function AdminServicesManager() {
           updated_at: new Date().toISOString()
         });
       }
-      for (const slug of ["coaching_institute", "career-counseling", "teachers_bureau", "training_placement"]) {
+      for (const slug of ["coaching_institute", "teachers_bureau"]) {
         await supabase.from("services").delete().eq("slug", slug);
       }
       setStatus("Official services synchronized successfully!");
