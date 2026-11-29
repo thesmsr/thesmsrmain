@@ -33,25 +33,148 @@ export function AdditionalSections({ sections, excluded = [] }) {
   );
 }
 
+const defaultAboutHistory = [
+  "KNOWLEDGE REVIEW started its journey on 8th August, 2008 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. Knowledge Review has disseminated educational light over 1,700 students. Many of them possessing highly intelligence, who were craving for educational dexterity but could not bear the tuition fees motivated us to form a KNOWLEDGE REVIEW, a public charitable trust.",
+  "Since the dawn of civilization, education has remained our alter ego. By and by, education has been the rudimentary and principal fulcrum for advances of our society. From the notched bones of early man to the educational advances brought about by settled agriculture --- the tale of education is an arduous and bewitching one. Given the crucial educational roles mentioned above, we will blaze the trail and bring about a revolutionary watershed in the arena of education."
+];
+
+const defaultAboutMission = {
+  title: "MISSION & VISION",
+  motto: "Clarity of thought and pursuing assumptions is the prime motto of our educational vision. Access to exquisite education is every child’s right. If our various ways of thinking can be metamorphosed into educational thinking, myriad obstacles of our lives can be addressed. Our supreme goal is to impart education to the mass. It is our lofty objective to make people conscious of the pivotal role of education in everyday life.",
+  pillars: [
+    "Pupils, willing to grasp education irrespective of caste, creed, age, class, religion, will get access to our educational endeavor.",
+    "Our resolution is to blossom the latent talent of those pupils who are impecunious and gung-ho regarding education by providing them scholarship.",
+    "Our optimism is to make education affordable and congenial to each and every pupil."
+  ]
+};
+
+const defaultAboutEndeavors = [
+  {
+    title: "Upgraded Mock Test System",
+    body: "There is an upgraded system of mock test to help students make highly adapted to take exams with ease and grow by leaps and bounds. Our exquisite mock-test process adorned by intellectual minds of our experts will build pupils educationally savvy."
+  },
+  {
+    title: "Health Check-up & Wholesome Hygiene",
+    body: "There will be a smooth arrangement of health check-up for students under the aegis of our organization. Not being incognizant as to the momentous impact of wholesome hygiene, we will make them peddle health check-up formed by us so that they push extra essay to travail their brain educationally mellifluous."
+  },
+  {
+    title: "Library Embellishment & Book Distribution",
+    body: "A library embellished with books will cater to the requirements of the students and kindle their passion in solving critical problems. Books will be given out among the students who belong to the impoverished section of society to unburden their mental anxiety to buy books to fulfil their dreams."
+  },
+  {
+    title: "Motivational Seminars & Research Publications",
+    body: "Motivational seminars will be conducted to help students bring out their dormant thoughts and acquaint them with the research and development. Research work of the talented scholars will be brought out through journals and periodicals and books to uncover prodigious aspects lying in hibernation in their calculative minds."
+  },
+  {
+    title: "Twin Principles of Learning",
+    body: "Our educational view is based on twin principles. First, learning at the rudimentary echelon is our fundamental claim and it is within the capability of each and every pupil to perceive this calculative subject."
+  },
+  {
+    title: "Equalizing Merit & Gender Equilibrium",
+    body: "Our enormous perspective to dispel the erroneous outlook that the male are superior to their female counterpart will equalize the merit equilibrium in gender discrimination."
+  },
+  {
+    title: "Dexterous Co-guides & Faculty",
+    body: "We must accentuate that our organization will get better research co-guides/teachers who will be dexterous enough to facilitate learning."
+  },
+  {
+    title: "Overcoming Fear of Higher Education",
+    body: "We must not leave any stone unturned to help students get rid of the ingrained fear of higher education, generally considered to be the sphere of intelligent category."
+  },
+  {
+    title: "The Titanic Ideal",
+    body: "Our binocular vision is to give a concrete shape to our titanic ideal of educational research and development institute."
+  }
+];
+
 function AboutPage({ content, sections }) {
-  const hasCmsSections = Array.isArray(sections);
   const findSection = key => sections?.find(section => section.section_key === key);
-  const history = findSection("history") || (!hasCmsSections ? { title: "Our history", body: "Many talented students were eager to learn but could not afford tuition. We formed a public charitable trust to help those students continue their educational journey." } : null);
-  const impact = findSection("impact") || (!hasCmsSections ? { title: "1,700+", body: "students reached through our educational work" } : null);
-  const mission = findSection("mission") || (!hasCmsSections ? { title: "Mission & vision", body: "Our vision is clear: access to quality education should not be limited by caste, creed, age, class, religion or financial circumstance.", secondary_body: "We support scholarships, mock tests, health check-ups, libraries, books, motivational seminars and the publication of talented scholars’ research." } : null);
+  const cmsHistory = findSection("history");
+  const cmsMission = findSection("mission");
+
+  // Filter out legacy placeholder seeds from Supabase
+  const isLegacyHistory = cmsHistory?.body?.includes("Many talented students were eager to learn but could not afford tuition");
+  const isLegacyMission = cmsMission?.body?.includes("Our vision is clear: access to quality education should not be limited");
+
+  const historyTitle = (!cmsHistory || isLegacyHistory) ? "HISTORY" : (cmsHistory.title || "HISTORY");
+  const historyParagraphs = (!cmsHistory || isLegacyHistory)
+    ? defaultAboutHistory
+    : [cmsHistory.body, cmsHistory.secondary_body].filter(Boolean);
+
+  const missionTitle = (!cmsMission || isLegacyMission) ? defaultAboutMission.title : (cmsMission.title || defaultAboutMission.title);
+  const missionMotto = (!cmsMission || isLegacyMission) ? defaultAboutMission.motto : (cmsMission.body || defaultAboutMission.motto);
+  const missionPillars = (!cmsMission || isLegacyMission)
+    ? defaultAboutMission.pillars
+    : (cmsMission.secondary_body ? [cmsMission.secondary_body] : defaultAboutMission.pillars);
+
+  const pageEyebrow = content?.eyebrow || "ABOUT KNOWLEDGE REVIEW";
+  const pageTitle = (content?.title && content.title !== "Education is a right worth making accessible.")
+    ? content.title
+    : "Education is our alter ego and the rudimentary fulcrum of society.";
+  const pageIntroBody = (content?.body && !content.body.includes("Knowledge Review began its journey on 8 August 2008 with the purpose of promoting education at every level."))
+    ? content.body
+    : "KNOWLEDGE REVIEW started its journey on 8th August, 2008 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. Knowledge Review has disseminated educational light over 1,700 students.";
+
   return h("div", { className: "page-view" },
-    h(PageIntro, { eyebrow: content?.eyebrow || "About SMSR", title: content?.title || "Education is a right worth making accessible." }, content?.body || "Knowledge Review began its journey on 8 August 2008 with the purpose of promoting education at every level in the country."),
-    history && h("section", { className: "page-section" }, h("div", { className: "wrap info-layout" },
-      h("div", null, h("h2", null, history.title), h("p", null, history.body)),
-      impact && h("div", { className: "stat-panel" }, h("strong", null, impact.title), h("span", null, impact.body))
-    )),
-    mission && h("section", { className: "page-section page-section-tint" }, h("div", { className: "wrap" },
-      h("h2", null, mission.title),
-      h("div", { className: "content-columns" },
-        h("p", null, mission.body),
-        h("p", null, mission.secondary_body)
+    h(PageIntro, { eyebrow: pageEyebrow, title: pageTitle }, pageIntroBody),
+
+    // History Section
+    h("section", { className: "page-section" },
+      h("div", { className: "wrap info-layout" },
+        h("div", null,
+          h("h2", null, historyTitle),
+          historyParagraphs.map((p, idx) => h("p", { key: idx, style: { marginBottom: "16px", lineHeight: "1.75", fontSize: "1.02rem" } }, p))
+        ),
+        h("div", { style: { display: "flex", flexDirection: "column", gap: "14px" } },
+          h("div", { className: "stat-panel" },
+            h("strong", null, "1,700+"),
+            h("span", null, "students who have received educational light across the country")
+          ),
+          h("div", { className: "stat-panel", style: { padding: "22px 28px" } },
+            h("strong", { style: { fontSize: "clamp(1.8rem, 3.6vw, 2.6rem)", color: "var(--accent)" } }, "8 Aug 2008"),
+            h("span", null, "started journey in Kolkata, West Bengal")
+          ),
+          h("div", { className: "stat-panel", style: { padding: "22px 28px" } },
+            h("strong", { style: { fontSize: "clamp(1.8rem, 3.6vw, 2.6rem)", color: "var(--accent)" } }, "100%"),
+            h("span", null, "public charitable trust dedicated to education for all")
+          )
+        )
       )
-    )),
+    ),
+
+    // Mission & Vision Section
+    h("section", { className: "page-section page-section-tint" },
+      h("div", { className: "wrap" },
+        h("p", { className: "eyebrow", style: { color: "var(--accent)" } }, "Core Philosophy & Resolution"),
+        h("h2", null, missionTitle),
+        h("p", { style: { fontSize: "1.08rem", lineHeight: "1.8", maxWidth: "80ch", color: "var(--ink)", margin: "0 0 28px" } }, missionMotto),
+        missionPillars.length > 0 && h("div", { className: "mission-pillars" },
+          missionPillars.map((text, idx) => h("div", { className: "mission-pillar-card", key: idx },
+            h("span", { className: "service-detail-number", style: { marginBottom: "12px", fontSize: "1.25rem" } }, "0" + (idx + 1)),
+            h("p", null, text)
+          ))
+        )
+      )
+    ),
+
+    // Initiatives & Action Areas Grid
+    h("section", { className: "page-section" },
+      h("div", { className: "wrap" },
+        h("div", { className: "head", style: { marginBottom: "34px" } },
+          h("p", { className: "eyebrow" }, "Our Educational Endeavors"),
+          h("h2", null, "Key Pillars of Our Educational Vision"),
+          h("p", { style: { color: "var(--muted)", maxWidth: "68ch", lineHeight: "1.6" } }, "Discover the concrete arrangements, academic initiatives and commitments driving our educational endeavor.")
+        ),
+        h("div", { className: "service-detail-grid" },
+          defaultAboutEndeavors.map((item, idx) => h("article", { className: "service-detail", key: idx },
+            h("span", { className: "service-detail-number" }, "0" + (idx + 1)),
+            h("h2", null, item.title),
+            h("p", null, item.body)
+          ))
+        )
+      )
+    ),
+
     h(AdditionalSections, { sections, excluded: ["history", "impact", "mission"] })
   );
 }
@@ -72,19 +195,157 @@ function NotificationsPage({ items, content, sections }) {
 }
 
 function DonatePage({ content, sections }) {
-  const hasCmsSections = Array.isArray(sections);
-  const findSection = key => sections?.find(section => section.section_key === key);
-  const cause = findSection("cause") || (!hasCmsSections ? { title: "Become part of the cause", body: "Your contribution helps us provide scholarships, learning materials, coaching, mock tests, research support and educational opportunities.", secondary_body: "We have 80G and 12A registration from the Income Tax Department. Donations may be made up to Rs. 2,000 by cash, cheque, DD or online transfer, and above Rs. 2,000 by cheque, DD or online transfer." } : null);
-  const panel = findSection("donation-panel") || (!hasCmsSections ? { eyebrow: "UPI ID", title: "knowledgereview@icici", link_label: "Donate online", link_url: "https://forms.gle/yYs39ANV1ou3M1nR8" } : null);
-  const refund = findSection("refund") || (!hasCmsSections ? { title: "Refund policy", body: "Refunds are generally not entertained. Please choose any paid service carefully; if SMSR is unable to provide a service, a refund may be considered under appropriate circumstances." } : null);
-  return h("div", { className: "page-view" },
-    h(PageIntro, { eyebrow: content?.eyebrow || "Donate", title: content?.title || "Your support can keep a talented student learning." }, content?.body || "Knowledge Review is a non-profit public charitable trust working to help students who lack the financial support to continue their education."),
-    cause && h("section", { className: "page-section" }, h("div", { className: "wrap donation-layout" },
-      h("div", null, h("h2", null, cause.title), h("p", null, cause.body), h("p", null, cause.secondary_body)),
-      panel && h("div", { className: "donation-panel" }, h("span", { className: "eyebrow" }, panel.eyebrow), h("strong", null, panel.title), panel.link_url && h("a", { className: "btn", href: panel.link_url }, panel.link_label || "Learn more"))
-    )),
-    refund && h("section", { className: "page-section page-section-tint" }, h("div", { className: "wrap" }, h("h2", null, refund.title), h("p", null, refund.body))),
-    h(AdditionalSections, { sections, excluded: ["cause", "donation-panel", "refund"] })
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyUpi = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText("KNOWLEDGEREVIEW@icici");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    }
+  };
+
+  return h("div", { className: "page-view donate-page" },
+    h(PageIntro, {
+      eyebrow: "Support Our Mission • Donate",
+      title: "Help Impecunious Talents Reach the Apex of Education"
+    },
+      "Your valuable contribution fortifies the backbone of budding geniuses so they can pursue their educational dreams without hindrance."
+    ),
+
+    // 1. Mission Statement (Verbatim User Text)
+    h("section", { className: "page-section" },
+      h("div", { className: "wrap" },
+        h("div", { className: "donate-mission-card" },
+          h("h2", null, "Together We Can Make a Difference"),
+          h("p", null,
+            "“KNOWLEDGE REVIEW” is a non-profit Public Charitable Trust situated in Kolkata. Main aim of the organization is to help impecunious talents. Myriad of geniuses who are devoid of proper infrastructure and opportunities to take higher education needs to be helped. Your little contribution can fortify their backbone and they can pursue their educational dreams. Our sole aim is to reach these talents with all probable assistance. Regarding this, your helping hands can be our strength. Together we can make a difference."
+          ),
+          h("p", null,
+            "We are endeavouring with utmost possible way to bring a drop of hope to the underprivileged thirsty merits who hold the potency to reach the apex of the educational experiments. You are awfully expected to add your blessings for these hapless budding geniuses with your valuable donations. They have fertile brain, they have strong volition, but they don't have firm economical backbone and that's why a lot of meritorious fellows are compelled to kill their educational dexterity reluctantly. Our combined essay can help them stand high and so high that they can feel ecstasy with their educational experiments and also bless others with this taste and that's how the betterment of the society is imperative."
+          )
+        )
+      )
+    ),
+
+    // 2. Donation Options & QR Code Card Grid
+    h("section", { className: "page-section page-section-tint" },
+      h("div", { className: "wrap donate-grid" },
+        // Left Column: Donation Options & 80G/12A Tax Exemption
+        h("div", { className: "donate-options-card" },
+          h("span", { className: "eyebrow" }, "Contributions"),
+          h("h2", null, "Donation Options"),
+
+          h("div", { className: "donation-tier-box" },
+            h("div", { className: "tier-badge" }, "Tier 1"),
+            h("h3", null, "Donation up to Rs. 2000/-"),
+            h("p", null, "Accepted modes: cash / cheque / DD / online transfer")
+          ),
+
+          h("div", { className: "donation-tier-box" },
+            h("div", { className: "tier-badge alt" }, "Tier 2"),
+            h("h3", null, "Donation above Rs. 2000/-"),
+            h("p", null, "Accepted modes: cheque / DD / online transfer")
+          ),
+
+          // 80G & 12A Tax Exemption Callout
+          h("div", { className: "tax-exemption-callout" },
+            h("div", { className: "tax-shield-icon" }, "🏛️"),
+            h("div", null,
+              h("strong", null, "Income Tax Exemption (80G & 12A)"),
+              h("p", null, "We have 80G and 12A registration from Income Tax Department. Your donation will be exempted from tax.")
+            )
+          ),
+
+          h("div", { className: "donate-bank-info" },
+            h("p", null, h("strong", null, "Merchant / Trust: "), "KNOWLEDGE REVIEW"),
+            h("p", null, h("strong", null, "UPI ID: "), "KNOWLEDGEREVIEW@icici"),
+            h("p", null, h("strong", null, "Helpline: "), "+91 8017555556"),
+            h("p", null, h("strong", null, "Email: "), "knowledgereview08@gmail.com")
+          )
+        ),
+
+        // Right Column: ICICI Bank QR Code Card
+        h("div", { className: "donate-qr-card" },
+          h("div", { className: "qr-card-header" },
+            h("div", { className: "qr-bank-brand" },
+              h("strong", null, "ICICI Bank"),
+              h("span", { className: "qr-divider" }, "|"),
+              h("span", { className: "qr-brand-sub" }, "eazypay")
+            ),
+            h("span", { className: "qr-secure-badge" }, "Instant UPI")
+          ),
+
+          h("div", { className: "qr-merchant-info" },
+            h("span", { className: "qr-merchant-label" }, "Merchant Name"),
+            h("h3", { className: "qr-merchant-name" }, "KNOWLEDGE REVIEW"),
+            h("div", { className: "qr-upi-pill" },
+              h("span", { className: "qr-upi-label" }, "UPI ID:"),
+              h("code", { className: "qr-upi-val" }, "KNOWLEDGEREVIEW@icici"),
+              h("button", {
+                type: "button",
+                className: "qr-copy-btn" + (copied ? " copied" : ""),
+                onClick: handleCopyUpi,
+                title: "Copy UPI ID"
+              }, copied ? "Copied ✓" : "Copy")
+            )
+          ),
+
+          // High-Res QR Code Frame
+          h("div", { className: "qr-code-frame" },
+            h("img", {
+              src: "/donation-qr.png",
+              alt: "KNOWLEDGE REVIEW ICICI Bank UPI QR Code",
+              className: "qr-code-image"
+            })
+          ),
+
+          h("p", { className: "qr-scan-hint" },
+            "Scan with any UPI App: GPay, PhonePe, Paytm, BHIM or Mobile Banking"
+          ),
+
+          h("div", { className: "qr-actions" },
+            h("a", {
+              className: "btn",
+              href: "upi://pay?pa=KNOWLEDGEREVIEW@icici&pn=KNOWLEDGE%20REVIEW&cu=INR",
+              style: { width: "100%", textAlign: "center" }
+            }, "Pay via UPI App ↗")
+          )
+        )
+      )
+    ),
+
+    // 3. Refund Policy Section (Verbatim User Text)
+    h("section", { className: "page-section" },
+      h("div", { className: "wrap" },
+        h("div", { className: "donate-refund-box" },
+          h("span", { className: "eyebrow" }, "Terms of Contribution"),
+          h("h2", null, "Refund Policy"),
+          h("ul", { className: "refund-clause-list" },
+            h("li", null,
+              h("span", { className: "refund-clause-num" }, "(i)"),
+              h("p", null, "Refund of the donated amount by any donor will not be entertained.")
+            ),
+            h("li", null,
+              h("span", { className: "refund-clause-num" }, "(ii)"),
+              h("p", null, "If any kind support received by the donor from anywhere the material will be reached to the poorest of the poorer communities.")
+            ),
+            h("li", null,
+              h("span", { className: "refund-clause-num" }, "(iii)"),
+              h("p", null, "Be sure about choosing any paid service of KNOWLEDGEREVIEW as money will not be refunded in case of your changing decision in the middle of the service.")
+            ),
+            h("li", null,
+              h("span", { className: "refund-clause-num" }, "(iv)"),
+              h("p", null, "In case of our failure in serving you, the money will be refunded under some circumstances.")
+            )
+          ),
+          h("p", { className: "refund-contact-note" },
+            "For any queries regarding refund policy mail at ",
+            h("a", { href: "mailto:knowledgereview08@gmail.com", style: { color: "var(--accent)", fontWeight: 700 } }, "knowledgereview08@gmail.com")
+          )
+        )
+      )
+    )
   );
 }
 
@@ -629,6 +890,43 @@ function AccountPage({ cms = {}, session: appSession }) {
   );
 }
 
+function RefundPolicyPage() {
+  return h("div", { className: "page-view policy-page" },
+    h(PageIntro, { eyebrow: "SMSR Policy", title: "Refund Policy" },
+      "Official terms and conditions regarding donations and educational services of KNOWLEDGE REVIEW."
+    ),
+    h("section", { className: "page-section" },
+      h("div", { className: "wrap policy-copy" },
+        h("div", { className: "donate-refund-box" },
+          h("h2", null, "Terms of Refund"),
+          h("ul", { className: "refund-clause-list" },
+            h("li", null,
+              h("span", { className: "refund-clause-num" }, "(i)"),
+              h("p", null, "Refund of the donated amount by any donor will not be entertained.")
+            ),
+            h("li", null,
+              h("span", { className: "refund-clause-num" }, "(ii)"),
+              h("p", null, "If any kind support received by the donor from anywhere the material will be reached to the poorest of the poorer communities.")
+            ),
+            h("li", null,
+              h("span", { className: "refund-clause-num" }, "(iii)"),
+              h("p", null, "Be sure about choosing any paid service of KNOWLEDGEREVIEW as money will not be refunded in case of your changing decision in the middle of the service.")
+            ),
+            h("li", null,
+              h("span", { className: "refund-clause-num" }, "(iv)"),
+              h("p", null, "In case of our failure in serving you, the money will be refunded under some circumstances.")
+            )
+          ),
+          h("p", { className: "refund-contact-note" },
+            "For any queries regarding refund policy mail at ",
+            h("a", { href: "mailto:knowledgereview08@gmail.com", style: { color: "var(--accent)", fontWeight: 700 } }, "knowledgereview08@gmail.com")
+          )
+        )
+      )
+    )
+  );
+}
+
 function PolicyPage({ content, sections, fallbackTitle, fallbackBody }) {
   const commitment = sections?.find(section => section.section_key === "commitment") || (sections === undefined ? {
     title: "Our commitment",
@@ -670,6 +968,6 @@ export default function LocalPage({ page, cms = {}, session }) {
   if (page === "contact") return h(ContactPage, { content: cms.pages?.find(pageItem => pageItem.slug === "contact"), sections: sectionsFor("contact") });
   if (page === "terms") return h(PolicyPage, { content: cms.pages?.find(pageItem => pageItem.slug === "terms"), sections: sectionsFor("terms"), fallbackTitle: "Terms & conditions", fallbackBody: "Please review the terms that apply to SMSR programmes and services." });
   if (page === "privacy") return h(PolicyPage, { content: cms.pages?.find(pageItem => pageItem.slug === "privacy"), sections: sectionsFor("privacy"), fallbackTitle: "Privacy policy", fallbackBody: "We respect the information shared by students, educators, members and supporters." });
-  if (page === "refund") return h(PolicyPage, { content: cms.pages?.find(pageItem => pageItem.slug === "refund"), sections: sectionsFor("refund"), fallbackTitle: "Refund policy", fallbackBody: "Please review refund expectations before choosing a paid service or making a contribution." });
+  if (page === "refund") return h(RefundPolicyPage);
   return null;
 }

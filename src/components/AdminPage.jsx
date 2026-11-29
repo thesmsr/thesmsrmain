@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { supabase, isSuperAdminEmail } from "../lib/supabase";
 import { getAuthErrorMessage, verifyEmailOtp } from "../lib/authMessages";
+import { canonicalServices } from "../data";
+import { getAlbumImages, defaultAlbums } from "../lib/gallery.js";
 
 const h = React.createElement;
 
@@ -86,12 +88,117 @@ const blank = definition => definition.fields.reduce((record, field) => {
 
 const toDateTimeInput = value => value ? String(value).slice(0, 16) : "";
 
+function AdminIcon({ name, size = 18, className = "admin-icon" }) {
+  const icons = {
+    home: h("path", { d: "M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5a1 1 0 01-1-1v-5h-4v5a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" }),
+    about: h(React.Fragment, null,
+      h("circle", { cx: "12", cy: "12", r: "10" }),
+      h("line", { x1: "12", y1: "16", x2: "12", y2: "12" }),
+      h("line", { x1: "12", y1: "8", x2: "12.01", y2: "8" })
+    ),
+    services: h(React.Fragment, null,
+      h("rect", { x: "2", y: "7", width: "20", height: "14", rx: "2", ry: "2" }),
+      h("path", { d: "M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" })
+    ),
+    notifications: h(React.Fragment, null,
+      h("path", { d: "M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" }),
+      h("path", { d: "M13.73 21a2 2 0 01-3.46 0" })
+    ),
+    reviews: h("polygon", { points: "12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" }),
+    gallery: h(React.Fragment, null,
+      h("rect", { x: "3", y: "3", width: "18", height: "18", rx: "2", ry: "2" }),
+      h("circle", { cx: "8.5", cy: "8.5", r: "1.5" }),
+      h("polyline", { points: "21 15 16 10 5 21" })
+    ),
+    donate: h("path", { d: "M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" }),
+    contact: h("path", { d: "M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" }),
+    menu: h(React.Fragment, null,
+      h("circle", { cx: "12", cy: "12", r: "10" }),
+      h("polygon", { points: "16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" })
+    ),
+    settings: h(React.Fragment, null,
+      h("circle", { cx: "12", cy: "12", r: "3" }),
+      h("path", { d: "M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" })
+    ),
+    plans: h(React.Fragment, null,
+      h("rect", { x: "1", y: "4", width: "22", height: "16", rx: "2", ry: "2" }),
+      h("line", { x1: "1", y1: "10", x2: "23", y2: "10" })
+    ),
+    users: h(React.Fragment, null,
+      h("path", { d: "M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" }),
+      h("circle", { cx: "9", cy: "7", r: "4" }),
+      h("path", { d: "M23 21v-2a4 4 0 00-3-3.87" }),
+      h("path", { d: "M16 3.13a4 4 0 010 7.75" })
+    ),
+    applications: h(React.Fragment, null,
+      h("path", { d: "M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2" }),
+      h("rect", { x: "8", y: "2", width: "8", height: "4", rx: "1", ry: "1" }),
+      h("path", { d: "M9 14l2 2 4-4" })
+    ),
+    feedback: h("path", { d: "M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" }),
+    audit: h(React.Fragment, null,
+      h("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }),
+      h("path", { d: "M9 12l2 2 4-4" })
+    ),
+    external: h(React.Fragment, null,
+      h("path", { d: "M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" }),
+      h("polyline", { points: "15 3 21 3 21 9" }),
+      h("line", { x1: "10", y1: "14", x2: "21", y2: "3" })
+    ),
+    user: h(React.Fragment, null,
+      h("path", { d: "M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" }),
+      h("circle", { cx: "12", cy: "7", r: "4" })
+    ),
+    logout: h(React.Fragment, null,
+      h("path", { d: "M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" }),
+      h("polyline", { points: "16 17 21 12 16 7" }),
+      h("line", { x1: "21", y1: "12", x2: "9", y2: "12" })
+    ),
+    shield: h("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }),
+    mail: h(React.Fragment, null,
+      h("path", { d: "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" }),
+      h("polyline", { points: "22,6 12,13 2,6" })
+    ),
+    key: h(React.Fragment, null,
+      h("path", { d: "M21 2l-2 2m-1.5 1.5L14 9l2 2 2-2 2 2 2-2-4.5-4.5z" }),
+      h("circle", { cx: "7.5", cy: "16.5", r: "4.5" })
+    ),
+    lock: h(React.Fragment, null,
+      h("rect", { x: "3", y: "11", width: "18", height: "11", rx: "2", ry: "2" }),
+      h("path", { d: "M7 11V7a5 5 0 0110 0v4" })
+    )
+  };
+
+  return h("svg", {
+    className,
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": "true"
+  }, icons[name] || icons.home);
+}
+
+function GoogleSvg({ size = 18 }) {
+  return h("svg", { width: size, height: size, viewBox: "0 0 24 24", className: "google-icon", "aria-hidden": "true" },
+    h("path", { fill: "#4285F4", d: "M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z" }),
+    h("path", { fill: "#34A853", d: "M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.35 24 12 24z" }),
+    h("path", { fill: "#FBBC05", d: "M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.97 0 12s.45 3.82 1.25 5.42l4.03-3.15z" }),
+    h("path", { fill: "#EA4335", d: "M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.35 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" })
+  );
+}
+
 function AdminLogin({ onAuthenticated }) {
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [sent, setSent] = useState(false);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+
   const signInWithGoogle = async () => {
     if (!supabase) return setStatus("Supabase is not configured.");
     setBusy(true);
@@ -105,6 +212,7 @@ function AdminLogin({ onAuthenticated }) {
       setBusy(false);
     }
   };
+
   const send = async () => {
     if (!supabase) return setStatus("Supabase is not configured.");
     const cleanEmail = email.trim().toLowerCase();
@@ -115,6 +223,7 @@ function AdminLogin({ onAuthenticated }) {
     if (!error) setSent(true);
     setBusy(false);
   };
+
   const verify = async event => {
     event.preventDefault();
     if (!supabase) return setStatus("Supabase is not configured.");
@@ -131,16 +240,46 @@ function AdminLogin({ onAuthenticated }) {
     }
     onAuthenticated(data.session);
   };
-  return h("div", { className: "admin-login" },
-    h("div", { className: "admin-login-card" }, h("p", { className: "eyebrow" }, "SMSR administration"), h("h1", null, "Admin access"),
-      h("p", null, "Sign in with an approved administrator email to manage every editable site record."),
-      h("button", { className: "btn", type: "button", onClick: signInWithGoogle, disabled: busy }, busy ? "Opening Google…" : "Continue with Google"),
-      h("p", { className: "admin-divider" }, "or use an approved email OTP"),
-      h("label", null, "Admin email", h("input", { type: "email", required: true, value: email, placeholder: "admin@example.com", onChange: event => setEmail(event.target.value) })),
-      h("button", { className: "btn alt", type: "button", onClick: send, disabled: busy }, busy ? "Sending…" : sent ? "Resend OTP" : "Send admin OTP"),
-      h("form", { onSubmit: verify },
-        h("label", null, "Verification code", h("input", { type: "text", required: true, value: otp, inputMode: "numeric", autoComplete: "one-time-code", maxLength: 10, placeholder: "Enter code from email", onChange: event => setOtp(event.target.value.replace(/\D/g, "").slice(0, 10)) })),
-        h("button", { className: "btn", type: "submit" }, "Verify admin access")
+
+  return h("div", { className: "admin-login-wrap" },
+    h("div", { className: "admin-login-card admin-glass-panel" },
+      h("div", { className: "admin-login-header" },
+        h("div", { className: "admin-login-badge" },
+          h(AdminIcon, { name: "shield", size: 14 }),
+          "Secure Access"
+        ),
+        h("h1", null, "Admin Portal"),
+        h("p", null, "Sign in with an approved administrator account to manage SMSR content, services and members.")
+      ),
+      h("button", { className: "admin-google-btn", type: "button", onClick: signInWithGoogle, disabled: busy },
+        h(GoogleSvg, { size: 20 }),
+        h("span", null, busy ? "Connecting to Google…" : "Continue with Google")
+      ),
+      h("div", { className: "admin-login-divider" },
+        h("span", null, "or authenticate with email OTP")
+      ),
+      h("label", { className: "admin-glass-label" },
+        h("span", null, "Admin email address"),
+        h("div", { className: "admin-input-wrap" },
+          h(AdminIcon, { name: "mail", size: 18, className: "admin-input-icon" }),
+          h("input", { type: "email", required: true, value: email, placeholder: "admin@example.com", onChange: event => setEmail(event.target.value) })
+        )
+      ),
+      h("button", { className: "btn alt admin-otp-btn", type: "button", onClick: send, disabled: busy },
+        busy ? "Sending…" : sent ? "Resend OTP code" : "Send admin login code"
+      ),
+      h("form", { onSubmit: verify, className: "admin-otp-form" },
+        h("label", { className: "admin-glass-label" },
+          h("span", null, "Verification code"),
+          h("div", { className: "admin-input-wrap" },
+            h(AdminIcon, { name: "key", size: 18, className: "admin-input-icon" }),
+            h("input", { type: "text", required: true, value: otp, inputMode: "numeric", autoComplete: "one-time-code", maxLength: 10, placeholder: "Enter code from email", onChange: event => setOtp(event.target.value.replace(/\D/g, "").slice(0, 10)) })
+          )
+        ),
+        h("button", { className: "btn admin-submit-btn", type: "submit" },
+          h(AdminIcon, { name: "lock", size: 16 }),
+          h("span", null, "Verify & Enter Dashboard")
+        )
       ),
       status && h("p", { className: "admin-status", "aria-live": "polite" }, status)
     )
@@ -603,6 +742,30 @@ function AdminServicesManager() {
     else load();
   };
 
+  const syncOfficialServices = async () => {
+    if (!window.confirm("Sync all 12 official services with official chronology to database? This will update the 12 services and remove deprecated items.")) return;
+    setStatus("Syncing 12 official services to database...");
+    try {
+      for (const item of canonicalServices) {
+        await supabase.from("services").upsert({
+          slug: item.slug,
+          title: item.title,
+          summary: item.summary,
+          sort_order: item.sort_order,
+          active: true,
+          updated_at: new Date().toISOString()
+        });
+      }
+      for (const slug of ["coaching_institute", "career-counseling", "teachers_bureau", "training_placement"]) {
+        await supabase.from("services").delete().eq("slug", slug);
+      }
+      setStatus("Official 12 services synchronized successfully!");
+      load();
+    } catch (err) {
+      setStatus(`Sync error: ${err.message}`);
+    }
+  };
+
   return h("div", null,
     // Services Section Header Form
     h("form", { className: "admin-card-box", onSubmit: saveIntro },
@@ -620,12 +783,15 @@ function AdminServicesManager() {
     ),
 
     h("div", { className: "admin-card-box" },
-      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" } },
         h("div", null,
           h("p", { className: "eyebrow" }, "Services Catalog"),
           h("h2", { style: { margin: 0 } }, `Services Management (${servicesList.length})`)
         ),
-        h("button", { className: "btn", type: "button", onClick: startNew }, "+ Add New Service")
+        h("div", { style: { display: "flex", gap: "10px", alignItems: "center" } },
+          h("button", { className: "btn alt", type: "button", onClick: syncOfficialServices }, "✨ Sync Official 12 Services"),
+          h("button", { className: "btn", type: "button", onClick: startNew }, "+ Add New Service")
+        )
       )
     ),
     h("div", { className: "admin-grid-cards" }, servicesList.map(item =>
@@ -1051,7 +1217,7 @@ function AdminGalleryManager() {
   const [items, setItems] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [isAdding, setIsAdding] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", image_url: "", sort_order: 0, active: true });
+  const [form, setForm] = useState({ title: "", description: "", image_url: "", images: [], sort_order: 0, active: true });
   const [status, setStatus] = useState("");
   const [uploading, setUploading] = useState(false);
   const [intro, setIntro] = useState({ eyebrow: "", title: "", body: "" });
@@ -1104,36 +1270,86 @@ function AdminGalleryManager() {
     }
   };
 
-  const uploadGalleryImage = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const uploadGalleryImages = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
     setUploading(true);
-    setStatus("Uploading picture...");
+    setStatus(`Uploading ${files.length} photo${files.length > 1 ? "s" : ""}...`);
     try {
-      const url = await uploadMediaFile(file, "gallery");
-      setForm(f => ({ ...f, image_url: url }));
-      setStatus("Picture uploaded!");
+      const uploaded = [];
+      for (let i = 0; i < files.length; i++) {
+        setStatus(`Uploading photo ${i + 1} of ${files.length}...`);
+        const url = await uploadMediaFile(files[i], "gallery");
+        if (url) uploaded.push(url);
+      }
+      setForm(f => {
+        const nextImgs = [...(f.images || []), ...uploaded];
+        return {
+          ...f,
+          images: nextImgs,
+          image_url: f.image_url || nextImgs[0] || ""
+        };
+      });
+      setStatus(`Successfully added ${files.length} photo${files.length > 1 ? "s" : ""} to album!`);
     } catch (err) {
-      setStatus(err.message);
+      setStatus(`Upload error: ${err.message}`);
     }
     setUploading(false);
     e.target.value = "";
   };
 
+  const addImageUrl = () => {
+    const url = window.prompt("Enter or paste photo URL:");
+    if (!url || !url.trim()) return;
+    setForm(f => {
+      const nextImgs = [...(f.images || []), url.trim()];
+      return {
+        ...f,
+        images: nextImgs,
+        image_url: f.image_url || nextImgs[0] || ""
+      };
+    });
+  };
+
+  const makeCover = (imgUrl) => {
+    setForm(f => {
+      const nextImgs = [imgUrl, ...(f.images || []).filter(u => u !== imgUrl)];
+      return {
+        ...f,
+        image_url: imgUrl,
+        images: nextImgs
+      };
+    });
+  };
+
+  const removePhoto = (idx) => {
+    setForm(f => {
+      const target = f.images[idx];
+      const nextImgs = f.images.filter((_, i) => i !== idx);
+      return {
+        ...f,
+        images: nextImgs,
+        image_url: f.image_url === target ? (nextImgs[0] || "") : f.image_url
+      };
+    });
+  };
+
   const startNew = () => {
     setEditingId(null);
     setIsAdding(true);
-    setForm({ title: "", description: "", image_url: "", sort_order: items.length + 1, active: true });
+    setForm({ title: "", description: "", image_url: "", images: [], sort_order: items.length + 1, active: true });
     setStatus("");
   };
 
   const editItem = (item) => {
     setEditingId(item.id);
     setIsAdding(true);
+    const imgs = getAlbumImages(item);
     setForm({
       title: item.title || "",
       description: item.description || "",
-      image_url: item.image_url || "",
+      image_url: imgs[0] || item.image_url || "",
+      images: imgs,
       sort_order: item.sort_order ?? 0,
       active: item.active !== false
     });
@@ -1142,11 +1358,14 @@ function AdminGalleryManager() {
 
   const saveItem = async (e) => {
     e.preventDefault();
-    setStatus("Saving...");
+    setStatus("Saving album...");
+    const imgs = form.images && form.images.length > 0 ? form.images : (form.image_url ? [form.image_url] : []);
+    const coverUrl = form.image_url || imgs[0] || "";
+    const storedImageUrl = imgs.length > 1 ? JSON.stringify(imgs) : coverUrl;
     const payload = {
       title: form.title,
       description: form.description || "",
-      image_url: form.image_url || "",
+      image_url: storedImageUrl,
       sort_order: Number(form.sort_order) || 0,
       active: Boolean(form.active),
       updated_at: new Date().toISOString()
@@ -1155,7 +1374,7 @@ function AdminGalleryManager() {
     const { error } = await supabase.from("gallery_items").upsert(payload);
     if (error) setStatus(`Error: ${error.message}`);
     else {
-      setStatus("Gallery item saved!");
+      setStatus("Gallery album saved successfully!");
       setIsAdding(false);
       setEditingId(null);
       load();
@@ -1163,10 +1382,31 @@ function AdminGalleryManager() {
   };
 
   const deleteItem = async (id, title) => {
-    if (!window.confirm(`Delete gallery item "${title}"?`)) return;
+    if (!window.confirm(`Delete gallery album "${title}"?`)) return;
     const { error } = await supabase.from("gallery_items").delete().eq("id", id);
     if (error) alert(`Error: ${error.message}`);
     else load();
+  };
+
+  const syncDefaultAlbumsToDb = async () => {
+    if (!window.confirm("Sync all 6 curated default albums with photography to Supabase?")) return;
+    setStatus("Syncing albums to database...");
+    try {
+      for (const album of defaultAlbums) {
+        await supabase.from("gallery_items").upsert({
+          title: album.title,
+          description: album.description,
+          image_url: JSON.stringify(album.images),
+          sort_order: album.sort_order,
+          active: true,
+          updated_at: new Date().toISOString()
+        });
+      }
+      setStatus("Default albums synchronized successfully!");
+      load();
+    } catch (err) {
+      setStatus(`Sync error: ${err.message}`);
+    }
   };
 
   return h("div", null,
@@ -1186,44 +1426,91 @@ function AdminGalleryManager() {
     ),
 
     h("div", { className: "admin-card-box" },
-      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" } },
         h("div", null,
-          h("p", { className: "eyebrow" }, "Visual Memories"),
-          h("h2", { style: { margin: 0 } }, `Gallery Photos (${items.length})`)
+          h("p", { className: "eyebrow" }, "Visual Memories & Photo Albums"),
+          h("h2", { style: { margin: 0 } }, `Gallery Albums (${items.length})`)
         ),
-        h("button", { className: "btn", type: "button", onClick: startNew }, "+ Add Picture")
+        h("div", { style: { display: "flex", gap: "10px", alignItems: "center" } },
+          h("button", { className: "btn alt", type: "button", onClick: syncDefaultAlbumsToDb }, "✨ Sync Default Albums"),
+          h("button", { className: "btn", type: "button", onClick: startNew }, "+ Create New Album")
+        )
       )
     ),
-    h("div", { className: "admin-grid-cards" }, items.map(item =>
-      h("div", { className: "admin-item-card", key: item.id },
+
+    h("div", { className: "admin-grid-cards" }, items.map(item => {
+      const albumImgs = getAlbumImages(item);
+      const coverUrl = albumImgs[0] || item.image_url;
+
+      return h("div", { className: "admin-item-card", key: item.id },
         h("div", null,
-          item.image_url && h("img", { src: item.image_url, className: "admin-item-thumb", alt: item.title }),
-          h("h3", { style: { margin: "4px 0 6px" } }, item.title),
+          coverUrl ? h("img", { src: coverUrl, className: "admin-item-thumb", alt: item.title }) : h("div", { className: "admin-item-thumb", style: { display: "grid", placeItems: "center", color: "var(--muted)", fontSize: "0.82rem" } }, "No Cover Photo"),
+          h("h3", { style: { margin: "4px 0 4px" } }, item.title),
           item.description && h("p", { style: { fontSize: "0.85rem", color: "var(--muted)", margin: "0 0 10px" } }, item.description),
           h("div", { className: "admin-item-meta" },
             h("span", { className: "admin-status-pill " + (item.active !== false ? "active" : "rejected") }, item.active !== false ? "Published" : "Hidden"),
-            h("span", { style: { fontSize: "0.78rem", color: "var(--muted)" } }, `Order: ${item.sort_order ?? 0}`)
+            h("span", { className: "admin-status-pill", style: { background: "rgba(59,130,246,0.15)", color: "#3B82F6", borderColor: "rgba(59,130,246,0.3)" } }, `📸 ${albumImgs.length} photo${albumImgs.length === 1 ? "" : "s"}`),
+            h("span", { style: { fontSize: "0.78rem", color: "var(--muted)", marginLeft: "auto" } }, `Order: ${item.sort_order ?? 0}`)
+          ),
+          albumImgs.length > 1 && h("div", { style: { display: "flex", gap: "6px", marginTop: "8px", overflowX: "auto" } },
+            albumImgs.slice(0, 5).map((u, i) => h("img", { key: i, src: u, style: { width: "36px", height: "36px", objectFit: "cover", borderRadius: "6px", border: "1px solid var(--line)" } })),
+            albumImgs.length > 5 && h("span", { style: { fontSize: "0.75rem", alignSelf: "center", color: "var(--muted)" } }, `+${albumImgs.length - 5}`)
           )
         ),
-        h("div", { className: "admin-record-actions", style: { marginTop: "12px" } },
-          h("button", { type: "button", onClick: () => editItem(item) }, "Edit"),
+        h("div", { className: "admin-record-actions", style: { marginTop: "14px" } },
+          h("button", { type: "button", onClick: () => editItem(item) }, "Edit Album"),
           h("button", { type: "button", onClick: () => deleteItem(item.id, item.title) }, "Delete")
         )
-      )
-    )),
+      );
+    })),
+
     isAdding && h("form", { className: "admin-card-box", onSubmit: saveItem, style: { border: "2px solid var(--accent)" } },
-      h("p", { className: "eyebrow" }, editingId ? "Edit Picture" : "New Gallery Picture"),
-      h("h2", null, editingId ? `Edit "${form.title}"` : "Add Picture to Gallery"),
-      h("div", { style: { display: "grid", gap: "14px" } },
-        h("label", null, "Photo Title / Caption", h("input", { type: "text", required: true, value: form.title, placeholder: "e.g. Annual Academic Conference", onChange: e => setForm({ ...form, title: e.target.value }) })),
-        h("label", null, "Description / Subtitle", h("textarea", { rows: 2, value: form.description, placeholder: "Details of event or photo", onChange: e => setForm({ ...form, description: e.target.value }) })),
-        h("div", null,
-          h("label", null, "Picture URL", h("input", { type: "text", value: form.image_url, placeholder: "https://... or upload below", onChange: e => setForm({ ...form, image_url: e.target.value }) })),
-          h("div", { className: "admin-upload-row" },
-            h("input", { type: "file", accept: "image/*", disabled: uploading, onChange: uploadGalleryImage }),
-            form.image_url && h("img", { src: form.image_url, className: "admin-img-preview-mini", alt: "Preview" })
-          )
+      h("p", { className: "eyebrow" }, editingId ? "Edit Album" : "New Photo Album"),
+      h("h2", null, editingId ? `Edit "${form.title}"` : "Create New Photo Album"),
+      h("div", { style: { display: "grid", gap: "16px" } },
+        h("label", null, "Album Title / Event Name", h("input", { type: "text", required: true, value: form.title, placeholder: "e.g. Annual Academic Conference 2024", onChange: e => setForm({ ...form, title: e.target.value }) })),
+        h("label", null, "Album Description / Story", h("textarea", { rows: 2, value: form.description, placeholder: "Brief summary of the moments, scholars or activity...", onChange: e => setForm({ ...form, description: e.target.value }) })),
+
+        // Multi-image Album Photos Manager
+        h("div", { style: { background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "14px", padding: "16px" } },
+          h("div", { className: "admin-album-photos-header" },
+            h("div", null,
+              h("b", { style: { fontSize: "1rem" } }, `Album Photos (${form.images?.length || 0})`),
+              h("p", { style: { fontSize: "0.82rem", color: "var(--muted)", margin: "2px 0 0" } }, "Upload as many pictures as you want for this album. Hover a photo to set it as Cover or Delete.")
+            ),
+            h("button", { className: "btn alt", type: "button", style: { padding: "6px 14px", fontSize: "0.82rem" }, onClick: addImageUrl }, "+ Add by URL")
+          ),
+          h("div", { className: "admin-upload-row", style: { margin: "10px 0" } },
+            h("label", { className: "btn", style: { cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "0.88rem" } },
+              uploading ? "⏳ Uploading..." : "📁 Upload Multiple Photos",
+              h("input", { type: "file", multiple: true, accept: "image/*", disabled: uploading, style: { display: "none" }, onChange: uploadGalleryImages })
+            ),
+            uploading && h("span", { className: "admin-status", style: { marginLeft: "10px" } }, status)
+          ),
+          form.images && form.images.length > 0 ? h("div", { className: "admin-album-photos-grid" },
+            form.images.map((imgUrl, idx) => {
+              const isCover = (form.image_url === imgUrl) || (!form.image_url && idx === 0);
+              return h("div", { key: idx, className: "admin-album-photo-card" + (isCover ? " is-cover" : "") },
+                isCover && h("span", { className: "admin-photo-cover-tag" }, "⭐ COVER"),
+                h("img", { src: imgUrl, alt: `Photo ${idx + 1}` }),
+                h("div", { className: "admin-album-photo-overlay" },
+                  h("button", {
+                    type: "button",
+                    className: "admin-photo-btn-delete",
+                    title: "Delete photo from album",
+                    onClick: () => removePhoto(idx)
+                  }, "×"),
+                  !isCover && h("button", {
+                    type: "button",
+                    className: "admin-photo-btn-make-cover",
+                    onClick: () => makeCover(imgUrl)
+                  }, "Make Cover")
+                )
+              );
+            })
+          ) : h("p", { style: { color: "var(--muted)", fontSize: "0.85rem", fontStyle: "italic", margin: "10px 0 0" } }, "No photos added to this album yet. Click \"Upload Multiple Photos\" above to add images!")
         ),
+
         h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", alignItems: "center" } },
           h("label", null, "Display Order", h("input", { type: "number", value: form.sort_order, onChange: e => setForm({ ...form, sort_order: e.target.value }) })),
           h("label", { className: "admin-check", style: { marginTop: "24px" } },
@@ -1232,8 +1519,8 @@ function AdminGalleryManager() {
           )
         )
       ),
-      h("div", { className: "admin-editor-actions", style: { marginTop: "18px" } },
-        h("button", { className: "btn", type: "submit" }, editingId ? "Update Picture" : "Save Picture"),
+      h("div", { className: "admin-editor-actions", style: { marginTop: "20px" } },
+        h("button", { className: "btn", type: "submit" }, editingId ? "Update Album" : "Save Album"),
         h("button", { className: "btn alt", type: "button", onClick: () => { setIsAdding(false); setEditingId(null); } }, "Cancel"),
         status && h("span", { className: "admin-status" }, status)
       )
@@ -1758,60 +2045,93 @@ export default function AdminPage() {
     loadProfile();
     return () => { mounted = false; };
   }, [session]);
-  if (!session || !profile) return h("div", { className: "admin-page" }, h(AdminLogin, { onAuthenticated: setSession }), status && h("p", { className: "admin-status" }, status));
-  return h("div", { className: "admin-page" }, h("div", { className: "wrap admin-wrap admin-wrap-modern" },
-    h("div", { className: "admin-header admin-header-modern" },
-      h("div", null,
-        h("p", { className: "eyebrow" }, "SMSR administration"),
-        h("h1", null, "Admin Dashboard")
-      ),
-      h("div", { className: "admin-header-actions" },
-        h("a", { className: "btn alt", href: "#/home" }, "← View Live Site"),
-        h("span", { className: "admin-user-chip" }, profile?.full_name || session.user.email),
-        h("button", { className: "btn alt", type: "button", onClick: () => supabase.auth.signOut() }, "Sign out")
-      )
-    ),
-    h("div", { className: "admin-layout" },
-      h("nav", { className: "admin-sidebar" },
-        h("p", { className: "admin-sidebar-title" }, "Site Pages & Sections"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "home" ? " active" : ""), onClick: () => setTab("home") }, "🏠 Home"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "about" ? " active" : ""), onClick: () => setTab("about") }, "ℹ️ About"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "services" ? " active" : ""), onClick: () => setTab("services") }, "💼 Services"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "notifications" ? " active" : ""), onClick: () => setTab("notifications") }, "🔔 Notifications"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "reviews" ? " active" : ""), onClick: () => setTab("reviews") }, "⭐ Reviews"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "gallery" ? " active" : ""), onClick: () => setTab("gallery") }, "🖼️ Gallery"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "donate" ? " active" : ""), onClick: () => setTab("donate") }, "❤️ Donate"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "contact" ? " active" : ""), onClick: () => setTab("contact") }, "📞 Contact"),
+  if (!session || !profile) {
+    return h("div", { className: "admin-page" },
+      h(AdminLogin, { onAuthenticated: setSession }),
+      status && h("p", { className: "admin-status", style: { textAlign: "center", marginTop: "16px" } }, status)
+    );
+  }
 
-        h("p", { className: "admin-sidebar-title" }, "Navigation & Site"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "menu_items" ? " active" : ""), onClick: () => setTab("menu_items") }, "🧭 Header Menu Options"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "site_settings" ? " active" : ""), onClick: () => setTab("site_settings") }, "⚙️ Footer & Site Settings"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "membership_plans" ? " active" : ""), onClick: () => setTab("membership_plans") }, "💳 Membership Plans"),
+  const navItem = (id, icon, label) => {
+    const isActive = tab === id;
+    return h("button", {
+      type: "button",
+      className: "admin-nav-item" + (isActive ? " active" : ""),
+      onClick: () => setTab(id)
+    },
+      h(AdminIcon, { name: icon, size: 19 }),
+      h("span", null, label),
+      isActive && h("span", { className: "admin-nav-pill-indicator" })
+    );
+  };
 
-        h("p", { className: "admin-sidebar-title" }, "Members & Submissions"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "users" ? " active" : ""), onClick: () => setTab("users") }, "👥 Users / Categories"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "applications" ? " active" : ""), onClick: () => setTab("applications") }, "📋 Registrations & Duration"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "feedback" ? " active" : ""), onClick: () => setTab("feedback") }, "✉️ Inquiries & Feedback"),
-        h("button", { type: "button", className: "admin-nav-item" + (tab === "audit" ? " active" : ""), onClick: () => setTab("audit") }, "📜 Audit Trail")
+  return h("div", { className: "admin-page" },
+    h("div", { className: "wrap admin-wrap admin-wrap-modern" },
+      h("div", { className: "admin-header admin-header-modern" },
+        h("div", { className: "admin-header-title-box" },
+          h("div", { className: "admin-header-badge" },
+            h("span", { className: "admin-live-dot" }),
+            "SMSR Control Center"
+          ),
+          h("h1", null, "Admin Dashboard")
+        ),
+        h("div", { className: "admin-header-actions" },
+          h("a", { className: "admin-btn-glass", href: "#/home" },
+            h(AdminIcon, { name: "external", size: 16 }),
+            h("span", null, "View Live Site")
+          ),
+          h("div", { className: "admin-user-chip" },
+            h(AdminIcon, { name: "user", size: 16 }),
+            h("span", null, profile?.full_name || session.user.email)
+          ),
+          h("button", { className: "admin-btn-glass admin-btn-danger", type: "button", onClick: () => supabase.auth.signOut() },
+            h(AdminIcon, { name: "logout", size: 16 }),
+            h("span", null, "Sign out")
+          )
+        )
       ),
-      h("main", { className: "admin-main" },
-        tab === "home" ? h(AdminPageManager, { pageSlug: "home", pageTitle: "Home Page" }) :
-        tab === "about" ? h(AdminPageManager, { pageSlug: "about", pageTitle: "About Page" }) :
-        tab === "services" ? h(AdminServicesManager) :
-        tab === "notifications" ? h(AdminNotificationsManager) :
-        tab === "reviews" ? h(AdminReviewsManager) :
-        tab === "gallery" ? h(AdminGalleryManager) :
-        tab === "donate" ? h(AdminPageManager, { pageSlug: "donate", pageTitle: "Donate Page" }) :
-        tab === "contact" ? h(AdminPageManager, { pageSlug: "contact", pageTitle: "Contact Page", isContact: true }) :
-        tab === "menu_items" ? h(AdminMenuManager) :
-        tab === "site_settings" ? h(AdminSettingsManager) :
-        tab === "users" ? h(AdminUsers) :
-        tab === "applications" ? h(AdminApplications) :
-        tab === "audit" ? h(AdminApplicationAudit) :
-        tab === "feedback" ? h(AdminCollection, { table: "feedback", definition: collections.feedback, user: session.user }) :
-        tab === "membership_plans" ? h(AdminCollection, { table: "membership_plans", definition: collections.membership_plans, user: session.user }) :
-        h(AdminCollection, { table: tab, definition: collections[tab], user: session.user })
+      h("div", { className: "admin-layout" },
+        h("nav", { className: "admin-sidebar" },
+          h("p", { className: "admin-sidebar-title" }, "Content & Pages"),
+          navItem("home", "home", "Home"),
+          navItem("about", "about", "About"),
+          navItem("services", "services", "Services"),
+          navItem("notifications", "notifications", "Notifications"),
+          navItem("reviews", "reviews", "Reviews"),
+          navItem("gallery", "gallery", "Gallery"),
+          navItem("donate", "donate", "Donate"),
+          navItem("contact", "contact", "Contact"),
+
+          h("p", { className: "admin-sidebar-title" }, "Navigation & Site"),
+          navItem("menu_items", "menu", "Header Menu Options"),
+          navItem("site_settings", "settings", "Footer & Site Settings"),
+          navItem("membership_plans", "plans", "Membership Plans"),
+
+          h("p", { className: "admin-sidebar-title" }, "Members & Submissions"),
+          navItem("users", "users", "Users / Categories"),
+          navItem("applications", "applications", "Registrations & Duration"),
+          navItem("feedback", "feedback", "Inquiries & Feedback"),
+          navItem("audit", "audit", "Audit Trail")
+        ),
+        h("main", { className: "admin-main" },
+          tab === "home" ? h(AdminPageManager, { pageSlug: "home", pageTitle: "Home Page" }) :
+          tab === "about" ? h(AdminPageManager, { pageSlug: "about", pageTitle: "About Page" }) :
+          tab === "services" ? h(AdminServicesManager) :
+          tab === "notifications" ? h(AdminNotificationsManager) :
+          tab === "reviews" ? h(AdminReviewsManager) :
+          tab === "gallery" ? h(AdminGalleryManager) :
+          tab === "donate" ? h(AdminPageManager, { pageSlug: "donate", pageTitle: "Donate Page" }) :
+          tab === "contact" ? h(AdminPageManager, { pageSlug: "contact", pageTitle: "Contact Page", isContact: true }) :
+          tab === "menu_items" ? h(AdminMenuManager) :
+          tab === "site_settings" ? h(AdminSettingsManager) :
+          tab === "users" ? h(AdminUsers) :
+          tab === "applications" ? h(AdminApplications) :
+          tab === "audit" ? h(AdminApplicationAudit) :
+          tab === "feedback" ? h(AdminCollection, { table: "feedback", definition: collections.feedback, user: session.user }) :
+          tab === "membership_plans" ? h(AdminCollection, { table: "membership_plans", definition: collections.membership_plans, user: session.user }) :
+          h(AdminCollection, { table: tab, definition: collections[tab], user: session.user })
+        )
       )
     )
-  ));
+  );
 }

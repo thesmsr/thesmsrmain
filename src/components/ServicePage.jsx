@@ -1,33 +1,130 @@
-import React from "react";
+import React, { useState } from "react";
 
 const h = React.createElement;
 
-const details = {
+const upcomingSlugs = new Set([
+  "award",
+  "merit_scholarship",
+  "research-journal",
+  "seminar_webinar",
+  "gatepass",
+  "mock_test",
+  "research_guidance",
+  "research_collaboration"
+]);
+
+const upcomingDetails = {
   "award": {
     title: "Award",
-    intro: "Honouring and celebrating exceptional achievements in mathematics, research, teaching and academic leadership.",
-    sections: [
-      ["Recognising excellence", "SMSR awards celebrate researchers, educators and students who demonstrate outstanding commitment, innovation and impact."],
-      ["Annual honours & commendations", "Awards are presented during conferences, seminars and trust celebrations to inspire scholarly leadership."],
-      ["Nominations & eligibility", "Open to researchers, faculty members, young scholars and educational institutions committed to academic advancement."]
-    ]
+    tagline: "Recognising excellence in education, research and academic leadership.",
+    desc: "The SMSR Academic and Research Awards programme is launching soon. Nominations, categories, and eligibility criteria will be announced shortly."
+  },
+  "merit_scholarship": {
+    title: "Merit Scholarship",
+    tagline: "Support for talented students who cannot bear educational tuition fees.",
+    desc: "Our scholarship portal and application guidelines are currently being prepared to support motivated, impecunious students across the country."
+  },
+  "research-journal": {
+    title: "Research Journals",
+    tagline: "Publish original peer-reviewed research across scientific disciplines.",
+    desc: "Our peer-reviewed research journal platform is under development. Call for papers, editorial board announcements, and submission guidelines will be published soon."
   },
   "seminar_webinar": {
     title: "Seminar & Webinar",
-    intro: "Interactive in-person and virtual symposiums connecting scholars, researchers and students with global experts.",
-    sections: [
-      ["Engaging presentations", "Sessions focus on emerging mathematical theories, computational research, pedagogical methods and interdisciplinary studies."],
-      ["Global access & collaboration", "Virtual webinars allow students and faculty across regions to participate, ask questions and collaborate freely."],
-      ["Certificate of participation", "Attendees receive official recognition and networking opportunities with keynote speakers and academic peers."]
-    ]
+    tagline: "Interactive virtual and in-person sessions with leading experts.",
+    desc: "Upcoming schedule for academic seminars, global webinars, and student symposiums will be updated shortly."
   },
   "gatepass": {
     title: "GATEpass",
-    intro: "A dedicated academic gateway providing access to tests, learning resources, guidance and exam pathways.",
+    tagline: "Gateway access to academic resources, exams and institutional opportunities.",
+    desc: "The GATEpass academic assessment and resource access system is launching soon. Registration details will be available on this portal."
+  },
+  "mock_test": {
+    title: "Mock Test",
+    tagline: "Practise under exam conditions before the real thing.",
+    desc: "An upgraded, comprehensive mock test series designed by our expert educators is coming soon to help students excel in examinations."
+  },
+  "research_guidance": {
+    title: "Research Guidance",
+    tagline: "Move your research project forward with structured guidance from idea to final presentation.",
+    desc: "The SMSR Research Guidance programme is launching soon. Dedicated faculty mentors, methodology consultation slots, and review pathways will be announced shortly."
+  },
+  "research_collaboration": {
+    title: "Research Collaboration",
+    tagline: "Fostering inter-institutional partnerships, joint research initiatives and interdisciplinary scholarship.",
+    desc: "Our cross-institutional Research Collaboration network is launching soon. Institutional partnership frameworks, joint grant proposals, and collaborative exchange programmes will be available shortly."
+  }
+};
+
+const serviceDetails = {
+  "book-publication": {
+    title: "Book Publication",
+    intro: "Welcome to our book publication services! Whether you're an academician looking to publish your research work in an edited book or searching for text book publication with your ready manuscript, we've got you covered with ISBN.",
     sections: [
-      ["Comprehensive examination access", "GATEpass supports learners preparing for national-level competitive assessments, entrance tests and higher study."],
-      ["Study materials & mock evaluation", "Access curated question banks, structured test series and mentor feedback designed to build exam readiness."],
-      ["Pathway to scholarship", "Top performers through GATEpass can qualify for merit scholarships, research fellowships and workshop invitations."]
+      [
+        "Textbook Publication",
+        "Are you an educator or expert in your field with valuable insights to share? Publishing a textbook is an excellent way to disseminate your knowledge and contribute to the academic community. We offer comprehensive textbook publication services, including editing, formatting and distribution, to ensure that your textbook reaches its intended audience and makes a meaningful impact in classrooms worldwide."
+      ],
+      [
+        "Edited Book Publication",
+        "We help to publish your article in an edited book. From coordinating submissions to managing the editing process, we'll work closely with you to create a cohesive and compelling edited volume that showcases the breadth and depth of scholarship in your field."
+      ],
+      [
+        "Author Book Publication",
+        "Have you written all articles, novel, memoir or non-fiction book that you're ready to share with the world? Our author book publication services are designed to support writers at every stage of the publishing process. From manuscript evaluation and editing to cover design and marketing, we'll help you bring your book to life and connect with readers who are eager to discover your story."
+      ]
+    ],
+    callout: "No matter what type of book you're looking to publish, we're here to support you every step of the way. Contact us today to learn more about our book publication services and start turning your vision into reality!"
+  },
+  "conference_workshop": {
+    title: "Conferences & Workshops",
+    intro: "We are thrilled to collaborate with various colleges and institutes to bring you a wide range of workshops and conferences designed to enhance your learning and professional development.\n\nOur collaborative efforts with these esteemed institutions allow us to offer you access to top-notch events featuring expert speakers, thought leaders and industry practitioners. Whether you're a student looking to expand your knowledge in a particular field or a professional seeking to stay abreast of the latest trends and advancements, we have something for everyone.",
+    sections: [
+      [
+        "Workshops & Diverse Topics",
+        "Our workshops & Conferences cover a diverse array of topics, including technology, business, healthcare, education and more. From hands-on training sessions to interactive discussions and panel sessions, our workshops are designed to provide you with practical skills and valuable insights that you can apply in your academic and professional endeavours."
+      ],
+      [
+        "Academic & Industry Conferences",
+        "In addition to workshops, we also host conferences that bring together leading minds from academia, industry, and government to discuss key issues and explore new ideas in various fields. Our conferences feature keynote presentations, paper presentations, poster sessions, networking opportunities and paper publications, allowing you to engage with fellow participants and experts in your field of interest."
+      ],
+      [
+        "Enriching Learning Experiences",
+        "Whether you're a student, educator, researcher, or industry professional, we invite you to explore our upcoming events and join us for an enriching learning experience. Be sure to check our website regularly for updates on upcoming workshops and conferences, and don't miss out on the opportunity to expand your knowledge and network with like-minded individuals. We look forward to seeing you at one of our events soon!"
+      ]
+    ],
+    callout: "Institutes, Colleges and Universities are welcome to collaborate with us!"
+  },
+  "faculty_development_programme": {
+    title: "Faculty Development Program",
+    intro: "Welcome to our Faculty Development Programme! We're committed to supporting the growth and success of faculty members through a comprehensive professional development initiative designed to enhance their teaching, research and leadership skills.\n\nOur programme offers a range of training sessions tailored to meet the diverse needs and interests of faculty members at all stages of their careers. Whether you're a new faculty member looking to sharpen your teaching skills, an experienced professor seeking to expand your research portfolio, or an administrator aspiring to enhance your leadership abilities, we have something for you.",
+    sections: [
+      [
+        "Teaching and Learning Strategies",
+        "Learn innovative teaching methods, effective assessment techniques, and strategies for promoting student engagement and success in the classroom."
+      ],
+      [
+        "Research and Scholarship",
+        "Develop your research skills, explore funding opportunities, and stay up-to-date on the latest trends and developments in your field."
+      ],
+      [
+        "Technology Integration",
+        "Discover new tools and technologies to enhance your teaching and research, including learning management systems, digital content creation tools, and online collaboration platforms."
+      ],
+      [
+        "Professional Growth and Leadership",
+        "Hone your leadership skills, cultivate a growth mind set, and learn how to navigate the academic landscape effectively."
+      ]
+    ],
+    callout: "Our programme is designed to be flexible and accessible, with both in-person and virtual offerings available to accommodate busy schedules and diverse learning preferences. We also encourage faculty members to take advantage of one-on-one mentoring and coaching opportunities to receive personalized guidance and support tailored to their specific needs and goals.\n\nBy participating in our Faculty Development Programme, you'll not only enhance your own professional development but also contribute to a vibrant and dynamic academic community dedicated to excellence in teaching, research, and service. Join us today and take your career to the next level!"
+  },
+  "research_guidance": {
+    title: "Research Guidance",
+    intro: "Move your research project forward with structured guidance from idea to final presentation.",
+    sections: [
+      ["Find direction", "Clarify your research question, scope, objectives and the most useful path through the available literature."],
+      ["Build stronger work", "Receive practical support with planning, methodology, academic writing, analysis and presentation."],
+      ["For learners and scholars", "The service is designed for students, researchers and faculty members who want a clearer, more disciplined research process."]
     ]
   },
   "research_collaboration": {
@@ -38,99 +135,417 @@ const details = {
       ["Joint publications & grants", "Facilitating co-authored papers in peer-reviewed journals, collaborative grant applications and book projects."],
       ["Academic exchange network", "Enabling faculty and scholar exchange programmes, shared lab resources and joint conference hosting."]
     ]
-  },
-  "research-journal": {
-    title: "Research Journals",
-    intro: "Publish original research and share valuable academic work with a wider learning community.",
-    sections: [["A place for scholarship", "Our journal service is designed for researchers who want to present focused, original work with a clear academic structure."], ["What we support", "Manuscript preparation, editorial coordination and a considered route from research idea to publication."], ["Who it is for", "Students, scholars, faculty members and independent researchers preparing a paper for publication."]]
-  },
-  "book-publication": {
-    title: "Book Publication",
-    intro: "Take a manuscript from a promising draft to a published book with ISBN support.",
-    sections: [["Textbook publication", "We support educators and subject experts with editing, formatting and distribution for books intended for classrooms and wider academic use."], ["Edited and author books", "Articles, novels, memoirs and non-fiction manuscripts can be shaped into a cohesive edited volume or a finished author publication."], ["From manuscript to reader", "The service supports evaluation, editing, cover design and the practical steps needed to bring a book to life."]]
-  },
-  "conference_workshop": {
-    title: "Conferences",
-    intro: "Learn with expert speakers, thought leaders and practitioners through collaborative academic events.",
-    sections: [["Practical learning", "Workshops cover technology, business, healthcare, education and more through hands-on sessions, discussions and panels."], ["Conferences that connect", "Conferences bring together academia, industry and government through keynote talks, papers, posters, networking and publications."], ["Collaborate with us", "Students, educators, researchers, institutes, colleges and universities are welcome to collaborate on future events."]]
-  },
-  "faculty_development_programme": {
-    title: "Faculty Development Program",
-    intro: "Grow teaching, research and leadership skills through flexible professional development for faculty members.",
-    sections: [["Teaching and learning", "Explore innovative teaching methods, effective assessment and practical ways to improve student engagement."], ["Research and technology", "Develop research skills, discover funding opportunities and use learning management, digital content and collaboration tools effectively."], ["Professional growth", "Flexible in-person and virtual sessions, mentoring and coaching help faculty members build a confident academic practice."]]
-  },
-  "research_guidance": {
-    title: "Research Guidance",
-    intro: "Move your research project forward with structured guidance from idea to final presentation.",
-    sections: [["Find direction", "Clarify your research question, scope, objectives and the most useful path through the available literature."], ["Build stronger work", "Receive practical support with planning, methodology, academic writing, analysis and presentation."], ["For learners and scholars", "The service is designed for students, researchers and faculty members who want a clearer, more disciplined research process."]]
-  },
-  "intelligence_test": {
-    title: "Intelligence Test",
-    intro: "Use structured assessment to understand learning preferences, strengths and possible next steps.",
-    sections: [["What the assessment explores", "The DMIT and brain-fingerprinting material describes multiple intelligence, learning styles, brain dominance, leadership style, thought process and judgement ability."], ["Possible outcomes", "The assessment can support stream selection, detailed career options and extracurricular direction."], ["A wider view of ability", "The service is intended to help families understand a learner’s inborn abilities and preferred channels of learning beyond a single IQ score."]]
-  },
-  "merit_scholarship": {
-    title: "Merit Scholarship",
-    intro: "Help talented students continue learning when tuition and study costs stand in the way.",
-    sections: [["Opportunity without the barrier", "The scholarship service supports bright, motivated learners who need financial assistance to continue their education."], ["What it can enable", "Support may help students access tuition, learning materials, coaching and the confidence to pursue higher study."], ["A shared responsibility", "Scholarships are part of SMSR’s wider purpose of making education more affordable and congenial for every learner."]]
-  },
-  "coaching_institute": {
-    title: "Coaching Institute",
-    intro: "Build academic confidence through structured coaching, personal attention and regular assessment.",
-    sections: [["Courses for different goals", "The institute supports students at different educational levels, including CBSE, ICSE, WBCHSE, WBJEE, JEE Main and JEE Advanced preparation."], ["More than lessons", "Experienced teachers, study materials, interactive classes and regular assessments create a supportive learning environment."], ["Competitive examinations", "The programme also includes preparation for NET, SET and GATE, alongside life skills such as problem-solving, communication and leadership."]]
-  },
-  "career-counseling": {
-    title: "Career Counselling",
-    intro: "Make informed decisions about education, admission and the career path that fits your strengths.",
-    sections: [["Personalised direction", "Experienced counsellors help identify strengths, interests and values through assessments and one-to-one sessions."], ["Practical support", "The service includes career counselling, educational planning and admission assistance."], ["A clear next step", "The aim is to reduce uncertainty and help each learner move toward a fulfilling path with realistic, useful guidance."]]
-  },
-  "teachers_bureau": {
-    title: "Teachers’ Bureau",
-    intro: "Connect educators with teaching opportunities and a professional learning network.",
-    sections: [["For educators", "The bureau is designed to help teachers find relevant opportunities and make their experience more visible to institutions."], ["A stronger academic network", "It brings educators, colleges and learners into closer contact around teaching, mentoring and development."], ["Keep opportunities moving", "New openings and announcements can be shared through the SMSR notifications channel."]]
-  },
-  "mock_test": {
-    title: "Mock Test",
-    intro: "Practise under exam conditions, understand your preparation and approach the real assessment with greater confidence.",
-    sections: [["Practice with purpose", "Mock tests help learners become familiar with timing, question formats and the pressure of completing an examination."], ["Learn from the result", "Reviewing performance can reveal strengths, gaps and the topics that deserve focused revision."], ["For every stage", "The service can support school, entrance and competitive exam preparation alongside coaching and research guidance."]]
-  },
-  "training_placement": {
-    title: "Training & Placement",
-    intro: "Build practical skills and move from preparation toward meaningful professional opportunities.",
-    sections: [["Industry-focused preparation", "Training helps learners strengthen the knowledge, communication and workplace habits needed for their first role."], ["From learning to opportunity", "Placement support connects preparation with possible employers and relevant professional pathways."], ["For emerging professionals", "The service is designed for students, graduates and learners ready to make a confident transition into work."]]
   }
 };
 
+const dmitFaqs = [
+  {
+    q: "1. Does Dermatoglyphics test help us?",
+    lead: "Dermatoglyphics test helps us to know the child for the following measurements:",
+    list: [
+      "a. Brain functioning.",
+      "b. Learning ability and their channel of learning such as visual, auditory etc.",
+      "c. Inborn multiple intelligence."
+    ],
+    tail: "Sometimes we can't understand our child's true ability. This test helps us to know our child's inborn ability of various parameters of learning and interest which will help them to choose their career or in future study. If, we follow the same, successful rate or learning outcomes will be better."
+  },
+  {
+    q: "2. How reliable Dermatoglyphics test?",
+    lead: "Dermatoglyphics test is an exhaustive research outcome. It has been developed by scientists and research experts from worldwide renowned universities based on knowledge from the fields of Genetics, Embryology, Dermatoglyphics, Psychology and Neuroscience. This is the science of communication between Brain and Fingerprints. Our fingerprints are determined by our DNA and they have a direct co-relation to our brain's makeup. At the 13th week of an embryo in the womb, finger ridges which cannot be changed in one's lifetime begin to appear and get completed until the 24th week. This is in tandem with the embryo's brain development. There is a very high degree of accuracy on the outcome of the DMIT analysis based on this co-relation of the brain and fingerprints formation."
+  },
+  {
+    q: "3. What is Intelligence Test?",
+    lead: "Intelligence Test is a modern method of career counseling to choose the best fitted career of your children with the help of statistical & mathematical analysis."
+  },
+  {
+    q: "4. What is the purpose of Intelligence Test?",
+    lead: "By doing Intelligence Test you are able to aware your children's inborn talents by which he/she can minimize his/her labour to maximize his/her success."
+  },
+  {
+    q: "5. What are the parameters known by Intelligence Test?",
+    lead: "(i) Inborn Talents (ii) Multiple Intelligence (iii) Learning Style (iv) Personality Type (v) Stream Selection (sc/arts/comm) (vi) Extra Curriculum Activity"
+  },
+  {
+    q: "6. What is our UNIK report?",
+    lead: "Ur Neurological Impression Knowledge Report."
+  },
+  {
+    q: "7. How does Dermatoglyphics different the IQ test?",
+    lead: "IQ test is different from the Dermatoglyphics test because Dermatoglyphics test will analyze the data collected from Biometric capture. IQ mainly deals with logical and mathematical intelligence test. Sometimes IQ test may vary due to the different mood and emotion. But, Dermatoglyphics test is totally unique test for children as well as for any age group."
+  },
+  {
+    q: "8. Is this test applicable for any age group?",
+    lead: "Yes, this test is applicable for any age group from 5+ years. Logic behind this is Finger's ridge pattern and their count will be unique after 5 years of age group. This test is applicable for for any age group of people to know better about themselves."
+  },
+  {
+    q: "9. Is my report good or bad?",
+    lead: "This report is not a blood test report or even an IQ test report that it would be good or bad. This is an insight into your congenital abilities and hence it would help you to understand yourself better. If utilized correctly, the report helps you for long time."
+  }
+];
+
+function renderChevron(isOpen, className) {
+  return h("svg", {
+    className: className + (isOpen ? " open" : ""),
+    width: "18",
+    height: "18",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2.5",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    style: {
+      transition: "transform 0.25s ease",
+      transform: isOpen ? "rotate(180deg)" : "rotate(0deg)"
+    }
+  },
+    h("polyline", { points: "6 9 12 15 18 9" })
+  );
+}
+
+function IntelligenceTestPage({ session }) {
+  // DMIT dropdowns: mutual exclusion (only one open at a time)
+  const [openDmitDropdown, setOpenDmitDropdown] = useState("multipleIntelligence");
+  // FAQ accordion: mutual exclusion (only one open at a time)
+  const [openFaq, setOpenFaq] = useState(0);
+
+  const handleDmitHover = (key) => {
+    setOpenDmitDropdown(key);
+  };
+
+  const handleDmitToggle = (key) => {
+    setOpenDmitDropdown(prev => prev === key ? null : key);
+  };
+
+  const handleFaqToggle = (idx) => {
+    setOpenFaq(prev => prev === idx ? null : idx);
+  };
+
+  const isMiOpen = openDmitDropdown === "multipleIntelligence";
+  const isLsOpen = openDmitDropdown === "learningStyles";
+
+  return h("div", { className: "page-view service-page" },
+    // Page Intro with aligned broad typography
+    h("div", { className: "page-intro wrap" },
+      h("p", { className: "eyebrow" }, "SMSR Assessment Service"),
+      h("h1", null, "Intelligence Test"),
+      h("p", { className: "dmit-page-subtitle" },
+        "Brain Fingerprinting Analysis (BFA) and Dermatoglyphics Multiple Intelligence Test (DMIT)"
+      )
+    ),
+
+    h("section", { className: "page-section" },
+      h("div", { className: "wrap dmit-container" },
+        // 1. Scientific Foundation: Dual-Card Overview Layout
+        h("div", { className: "dmit-overview-grid" },
+          // Card 1: BFA
+          h("div", { className: "dmit-overview-card" },
+            h("span", { className: "dmit-overview-badge" }, "🧠 Brainwave Analysis"),
+            h("h3", null, "Brain Fingerprinting Analysis (BFA)"),
+            h("p", null, "Brain fingerprinting Analysis (BFA) detects hidden information stored in the brain by measuring brainwaves. When the brain processes information in specific ways, characteristic brainwave patterns can be detected through computer analysis of the brain responses."),
+            h("p", null, "Brain fingerprinting Analysis provides an objective method to detect characteristics of human brain which will also reflect to the human nature. BFA could be done by Dermatoglyphics Multiple Intelligence Test (DMIT).")
+          ),
+
+          // Card 2: DMIT
+          h("div", { className: "dmit-overview-card" },
+            h("span", { className: "dmit-overview-badge" }, "🔬 Dermatoglyphic Science"),
+            h("h3", null, "Dermatoglyphics Multiple Intelligence Test (DMIT)"),
+            h("p", null, "DMIT is a set of evaluation systems developed by scientists and medical experts based on Genetics, Embryology, Dermatoglyphics, Neuroscience and Paediatrics Psychology through methods of observation, record, comparison and summarization in combination with clinical experience."),
+            h("p", null, "Dr. Harold Cummins projected the word ‘Dermatoglyphics’ – the scientific study of skin ridge patterns found on the palms of human hands. Dr. Cummins achieved world recognition as the “Father of Dermatoglyphics”.")
+          )
+        ),
+
+        // 2. Main Two-Column Orientation Grid (WHAT DMIT DO? on left, RESULT OF DMIT on right)
+        h("div", { className: "dmit-main-grid" },
+          // Left Column: 10 Evaluated Dimensions
+          h("div", { className: "dmit-parameters-col" },
+            h("div", { className: "dmit-col-head" },
+              h("h2", { className: "dmit-subhead" }, "WHAT DMIT DO?"),
+              h("p", { className: "dmit-col-desc" }, "10 core scientific dimensions evaluated through comprehensive dermatoglyphic analysis.")
+            ),
+
+            h("div", { className: "dmit-items-list" },
+              // 1. DISC Assessment
+              h("div", { className: "dmit-item-box" },
+                h("div", { className: "dmit-item-static" },
+                  h("span", { className: "dmit-item-arrow" }, "➤"),
+                  "DISC ASSESSMENT BY SWOT ANALYSIS"
+                )
+              ),
+
+              // 2. MULTIPLE INTELLIGENCE (Interactive Dropdown with hover & click)
+              h("div", {
+                className: "dmit-item-box has-dropdown" + (isMiOpen ? " active" : ""),
+                onMouseEnter: () => handleDmitHover("multipleIntelligence")
+              },
+                h("button", {
+                  type: "button",
+                  className: "dmit-item-btn",
+                  onClick: () => handleDmitToggle("multipleIntelligence"),
+                  "aria-expanded": isMiOpen
+                },
+                  h("span", null,
+                    h("span", { className: "dmit-item-arrow" }, "➤"),
+                    "MULTIPLE INTELLIGENCE"
+                  ),
+                  renderChevron(isMiOpen, "dmit-chevron")
+                ),
+                isMiOpen && h("div", { className: "dmit-white-dropdown" },
+                  h("ul", null,
+                    h("li", null, "INTRAPERSONAL INTELLIGENCE"),
+                    h("li", null, "INTERPERSONAL INTELLIGENCE"),
+                    h("li", null, "LOGICAL/MATHEMATICAL INTELLIGENCE"),
+                    h("li", null, "IMAGINATION INTELLIGENCE"),
+                    h("li", null, "BODILY KINESTHETIC INTELLIGENCE",
+                      h("ul", null,
+                        h("li", null, "FINE MOTOR"),
+                        h("li", null, "GROSS MOTOR")
+                      )
+                    ),
+                    h("li", null, "LINGUISTIC/VERBAL INTELLIGENCE"),
+                    h("li", null, "MUSICAL INTELLIGENCE"),
+                    h("li", null, "NATURALIST/OBSERVATION INTELLIGENCE"),
+                    h("li", null, "VISUAL/SPATIAL INTELLIGENCE")
+                  )
+                )
+              ),
+
+              // 3. TFRC
+              h("div", { className: "dmit-item-box" },
+                h("div", { className: "dmit-item-static" },
+                  h("span", { className: "dmit-item-arrow" }, "➤"),
+                  "TOTAL FINGER RIDGE COUNT (TFRC)"
+                )
+              ),
+
+              // 4. Brain Dominance
+              h("div", { className: "dmit-item-box" },
+                h("div", { className: "dmit-item-static" },
+                  h("span", { className: "dmit-item-arrow" }, "➤"),
+                  "BRAIN DOMINANCE"
+                )
+              ),
+
+              // 5. Judgement Ability
+              h("div", { className: "dmit-item-box" },
+                h("div", { className: "dmit-item-static" },
+                  h("span", { className: "dmit-item-arrow" }, "➤"),
+                  "JUDGEMENT ABILITY USING SENSES"
+                )
+              ),
+
+              // 6. Thought Process
+              h("div", { className: "dmit-item-box" },
+                h("div", { className: "dmit-item-static" },
+                  h("span", { className: "dmit-item-arrow" }, "➤"),
+                  "THOUGHT PROCESS"
+                )
+              ),
+
+              // 7. Leadership Style
+              h("div", { className: "dmit-item-box" },
+                h("div", { className: "dmit-item-static" },
+                  h("span", { className: "dmit-item-arrow" }, "➤"),
+                  "LEADERSHIP STYLE"
+                )
+              ),
+
+              // 8. Quotients
+              h("div", { className: "dmit-item-box" },
+                h("div", { className: "dmit-item-static" },
+                  h("span", { className: "dmit-item-arrow" }, "➤"),
+                  "QUOTIENTS"
+                )
+              ),
+
+              // 9. LEARNING STYLES (Interactive Dropdown with hover & click)
+              h("div", {
+                className: "dmit-item-box has-dropdown" + (isLsOpen ? " active" : ""),
+                onMouseEnter: () => handleDmitHover("learningStyles")
+              },
+                h("button", {
+                  type: "button",
+                  className: "dmit-item-btn",
+                  onClick: () => handleDmitToggle("learningStyles"),
+                  "aria-expanded": isLsOpen
+                },
+                  h("span", null,
+                    h("span", { className: "dmit-item-arrow" }, "➤"),
+                    "LEARNING STYLES"
+                  ),
+                  renderChevron(isLsOpen, "dmit-chevron")
+                ),
+                isLsOpen && h("div", { className: "dmit-white-dropdown" },
+                  h("ul", null,
+                    h("li", null, "VISUAL LEARNER"),
+                    h("li", null, "AUDITORY LEARNER"),
+                    h("li", null, "KINESTHETIC LEARNER")
+                  )
+                )
+              ),
+
+              // 10. ATD Angle
+              h("div", { className: "dmit-item-box" },
+                h("div", { className: "dmit-item-static" },
+                  h("span", { className: "dmit-item-arrow" }, "➤"),
+                  "ATD (AXIAL TRIDUS RADII) ANGLE"
+                )
+              )
+            )
+          ),
+
+          // Right Column: Result of DMIT & Practical Application
+          h("div", { className: "dmit-results-col" },
+            h("div", { className: "dmit-col-head" },
+              h("h2", { className: "dmit-subhead" }, "RESULT OF DMIT"),
+              h("p", { className: "dmit-col-desc" }, "Actionable guidance and clarity gained from the assessment.")
+            ),
+
+            h("div", { className: "dmit-results-stack" },
+              h("div", { className: "dmit-result-card" },
+                h("span", { className: "service-detail-number" }, "01"),
+                h("h3", null, "Stream Selection"),
+                h("p", null, "Accurate academic guidance aligning subjects with innate cognitive strengths (Science, Commerce, Arts).")
+              ),
+              h("div", { className: "dmit-result-card" },
+                h("span", { className: "service-detail-number" }, "02"),
+                h("h3", null, "Detailed Career Options"),
+                h("p", null, "Personalized roadmaps for higher education and future professional pathways based on inborn talents.")
+              ),
+              h("div", { className: "dmit-result-card" },
+                h("span", { className: "service-detail-number" }, "03"),
+                h("h3", null, "Extra Curricular Activity"),
+                h("p", null, "Discover natural talents in arts, sports, logic and leadership beyond academics.")
+              ),
+              h("div", { className: "dmit-unik-card" },
+                h("span", { className: "dmit-unik-badge" }, "📋 UNIK Report"),
+                h("h4", null, "Ur Neurological Impression Knowledge"),
+                h("p", null, "Applicable for any age group from 5+ years. Understand congenital abilities to maximize success with focused effort."),
+                h("a", { className: "btn sm", href: session?.user ? "#/dashboard" : "#/membership" }, "Schedule Assessment")
+              )
+            )
+          )
+        ),
+
+        // 3. Frequently Asked Questions Section (9 questions, mutual exclusion toggle)
+        h("div", { className: "dmit-faq-section" },
+          h("h2", null, "Frequently Asked Questions"),
+          h("p", { className: "faq-lead" }, "Find clarity on Brain Fingerprinting Analysis, testing methodology, and how DMIT empowers students and educators."),
+          h("div", { className: "faq-accordion" },
+            dmitFaqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return h("div", {
+                className: "faq-item" + (isOpen ? " open" : ""),
+                key: idx
+              },
+                h("button", {
+                  type: "button",
+                  className: "faq-header",
+                  onClick: () => handleFaqToggle(idx),
+                  "aria-expanded": isOpen
+                },
+                  h("span", null, faq.q),
+                  renderChevron(isOpen, "faq-chevron")
+                ),
+                isOpen && h(React.Fragment, null,
+                  h("div", { className: "faq-accent-bar" }),
+                  h("div", { className: "faq-body" },
+                    faq.lead && h("p", null, faq.lead),
+                    faq.list && h("ul", { className: "faq-list" },
+                      faq.list.map((item, liIdx) => h("li", { key: liIdx }, item))
+                    ),
+                    faq.tail && h("p", null, faq.tail)
+                  )
+                )
+              );
+            })
+          )
+        ),
+
+        // 4. Inquire & Action CTA Card
+        h("div", { className: "dmit-cta-card" },
+          h("div", { className: "dmit-cta-info" },
+            h("h3", null, "Ready to Unlock Your Inborn Potential?"),
+            h("p", null, "Book a personalized Brain Fingerprinting Analysis & DMIT assessment with SMSR experts.")
+          ),
+          h("div", { className: "dmit-cta-actions" },
+            h("a", { className: "btn", href: session?.user ? "#/dashboard" : "#/membership" }, "Inquire about Intelligence Test"),
+            h("a", { className: "btn alt", href: "#/services" }, "Back to services")
+          )
+        )
+      )
+    )
+  );
+}
+
 export default function ServicePage({ slug, content, sections, cmsAvailable, session }) {
-  const fallback = details[slug] || details["research-journal"];
-  if (!content && cmsAvailable) {
+  // 1. Intelligence Test Page
+  if (slug === "intelligence_test") {
+    return h(IntelligenceTestPage, { session });
+  }
+
+  // 2. Upcoming Service Pages
+  if (upcomingSlugs.has(slug)) {
+    const upInfo = upcomingDetails[slug] || { title: content?.title || "Upcoming Service", tagline: "Coming soon", desc: "This service will launch soon." };
     return h("div", { className: "page-view service-page" },
-      h("div", { className: "page-intro" }, h("p", { className: "eyebrow" }, "SMSR service"), h("h1", null, "Service unavailable"), h("p", null, "This service is not currently published.")),
-      h("div", { className: "service-page-actions wrap" }, h("a", { className: "btn", href: "#/services" }, "Back to services"))
+      h("div", { className: "page-intro wrap" },
+        h("p", { className: "eyebrow" }, "SMSR Service • Coming Soon"),
+        h("h1", null, upInfo.title),
+        h("p", null, upInfo.tagline)
+      ),
+      h("section", { className: "page-section wrap" },
+        h("div", { className: "upcoming-hero" },
+          h("div", { className: "upcoming-badge" }, "🚀 UPCOMING"),
+          h("h2", null, `${upInfo.title} is Coming Soon`),
+          h("p", null, upInfo.desc),
+          h("div", { style: { display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" } },
+            h("a", { className: "btn", href: session?.user ? "#/dashboard" : "#/membership" }, "Express interest / Inquire"),
+            h("a", { className: "btn alt", href: "#/services" }, "Back to services")
+          )
+        )
+      ),
+      h("div", { className: "service-page-actions wrap" },
+        h("a", { className: "btn alt", href: "#/services" }, "← Back to all services")
+      )
     );
   }
-  const service = content ? {
-    title: content.title,
-    intro: content.summary || content.body,
+
+  // 3. Detailed Service Pages
+  const fallback = serviceDetails[slug] || serviceDetails["book-publication"];
+  const service = {
+    title: content?.title || fallback?.title || "SMSR Service",
+    intro: content?.summary || content?.body || fallback?.intro || "",
     sections: Array.isArray(sections) && sections.length
       ? sections.map(section => [section.title, section.body])
-      : [[content.title, content.body || content.summary]]
-  } : fallback;
+      : (fallback?.sections || []),
+    callout: fallback?.callout
+  };
+
   return h("div", { className: "page-view service-page" },
-    h("div", { className: "page-intro" },
-      h("p", { className: "eyebrow" }, "SMSR service"),
+    h("div", { className: "page-intro wrap" },
+      h("p", { className: "eyebrow" }, "SMSR Service"),
       h("h1", null, service.title),
-      h("p", null, service.intro)
+      h("div", { style: { whiteSpace: "pre-line", color: "var(--muted)", marginTop: "12px", fontSize: "1.08rem", lineHeight: "1.7", maxWidth: "80ch" } }, service.intro)
     ),
-    h("section", { className: "page-section" }, h("div", { className: "wrap service-detail-grid" },
-      service.sections.filter(section => section[0] || section[1]).map((section, index) => h("article", { className: "service-detail", key: section[0] + index },
-        h("span", { className: "service-detail-number" }, "0" + (index + 1)),
-        h("h2", null, section[0]),
-        h("p", null, section[1])
-      ))
-    )),
+
+    service.sections.length > 0 && h("section", { className: "page-section" },
+      h("div", { className: "wrap service-detail-grid" },
+        service.sections.map((section, index) => h("article", { className: "service-detail", key: section[0] + index },
+          h("span", { className: "service-detail-number" }, "0" + (index + 1)),
+          h("h2", null, section[0]),
+          h("p", null, section[1])
+        ))
+      )
+    ),
+
+    service.callout && h("section", { className: "wrap" },
+      h("div", { className: "service-callout-box" },
+        h("p", { style: { margin: 0, whiteSpace: "pre-line" } }, service.callout)
+      )
+    ),
+
     h("div", { className: "service-page-actions wrap" },
-      h("a", { className: "btn", href: session?.user ? "#/dashboard" : "#/membership" }, session?.user ? "Ask about this service" : "Ask about this service"),
+      h("a", { className: "btn", href: session?.user ? "#/dashboard" : "#/membership" }, "Ask about this service"),
       h("a", { className: "btn alt", href: "#/services" }, "Back to services")
     )
   );
