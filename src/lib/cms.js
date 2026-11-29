@@ -2,17 +2,32 @@ import { supabase } from "./supabase.js";
 import { canonicalServices } from "../data.js";
 import { mergeGallery, defaultAlbums } from "./gallery.js";
 
-const deprecatedSlugs = new Set(["coaching_institute", "teachers_bureau"]);
+const deprecatedSlugs = new Set([
+  "coaching_institute",
+  "teachers_bureau",
+  "faculty_development_programme",
+  "faculty_development",
+  "faculty-development",
+  "career-counseling",
+  "career-counselling",
+  "career_counselling"
+]);
 
 const legacySeedTitles = new Set([
   "research journal",
   "book publication",
   "conference & workshop",
   "faculty development",
+  "faculty development programme",
   "research guidance",
   "intelligence test",
   "merit scholarship",
-  "mock test"
+  "mock test",
+  "training & placement",
+  "training and placement",
+  "career counselling",
+  "career counseling",
+  "fdp, seminar, webinar & workshop"
 ]);
 
 export function mergeServices(dbServices = []) {
@@ -20,6 +35,10 @@ export function mergeServices(dbServices = []) {
   (dbServices || []).forEach(item => {
     if (item && item.slug) {
       dbMap.set(item.slug, item);
+      // Map hyphenated or alternate career counseling slug to canonical career_counseling
+      if ((item.slug === "career-counseling" || item.slug === "career-counselling" || item.slug === "career_counselling") && !dbMap.has("career_counseling")) {
+        dbMap.set("career_counseling", { ...item, slug: "career_counseling" });
+      }
     }
   });
 
@@ -37,16 +56,36 @@ export function mergeServices(dbServices = []) {
     };
   });
 
-  // Include any extra non-deprecated services created in Supabase
-  const extraServices = (dbServices || []).filter(item =>
-    item && item.slug && !deprecatedSlugs.has(item.slug) && !canonicalServices.some(c => c.slug === item.slug)
-  );
+  // Include only genuine extra non-deprecated, non-duplicate services created in Supabase
+  const isDuplicateOrDeprecated = item => {
+    if (!item || !item.slug) return true;
+    const slugNorm = item.slug.trim().toLowerCase().replace(/-/g, "_");
+    const titleNorm = (item.title || "").trim().toLowerCase();
+    if (deprecatedSlugs.has(item.slug) || deprecatedSlugs.has(slugNorm)) return true;
+    if (legacySeedTitles.has(titleNorm)) return true;
+    return canonicalServices.some(c =>
+      c.slug === item.slug ||
+      c.slug === slugNorm ||
+      c.title.trim().toLowerCase() === titleNorm
+    );
+  };
+
+  const extraServices = (dbServices || []).filter(item => !isDuplicateOrDeprecated(item));
 
   return [...mergedCanonical, ...extraServices];
 }
 
 export async function loadCms() {
   if (!supabase) return { services: canonicalServices, gallery: defaultAlbums };
+
+  // Proactively clean up deprecated legacy rows and refresh training_placement in background
+  try {
+    for (const slug of deprecatedSlugs) {
+      supabase.from("services").delete().eq("slug", slug).then(() => {});
+    }
+    supabase.from("services").update({ title: "Internship, Training & Placement" }).eq("slug", "training_placement").then(() => {});
+  } catch (_) {}
+
   const [servicesRes, gallery, reviews, pages, notifications, pageSections, settings] = await Promise.all([
     supabase.from("services").select("*").order("sort_order"),
     supabase.from("gallery_items").select("*").order("sort_order"),

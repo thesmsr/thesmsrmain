@@ -641,8 +641,15 @@ function AdminServicesManager() {
   const [introStatus, setIntroStatus] = useState("");
 
   const load = async () => {
+    // Proactively clean up deprecated legacy slugs
+    for (const slug of ["coaching_institute", "teachers_bureau", "faculty_development_programme", "faculty_development", "career-counseling"]) {
+      supabase.from("services").delete().eq("slug", slug).then(() => {});
+    }
+    supabase.from("services").update({ title: "Internship, Training & Placement" }).eq("slug", "training_placement").then(() => {});
+
     const { data } = await supabase.from("services").select("*").order("sort_order");
-    setServicesList(data || []);
+    const deprecated = new Set(["coaching_institute", "teachers_bureau", "faculty_development_programme", "faculty_development", "career-counseling"]);
+    setServicesList((data || []).filter(item => !deprecated.has(item.slug)));
   };
 
   const loadIntro = async () => {
@@ -769,7 +776,15 @@ function AdminServicesManager() {
           updated_at: new Date().toISOString()
         });
       }
-      for (const slug of ["coaching_institute", "teachers_bureau"]) {
+      for (const slug of [
+        "coaching_institute",
+        "teachers_bureau",
+        "faculty_development_programme",
+        "faculty_development",
+        "career-counseling",
+        "career-counselling",
+        "career_counselling"
+      ]) {
         await supabase.from("services").delete().eq("slug", slug);
       }
       setStatus("Official services synchronized successfully!");
@@ -802,7 +817,7 @@ function AdminServicesManager() {
           h("h2", { style: { margin: 0 } }, `Services Management (${servicesList.length})`)
         ),
         h("div", { style: { display: "flex", gap: "10px", alignItems: "center" } },
-          h("button", { className: "btn alt", type: "button", onClick: syncOfficialServices }, "✨ Sync Official 12 Services"),
+          h("button", { className: "btn alt", type: "button", onClick: syncOfficialServices }, "✨ Sync Official 20 Services"),
           h("button", { className: "btn", type: "button", onClick: startNew }, "+ Add New Service")
         )
       )
