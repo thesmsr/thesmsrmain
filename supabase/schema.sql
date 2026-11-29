@@ -457,11 +457,11 @@ insert into public.page_sections
   (page_slug, section_key, eyebrow, title, body, secondary_body, link_label, link_url, sort_order)
 values
   ('home', 'services-intro', 'The society is engaged to render', 'Services', 'From publishing your research to preparing for your first job, each service is run by the trust and open to learners and educators.', '', '', '', 1),
-  ('home', 'hero-primary', '', '', '', '', 'Join as a student', '#/membership', 0),
+  ('home', 'hero-primary', '', '', '', '', 'Join as a student', '#/membership?role=Student&mode=register', 0),
   ('home', 'hero-secondary', '', '', '', '', 'Explore our services', '#/services', 1),
   ('home', 'join-intro', 'Join the trust', 'Choose how you want to take part', 'Students, academic staff, graduates and supporters can all find a place in the SMSR community.', '', '', '', 1),
-  ('home', 'join-student', '', 'Join as a student', 'Find guidance, scholarships, coaching, mock tests and career support built around your next step.', 'Student registration', 'Student registration', 'https://forms.gle/UDkECPGySTJweLL46', 2),
-  ('home', 'join-faculty', '', 'Join as a faculty member', 'Contribute your experience through research, teaching, workshops, mentoring and our academic network.', 'Faculty registration', 'Faculty registration', 'https://forms.gle/UDkECPGySTJweLL46', 3),
+  ('home', 'join-student', '', 'Join as a student', 'Find guidance, scholarships, coaching, mock tests and career support built around your next step.', 'Student registration', 'Student registration', '#/membership?role=Student&mode=register', 2),
+  ('home', 'join-faculty', '', 'Join as a faculty member', 'Contribute your experience through research, teaching, workshops, mentoring and our academic network.', 'Faculty registration', 'Faculty registration', '#/membership?role=Faculty&mode=register', 3),
   ('home', 'gallery-intro', 'Gallery', 'A record of learning in motion', 'Explore the work, gatherings and people that make the SMSR community active.', '', '', '', 1),
   ('home', 'reviews-intro', 'Our community', 'People who have worked with us', 'Educators and professionals from colleges, universities and companies in India and abroad.', '', '', '', 1),
   ('services', 'services-intro', 'Our work', 'Services that open a path forward.', 'From publishing research to preparing for a first job, each service is run by the trust and open to learners and educators.', '', '', '', 1),

@@ -6,7 +6,7 @@ const h = React.createElement;
 export default function HomeSection({ content, sections, session }) {
   const hasCmsSections = Array.isArray(sections);
   const ctas = hasCmsSections ? sections.filter(section => section.section_key.startsWith("hero-")) : [
-    { link_label: "Join as a student", link_url: "#/membership" },
+    { link_label: "Join as a student", link_url: "#/membership?role=Student&mode=register" },
     { link_label: "Explore our services", link_url: "#/services" }
   ];
   const filteredCtas = session?.user ? ctas.filter(cta => !(cta.link_url && cta.link_url.includes("membership"))) : ctas;

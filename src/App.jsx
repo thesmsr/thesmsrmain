@@ -14,17 +14,19 @@ import { supabase, isSuperAdminEmail } from "./lib/supabase";
 const h = React.createElement;
 const AUTH_TARGET_KEY = "smsr_auth_target";
 const getAuthTarget = () => new URLSearchParams(window.location.search).get("auth_target") || localStorage.getItem(AUTH_TARGET_KEY);
-const routes = ["home", "about", "services", "notifications", "reviews", "gallery", "membership", "account", "dashboard", "donate", "contact", "terms", "privacy", "refund", "admin"];
+const routes = ["home", "about", "services", "notifications", "reviews", "gallery", "membership", "register", "registration", "account", "dashboard", "donate", "contact", "terms", "privacy", "refund", "admin"];
 const getRoute = () => {
-  const hash = window.location.hash;
-  const search = window.location.search;
-  const route = hash.replace(/^#\/?/, "");
+  const hash = window.location.hash || "";
+  const search = window.location.search || "";
+  const cleanHash = hash.replace(/^#\/?/, "");
+  const route = cleanHash.split("?")[0].replace(/\/+$/, "");
 
   // Handle OAuth callback: redirect to stored target (implicit or PKCE)
-  if (route.startsWith("access_token=") || route.startsWith("error_description=") || route.startsWith("error=") || search.includes("code=") || search.includes("error=")) {
+  if (cleanHash.startsWith("access_token=") || cleanHash.startsWith("error_description=") || cleanHash.startsWith("error=") || search.includes("code=") || search.includes("error=")) {
     return getAuthTarget() || "membership";
   }
   if (route.startsWith("service/") && route.length > "service/".length) return route;
+  if (route === "register" || route === "registration") return "membership";
   return routes.includes(route) ? route : "home";
 };
 
@@ -42,7 +44,8 @@ export default function App() {
   const handleSelectSection = (href) => {
     setActiveSection(href);
     if (href.startsWith("#/")) {
-      setPage(href.slice(2) || "home");
+      const clean = href.slice(2).split("?")[0].replace(/\/+$/, "") || "home";
+      setPage(clean === "register" || clean === "registration" ? "membership" : clean);
       window.scrollTo(0, 0);
     }
   };

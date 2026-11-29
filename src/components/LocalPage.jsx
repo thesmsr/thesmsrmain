@@ -430,9 +430,30 @@ function ContactPage({ content, sections }) {
   );
 }
 
+const parseAuthParams = () => {
+  const hash = window.location.hash || "";
+  const queryIdx = hash.indexOf("?");
+  const hashQuery = queryIdx !== -1 ? hash.slice(queryIdx + 1) : "";
+  const search = window.location.search ? window.location.search.slice(1) : "";
+  const params = new URLSearchParams(hashQuery || search);
+  const roleParam = params.get("role") || params.get("category");
+  const isRegister = params.get("mode") === "register" || params.get("register") === "true" || params.get("register") === "1" || hash.includes("register") || hash.includes("registration");
+
+  let validRole = null;
+  if (roleParam) {
+    const match = ["Student", "Faculty", "Member", "Admin"].find(r => r.toLowerCase() === roleParam.toLowerCase());
+    if (match) validRole = match;
+  }
+  return {
+    selected: validRole || (isRegister ? "Student" : null),
+    registering: Boolean(isRegister)
+  };
+};
+
 function LoginPage({ session }) {
-  const [selected, setSelected] = useState(null);
-  const [registering, setRegistering] = useState(false);
+  const initial = parseAuthParams();
+  const [selected, setSelected] = useState(initial.selected);
+  const [registering, setRegistering] = useState(initial.registering);
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [status, setStatus] = useState("");
@@ -443,6 +464,17 @@ function LoginPage({ session }) {
       window.location.hash = "#/dashboard";
     }
   }, [session]);
+
+  useEffect(() => {
+    const handleHash = () => {
+      const parsed = parseAuthParams();
+      if (parsed.selected !== null) setSelected(parsed.selected);
+      if (parsed.registering !== undefined) setRegistering(parsed.registering);
+    };
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+
   const options = [
     ["01", "Student", "Access student services, applications and learning support."],
     ["02", "Faculty", "Manage faculty participation, research and academic programmes."],
@@ -513,15 +545,22 @@ function LoginPage({ session }) {
     window.location.hash = dest;
   };
   return h("div", { className: "page-view section-page login-page" },
-    h("div", { className: "page-intro" }, h("p", { className: "eyebrow" }, "Secure access"), h("h1", null, "Choose your login"), h("p", null, "Select the portal that matches your role in the SMSR community.")),
+    h("div", { className: "page-intro" },
+      h("p", { className: "eyebrow" }, registering ? "Member registration" : "Secure access"),
+      h("h1", null, registering ? (selected ? `${selected} Registration` : "Member Registration") : (selected ? `${selected} Portal` : "Choose your login")),
+      h("p", null, registering ? "Complete your application below to become an official registered member of SMSR." : "Select the portal that matches your role in the SMSR community.")
+    ),
     h("section", { className: "page-section" }, h("div", { className: "wrap" },
       h("div", { className: "login-shell" + (selected ? " has-selection" : " choose-mode") },
         h("div", { className: "login-choice-panel" + (selected ? " has-selection" : "") },
-          h("div", { className: "login-choice-heading" }, h("p", { className: "eyebrow" }, selected ? "Selected portal" : "01 / Choose a portal"), h("h2", null, selected || "Who are you logging in as?")),
+          h("div", { className: "login-choice-heading" },
+            h("p", { className: "eyebrow" }, registering ? "Selected category" : (selected ? "Selected portal" : "01 / Choose a portal")),
+            h("h2", null, registering ? (selected ? `${selected} Application` : "Who are you registering as?") : (selected || "Who are you logging in as?"))
+          ),
           h("div", { className: "login-options" }, options.filter(option => !selected || selected === option[1]).map(option => h("button", {
-            type: "button", className: "login-option" + (selected === option[1] ? " active" : ""), key: option[1], onClick: () => { setSelected(option[1]); setRegistering(false); setStatus(""); }
-          }, h("span", { className: "login-number" }, option[0]), h("h2", null, option[1]), h("p", null, option[2]), !selected && h("span", { className: "login-continue" }, h("span", null, "Continue →"))))),
-          selected && h("button", { type: "button", className: "login-back", onClick: resetSelection }, h("span", null, "← Choose another login"))
+            type: "button", className: "login-option" + (selected === option[1] ? " active" : ""), key: option[1], onClick: () => { setSelected(option[1]); setStatus(""); }
+          }, h("span", { className: "login-number" }, option[0]), h("h2", null, option[1]), h("p", null, option[2]), !selected && h("span", { className: "login-continue" }, h("span", null, registering ? "Register →" : "Continue →"))))),
+          selected && h("button", { type: "button", className: "login-back", onClick: resetSelection }, h("span", null, registering ? "← Choose another category" : "← Choose another login"))
         ),
         selected ? registering && selected !== "Admin"
           ? h(RegistrationForm, { category: selected, onBack: () => setRegistering(false) })
@@ -690,8 +729,8 @@ function RegistrationForm({ category, onBack }) {
     URL.revokeObjectURL(url);
   };
   return h("form", { className: "login-selected registration-form", onSubmit: submit },
-    h("p", { className: "eyebrow" }, "Registration / Life membership"),
-    h("h2", null, "Membership Form"),
+    h("p", { className: "eyebrow" }, `Registration / ${category} membership`),
+    h("h2", null, `${category} Membership Form`),
     h("p", { className: "registration-intro" }, "To, The Chairman, KNOWLEDGE REVIEW, 8/1/2 Dr. U.N. Brahmachari Street, Kolkata-700017. I am seeking to be a Life Member of KNOWLEDGE REVIEW and agree to follow the rules and regulations of the organization."),
     h("div", { className: "registration-grid" }, registrationFields.map(renderField)),
     h("label", null, "Highest Qualification (Enclose Photocopy)", h("input", { type: "file", required: true, accept: "application/pdf,image/*", onChange: event => chooseFile("qualification", event) }), files.qualification && h("small", null, files.qualification.name)),
@@ -962,7 +1001,7 @@ export default function LocalPage({ page, cms = {}, session }) {
   if (page === "notifications") return h(NotificationsPage, { items: cms.notifications, content: cms.pages?.find(pageItem => pageItem.slug === "notifications"), sections: sectionsFor("notifications") });
   if (page === "reviews") return h("div", { className: "page-view section-page" }, h(ReviewsSection, { items: cms.reviews, section: sectionsFor("reviews")?.find(item => item.section_key === "reviews-intro") || sectionsFor("home")?.find(item => item.section_key === "reviews-intro") }), h(AdditionalSections, { sections: sectionsFor("reviews"), excluded: ["reviews-intro"] }));
   if (page === "gallery") return h("div", { className: "page-view section-page" }, h(GallerySection, { items: cms.gallery, section: sectionsFor("gallery")?.find(item => item.section_key === "gallery-intro") || sectionsFor("home")?.find(item => item.section_key === "gallery-intro") }), h(AdditionalSections, { sections: sectionsFor("gallery"), excluded: ["gallery-intro"] }));
-  if (page === "membership") return h(LoginPage, { session });
+  if (page === "membership" || page === "register" || page === "registration") return h(LoginPage, { session });
   if (page === "account" || page === "dashboard") return h(AccountPage, { cms, session });
   if (page === "donate") return h(DonatePage, { content: cms.pages?.find(pageItem => pageItem.slug === "donate"), sections: sectionsFor("donate") });
   if (page === "contact") return h(ContactPage, { content: cms.pages?.find(pageItem => pageItem.slug === "contact"), sections: sectionsFor("contact") });
