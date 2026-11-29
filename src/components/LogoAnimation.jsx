@@ -3,7 +3,7 @@ import React from "react";
 const h = React.createElement;
 
 export default function LogoAnimation() {
-  return h("div", { className: "logo-stage", role: "img", "aria-label": "The SMSR logo" },
+  return h("div", { className: "logo-stage", role: "img", "aria-label": "THE SMSR logo" },
     h("img", { className: "logo-crest", src: "/logo.png", alt: "" }),
     h("div", { className: "logo-words", "aria-hidden": true },
       h("span", { className: "logo-line" }, h("span", { className: "logo-word" }, "THE"), h("span", { className: "logo-word" }, "SOCIETY")),

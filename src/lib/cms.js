@@ -81,14 +81,13 @@ export function sanitizeText(str) {
     .replace(/knowledgereview08@gmail\.com/gi, "thesmsr18@gmail.com")
     .replace(/\+?91[\s-]?8017555556|8017555556/g, "+91 9674666666")
     .replace(/\b2008\b/g, "2018")
-    .replace(/\bthe\s+knowledge\s+review\b/gi, "The SMSR")
-    .replace(/\ba\s+knowledge\s+review\b/gi, "The SMSR")
-    .replace(/knowledge\s+review/gi, match => match === match.toUpperCase() ? "THE SMSR" : "The SMSR")
-    .replace(/\bthe\s+smsr\b/gi, "The SMSR")
-    .replace(/\bSMSR\b/g, "The SMSR")
-    .replace(/\b(the|a)\s+The\s+SMSR\b/gi, "The SMSR")
+    .replace(/\bthe\s+knowledge\s+review\b/gi, "THE SMSR")
+    .replace(/\ba\s+knowledge\s+review\b/gi, "THE SMSR")
+    .replace(/knowledge\s+review/gi, "THE SMSR")
+    .replace(/\bthe\s+smsr\b/gi, "THE SMSR")
+    .replace(/\bSMSR\b/g, "THE SMSR")
+    .replace(/\bThe\s+SMSR\b/g, "THE SMSR")
     .replace(/\b(the|a)\s+THE\s+SMSR\b/gi, "THE SMSR")
-    .replace(/\bThe\s+The\s+SMSR\b/g, "The SMSR")
     .replace(/\bTHE\s+THE\s+SMSR\b/g, "THE SMSR");
 }
 

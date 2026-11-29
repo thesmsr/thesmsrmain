@@ -78,12 +78,12 @@ export default function Header({ open, setOpen, activeSection, onSelectSection, 
     h("a", {
       className: "logo",
       href: "#/home",
-      "aria-label": "The SMSR home",
+      "aria-label": "THE SMSR home",
       onClick: () => {
         setOpen(false);
         if (onSelectSection) onSelectSection("#home");
       }
-    }, h("img", { src: "/logo.png", alt: "The SMSR" })),
+    }, h("img", { src: "/logo.png", alt: "THE SMSR" })),
     h("nav", { className: open ? "open" : "", id: "nav" },
       navItems.map(item => {
         const isActive = activeSection === item.href;

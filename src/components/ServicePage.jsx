@@ -25,7 +25,7 @@ const upcomingDetails = {
   "award": {
     title: "Awards",
     tagline: "Recognising excellence in education, research and academic leadership.",
-    desc: "The SMSR Academic and Research Awards programme is launching soon. Nominations, categories, and eligibility criteria will be announced shortly."
+    desc: "THE SMSR Academic and Research Awards programme is launching soon. Nominations, categories, and eligibility criteria will be announced shortly."
   },
   "merit_scholarship": {
     title: "Merit Scholarship",
@@ -55,7 +55,7 @@ const upcomingDetails = {
   "research_guidance": {
     title: "Research Guidance",
     tagline: "Move your research project forward with structured guidance from idea to final presentation.",
-    desc: "The SMSR Research Guidance programme is launching soon. Dedicated faculty mentors, methodology consultation slots, and review pathways will be announced shortly."
+    desc: "THE SMSR Research Guidance programme is launching soon. Dedicated faculty mentors, methodology consultation slots, and review pathways will be announced shortly."
   },
   "research_collaboration": {
     title: "Research Collaboration",
@@ -65,7 +65,7 @@ const upcomingDetails = {
   "upcoming_14": {
     title: "Upcoming",
     tagline: "Exciting new educational initiative launching soon.",
-    desc: "A new academic initiative is being prepared by The SMSR. Application dates, eligibility criteria, and participation details will be announced shortly."
+    desc: "A new academic initiative is being prepared by THE SMSR. Application dates, eligibility criteria, and participation details will be announced shortly."
   },
   "upcoming_15": {
     title: "Upcoming",
@@ -90,12 +90,12 @@ const upcomingDetails = {
   "teachers_association": {
     title: "Teachers' Association",
     tagline: "Connecting educators, institutions and researchers in a dedicated professional network.",
-    desc: "The SMSR Teachers' Association brings together school, college, and university educators to foster pedagogical exchange, academic representation, and collaborative growth."
+    desc: "THE SMSR Teachers' Association brings together school, college, and university educators to foster pedagogical exchange, academic representation, and collaborative growth."
   },
   "trading_academy": {
     title: "Trading Academy",
     tagline: "Educational programmes on financial markets, analytical strategies and quantitative methods.",
-    desc: "The SMSR Trading Academy provides structured training in financial literacy, market mathematics, data-driven analysis, and risk management principles."
+    desc: "THE SMSR Trading Academy provides structured training in financial literacy, market mathematics, data-driven analysis, and risk management principles."
   },
   "training_placement": {
     title: "Internship, Training & Placement",
@@ -198,7 +198,7 @@ const serviceDetails = {
       ],
       [
         "Tax Exemption (80G & 12A)",
-        "Contributions made to The SMSR are eligible for tax exemption under sections 80G and 12A of the Income Tax Act."
+        "Contributions made to THE SMSR are eligible for tax exemption under sections 80G and 12A of the Income Tax Act."
       ]
     ],
     callout: "Together we can make a difference. Contributions are eligible for tax deduction under Section 80G."
@@ -294,7 +294,7 @@ function IntelligenceTestPage({ session }) {
   return h("div", { className: "page-view service-page" },
     // Page Intro with aligned broad typography
     h("div", { className: "page-intro wrap" },
-      h("p", { className: "eyebrow" }, "The SMSR Assessment Service"),
+      h("p", { className: "eyebrow" }, "THE SMSR Assessment Service"),
       h("h1", null, "Intelligence Test"),
       h("p", { className: "dmit-page-subtitle" },
         "Brain Fingerprinting Analysis (BFA) and Dermatoglyphics Multiple Intelligence Test (DMIT)"
@@ -533,7 +533,7 @@ function IntelligenceTestPage({ session }) {
         h("div", { className: "dmit-cta-card" },
           h("div", { className: "dmit-cta-info" },
             h("h3", null, "Ready to Unlock Your Inborn Potential?"),
-            h("p", null, "Book a personalized Brain Fingerprinting Analysis & DMIT assessment with The SMSR experts.")
+            h("p", null, "Book a personalized Brain Fingerprinting Analysis & DMIT assessment with THE SMSR experts.")
           ),
           h("div", { className: "dmit-cta-actions" },
             h("a", { className: "btn", href: session?.user ? "#/dashboard" : "#/membership" }, "Inquire about Intelligence Test"),
@@ -556,7 +556,7 @@ export default function ServicePage({ slug, content, sections, cmsAvailable, ses
     const upInfo = upcomingDetails[slug] || { title: content?.title || "Upcoming Service", tagline: "Coming soon", desc: "This service will launch soon." };
     return h("div", { className: "page-view service-page" },
       h("div", { className: "page-intro wrap" },
-        h("p", { className: "eyebrow" }, "The SMSR Service • Coming Soon"),
+        h("p", { className: "eyebrow" }, "THE SMSR Service • Coming Soon"),
         h("h1", null, upInfo.title),
         h("p", null, upInfo.tagline)
       ),
@@ -580,7 +580,7 @@ export default function ServicePage({ slug, content, sections, cmsAvailable, ses
   // 3. Detailed Service Pages
   const fallback = serviceDetails[slug] || serviceDetails["book-publication"];
   const service = {
-    title: content?.title || fallback?.title || "The SMSR Service",
+    title: content?.title || fallback?.title || "THE SMSR Service",
     intro: content?.summary || content?.body || fallback?.intro || "",
     sections: Array.isArray(sections) && sections.length
       ? sections.map(section => [section.title, section.body])
@@ -590,7 +590,7 @@ export default function ServicePage({ slug, content, sections, cmsAvailable, ses
 
   return h("div", { className: "page-view service-page" },
     h("div", { className: "page-intro wrap" },
-      h("p", { className: "eyebrow" }, "The SMSR Service"),
+      h("p", { className: "eyebrow" }, "THE SMSR Service"),
       h("h1", null, service.title),
       h("div", { style: { whiteSpace: "pre-line", color: "var(--muted)", marginTop: "12px", fontSize: "1.08rem", lineHeight: "1.7", maxWidth: "80ch" } }, service.intro)
     ),

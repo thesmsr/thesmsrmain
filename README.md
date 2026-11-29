@@ -1,6 +1,6 @@
 # thesmsrmain
 
-# The SMSR website
+# THE SMSR website
 
 ```
 npm install

@@ -1,11 +1,11 @@
-# The SMSR OTP email setup
+# THE SMSR OTP email setup
 
 The Login page sends OTP requests through Supabase Auth. Configure the organisation mailbox in the Supabase Dashboard:
 
 1. Open **Authentication > SMTP Settings**.
 2. Enable custom SMTP.
 3. Set the sender email to `thesmsr18@gmail.com`.
-4. Set the sender name to `The SMSR`.
+4. Set the sender name to `THE SMSR`.
 5. Configure an SMTP provider for that mailbox. For Gmail, use the mailbox SMTP details and an App Password, not the normal mailbox password.
 6. In **Authentication > Email Templates**, replace the **Confirm signup** and
    **Magic Link** templates with the HTML in
@@ -42,7 +42,7 @@ Use these values in the SMTP form:
 | Field | Value |
 | --- | --- |
 | Sender email address | `thesmsr18@gmail.com` |
-| Sender name | `The SMSR` |
+| Sender name | `THE SMSR` |
 | Host | `smtp.gmail.com` |
 | Port | `587` |
 | Username | `thesmsr18@gmail.com` |
@@ -63,7 +63,7 @@ The message containing **"Confirm your email address"** is the default Supabase
 `{{ .ConfirmationURL }}`. To send a code:
 
 1. Open **Authentication > Email Templates > Confirm signup**.
-2. Set the subject to `Your The SMSR verification code`.
+2. Set the subject to `Your THE SMSR verification code`.
 3. Replace the body with [`otp-email-template.html`](./otp-email-template.html).
 4. Repeat for **Magic Link**, because existing users receive that template.
 5. Save both templates.

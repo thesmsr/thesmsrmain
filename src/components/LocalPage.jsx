@@ -34,7 +34,7 @@ export function AdditionalSections({ sections, excluded = [] }) {
 }
 
 const defaultAboutHistory = [
-  "THE SMSR started its journey on 8th August, 2018 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. The SMSR has disseminated educational light over 1,700 students. Many of them possessing highly intelligence, who were craving for educational dexterity but could not bear the tuition fees motivated us to form The SMSR, a public charitable trust.",
+  "THE SMSR started its journey on 8th August, 2018 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. THE SMSR has disseminated educational light over 1,700 students. Many of them possessing highly intelligence, who were craving for educational dexterity but could not bear the tuition fees motivated us to form THE SMSR, a public charitable trust.",
   "Since the dawn of civilization, education has remained our alter ego. By and by, education has been the rudimentary and principal fulcrum for advances of our society. From the notched bones of early man to the educational advances brought about by settled agriculture --- the tale of education is an arduous and bewitching one. Given the crucial educational roles mentioned above, we will blaze the trail and bring about a revolutionary watershed in the arena of education."
 ];
 
@@ -111,9 +111,9 @@ function AboutPage({ content, sections }) {
   const pageTitle = (content?.title && content.title !== "Education is a right worth making accessible.")
     ? content.title
     : "Education is our alter ego and the rudimentary fulcrum of society.";
-  const pageIntroBody = (content?.body && !content.body.includes("Knowledge Review began its journey on 8 August 2008") && !content.body.includes("The SMSR began its journey"))
+  const pageIntroBody = (content?.body && !content.body.includes("Knowledge Review began its journey on 8 August 2008") && !content.body.includes("THE SMSR began its journey"))
     ? content.body
-    : "THE SMSR started its journey on 8th August, 2018 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. The SMSR has disseminated educational light over 1,700 students.";
+    : "THE SMSR started its journey on 8th August, 2018 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. THE SMSR has disseminated educational light over 1,700 students.";
 
   return h("div", { className: "page-view" },
     h(PageIntro, { eyebrow: pageEyebrow, title: pageTitle }, pageIntroBody),
@@ -183,10 +183,10 @@ function NotificationsPage({ items, content, sections }) {
   const notices = items === undefined ? [
     { title: "Membership registration", body: "Applications are open for students, faculty members, graduates and supporters of education." },
     { title: "Academic opportunities", body: "Check this page for new workshops, research guidance, publication and training announcements." },
-    { title: "Stay connected", body: "For clarification, contact The SMSR office using the details in the footer." }
+    { title: "Stay connected", body: "For clarification, contact THE SMSR office using the details in the footer." }
   ] : items;
   return h("div", { className: "page-view" },
-    h(PageIntro, { eyebrow: content?.eyebrow || "Notifications", title: content?.title || "Updates from The SMSR community" }, content?.body || "Important announcements about programmes, registrations, scholarships, workshops and opportunities will appear here."),
+    h(PageIntro, { eyebrow: content?.eyebrow || "Notifications", title: content?.title || "Updates from THE SMSR community" }, content?.body || "Important announcements about programmes, registrations, scholarships, workshops and opportunities will appear here."),
     h("section", { className: "page-section" }, h("div", { className: "wrap notice-list" }, notices.map((item, index) =>
       h("article", { className: "notice-item", key: item.id || item.title }, h("span", null, String(index + 1).padStart(2, "0")), h("div", null, h("h3", null, item.title), h("p", null, item.body)))
     ))),
@@ -379,7 +379,7 @@ function ContactPage({ content, sections }) {
         message: form.message
       });
       if (error) throw error;
-      setStatus("Thank you! Your message has been sent to The SMSR. Our team will get back to you shortly.");
+      setStatus("Thank you! Your message has been sent to THE SMSR. Our team will get back to you shortly.");
       setForm({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (err) {
       setStatus(err.message || "Failed to submit. Please try again.");
@@ -403,7 +403,7 @@ function ContactPage({ content, sections }) {
     h("section", { className: "page-section page-section-tint" },
       h("div", { className: "wrap", style: { maxWidth: "760px" } },
         h("h2", { style: { marginBottom: "10px" } }, "Send us a message"),
-        h("p", { style: { color: "var(--muted)", marginBottom: "24px" } }, "Fill in the details below and a The SMSR team member will connect with you."),
+        h("p", { style: { color: "var(--muted)", marginBottom: "24px" } }, "Fill in the details below and a THE SMSR team member will connect with you."),
         h("form", { onSubmit: handleSubmit, style: { display: "grid", gap: "16px" } },
           h("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "14px" } },
             h("label", { style: { display: "grid", gap: "6px", fontWeight: "600", fontSize: "0.86rem" } }, "Your Name",
@@ -505,8 +505,8 @@ function LoginPage({ session }) {
   const options = [
     ["01", "Student", "Access student services, applications and learning support."],
     ["02", "Faculty", "Manage faculty participation, research and academic programmes."],
-    ["03", "Member", "Access your The SMSR membership and community information."],
-    ["04", "Admin", "Use the administration portal for authorised The SMSR staff."]
+    ["03", "Member", "Access your THE SMSR membership and community information."],
+    ["04", "Admin", "Use the administration portal for authorised THE SMSR staff."]
   ];
   const selectedOption = options.find(option => option[1] === selected);
   const resetSelection = () => {
@@ -637,7 +637,7 @@ function LoginPage({ session }) {
     h("div", { className: "page-intro" },
       h("p", { className: "eyebrow" }, registering ? "Member registration" : "Secure access"),
       h("h1", null, registering ? (selected ? `${selected} Registration` : "Member Registration") : (selected ? `${selected} Portal` : "Choose your login")),
-      h("p", null, registering ? "Complete your application below to become an official registered member of The SMSR." : "Select the portal that matches your role in The SMSR community.")
+      h("p", null, registering ? "Complete your application below to become an official registered member of THE SMSR." : "Select the portal that matches your role in THE SMSR community.")
     ),
     h("section", { className: "page-section" }, h("div", { className: "wrap" },
       h("div", { className: "login-shell" + (selected ? " has-selection" : " choose-mode") },
@@ -733,7 +733,7 @@ function RegistrationForm({ category, onBack }) {
     setSubmittedCopy("");
     const id = typeof crypto?.randomUUID === "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const registrationCopy = [
-      "The SMSR membership registration",
+      "THE SMSR membership registration",
       `Registration ID: ${id}`,
       `Category: ${category}`,
       ...registrationFields.map(([key, label]) => `${label}: ${form[key] || ""}`)
@@ -915,20 +915,20 @@ function AccountPage({ cms = {}, session: appSession }) {
     Faculty: {
       eyebrow: "Faculty dashboard",
       title: "Your academic workspace",
-      intro: "Keep track of faculty programmes, research guidance and The SMSR opportunities.",
+      intro: "Keep track of faculty programmes, research guidance and THE SMSR opportunities.",
       cards: [
         ["Faculty programmes", "Explore faculty development and training services.", "#/services"],
-        ["Research updates", "Read the latest The SMSR announcements and academic opportunities.", "#/notifications"],
+        ["Research updates", "Read the latest THE SMSR announcements and academic opportunities.", "#/notifications"],
         application ? ["Your registration", `Registration ${application.status}.`, "#/membership"] : ["Your registration", "Registration linked to your account.", "#/membership"]
       ]
     },
     Member: {
       eyebrow: "Member dashboard",
-      title: "Your The SMSR membership",
-      intro: "View your profile, membership registration and the latest The SMSR community information.",
+      title: "Your THE SMSR membership",
+      intro: "View your profile, membership registration and the latest THE SMSR community information.",
       cards: [
         application ? ["Membership", `Registration ${application.status}.`, "#/membership"] : ["Membership", "Registration linked to your account.", "#/membership"],
-        ["Community news", "See the latest The SMSR news, notices and opportunities.", "#/notifications"],
+        ["Community news", "See the latest THE SMSR news, notices and opportunities.", "#/notifications"],
         ["Services", "Browse the services and programmes available to members.", "#/services"]
       ]
     }
@@ -938,7 +938,7 @@ function AccountPage({ cms = {}, session: appSession }) {
   const dashboardSlug = `${(profile?.category || "Member").toLowerCase()}-dashboard`;
   const configuredCards = cms.pageSections?.filter(section => section.page_slug === dashboardSlug) || [];
   let dashboardCards = configuredCards.length
-    ? configuredCards.map(section => [section.title || "The SMSR information", section.body || "", section.link_url || "#/services"])
+    ? configuredCards.map(section => [section.title || "THE SMSR information", section.body || "", section.link_url || "#/services"])
     : (application ? dashboard.cards : dashboard.cards.filter(card => !(card[0] && card[0].toLowerCase().includes("registration") && card[1] && card[1].toLowerCase().includes("complete"))));
   if (isAdmin) {
     dashboardCards = [
@@ -956,7 +956,7 @@ function AccountPage({ cms = {}, session: appSession }) {
   }
   if (isRevoked) {
     return h("div", { className: "page-view account-page" },
-      h(PageIntro, { eyebrow: "Account access", title: "Access unavailable" }, "Your account access has been revoked. Please contact The SMSR administration for assistance."),
+      h(PageIntro, { eyebrow: "Account access", title: "Access unavailable" }, "Your account access has been revoked. Please contact THE SMSR administration for assistance."),
       h("div", { className: "wrap account-actions" }, h("button", { className: "btn", type: "button", onClick: signOut }, "Sign out"))
     );
   }
@@ -1024,7 +1024,7 @@ function AccountPage({ cms = {}, session: appSession }) {
 
 function RefundPolicyPage() {
   return h("div", { className: "page-view policy-page" },
-    h(PageIntro, { eyebrow: "The SMSR Policy", title: "Refund Policy" },
+    h(PageIntro, { eyebrow: "THE SMSR Policy", title: "Refund Policy" },
       "Official terms and conditions regarding donations and educational services of THE SMSR."
     ),
     h("section", { className: "page-section" },
@@ -1066,11 +1066,11 @@ function RefundPolicyPage() {
 function PolicyPage({ content, sections, fallbackTitle, fallbackBody }) {
   const commitment = sections?.find(section => section.section_key === "commitment") || (sections === undefined ? {
     title: "Our commitment",
-    body: "We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact The SMSR office if you need clarification about a policy.",
-    secondary_body: "These local pages are being prepared from the public information supplied by The SMSR and will be updated as the organisation provides final policy wording."
+    body: "We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact THE SMSR office if you need clarification about a policy.",
+    secondary_body: "These local pages are being prepared from the public information supplied by THE SMSR and will be updated as the organisation provides final policy wording."
   } : null);
   return h("div", { className: "page-view" },
-    h(PageIntro, { eyebrow: content?.eyebrow || "The SMSR policy", title: content?.title || fallbackTitle }, content?.body || fallbackBody),
+    h(PageIntro, { eyebrow: content?.eyebrow || "THE SMSR policy", title: content?.title || fallbackTitle }, content?.body || fallbackBody),
     commitment && h("section", { className: "page-section" }, h("div", { className: "wrap policy-copy" },
       h("h2", null, commitment.title),
       h("p", null, commitment.body),
@@ -1112,7 +1112,7 @@ export default function LocalPage({ page, cms = {}, session }) {
   if (page === "account" || page === "dashboard") return h(AccountPage, { cms, session });
   if (page === "donate") return h(DonatePage, { content: cms.pages?.find(pageItem => pageItem.slug === "donate"), sections: sectionsFor("donate") });
   if (page === "contact") return h(ContactPage, { content: cms.pages?.find(pageItem => pageItem.slug === "contact"), sections: sectionsFor("contact") });
-  if (page === "terms") return h(PolicyPage, { content: cms.pages?.find(pageItem => pageItem.slug === "terms"), sections: sectionsFor("terms"), fallbackTitle: "Terms & conditions", fallbackBody: "Please review the terms that apply to The SMSR programmes and services." });
+  if (page === "terms") return h(PolicyPage, { content: cms.pages?.find(pageItem => pageItem.slug === "terms"), sections: sectionsFor("terms"), fallbackTitle: "Terms & conditions", fallbackBody: "Please review the terms that apply to THE SMSR programmes and services." });
   if (page === "privacy") return h(PolicyPage, { content: cms.pages?.find(pageItem => pageItem.slug === "privacy"), sections: sectionsFor("privacy"), fallbackTitle: "Privacy policy", fallbackBody: "We respect the information shared by students, educators, members and supporters." });
   if (page === "refund") return h(RefundPolicyPage);
   return null;

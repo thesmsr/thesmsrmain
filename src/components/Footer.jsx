@@ -5,7 +5,7 @@ const h = React.createElement;
 export default function Footer({ settings = [], session }) {
   const setting = (key, fallback) => settings.find(item => item.key === key)?.value || fallback;
   const explore = [
-    ["About The SMSR", "#/about"],
+    ["About THE SMSR", "#/about"],
     ["Gallery", "#/gallery"],
     ["Donation", "#/donate"],
     session?.user ? ["Dashboard", "#/dashboard"] : ["Membership", "#/membership"]
@@ -25,9 +25,9 @@ export default function Footer({ settings = [], session }) {
 
   return h("footer", { id: "contact" },
     h("div", { className: "wrap footer-grid" },
-      // Column 1: Contact The SMSR
+      // Column 1: Contact THE SMSR
       h("div", { className: "footer-contact" },
-        h("p", { className: "eyebrow" }, setting("footer_eyebrow", "Contact The SMSR")),
+        h("p", { className: "eyebrow" }, setting("footer_eyebrow", "Contact THE SMSR")),
         h("h2", null, setting("footer_title", "Let’s build access to learning together.")),
         h("p", { className: "footer-contact-item" },
           h("a", { href: `tel:${phone.replace(/\s+/g, "")}` },
@@ -69,7 +69,7 @@ export default function Footer({ settings = [], session }) {
         h("div", { className: "footer-map-card" },
           h("div", { className: "footer-map-frame-wrap" },
             h("iframe", {
-              title: "The SMSR Head Office Map",
+              title: "THE SMSR Head Office Map",
               src: mapEmbedUrl,
               width: "100%",
               height: "170",
@@ -89,7 +89,7 @@ export default function Footer({ settings = [], session }) {
               href: mapDirectionsUrl,
               target: "_blank",
               rel: "noopener noreferrer",
-              "aria-label": "Open directions to The SMSR in Google Maps"
+              "aria-label": "Open directions to THE SMSR in Google Maps"
             },
               "Get directions",
               h("span", { style: { fontSize: "1.05em", marginLeft: "2px" } }, "↗")
@@ -100,7 +100,7 @@ export default function Footer({ settings = [], session }) {
 
       // Bottom Row: Copyright & Back to Top
       h("div", { className: "footer-bottom" },
-        h("span", null, setting("footer_copyright", "The SMSR · Since 2018")),
+        h("span", null, setting("footer_copyright", "THE SMSR · Since 2018")),
         session?.user ? null : h("a", { href: "#/home", className: "back-to-top" }, "Back to top ↑")
       )
     )
