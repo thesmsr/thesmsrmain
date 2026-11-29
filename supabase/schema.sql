@@ -421,22 +421,22 @@ on conflict (slug) do update set
 
 insert into public.site_content (slug, title, eyebrow, body)
 values
-  ('home', 'Education should not depend on who can pay for it.', 'A public charitable trust', 'Since 2008, SMSR has supported students, teachers and researchers.'),
-  ('about', 'Education is our alter ego and the rudimentary fulcrum of society.', 'ABOUT KNOWLEDGE REVIEW', 'KNOWLEDGE REVIEW started its journey on 8th August, 2008 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. Knowledge Review has disseminated educational light over 1,700 students.'),
+  ('home', 'Education should not depend on who can pay for it.', 'A public charitable trust', 'Since 2018, The SMSR has supported students, teachers and researchers.'),
+  ('about', 'Education is our alter ego and the rudimentary fulcrum of society.', 'ABOUT THE SMSR', 'THE SMSR started its journey on 8th August, 2018 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. The SMSR has disseminated educational light over 1,700 students.'),
   ('services', 'Services that open a path forward.', 'Our work', 'From publishing research to preparing for a first job, each service is run by the trust and open to learners and educators.'),
-  ('notifications', 'Updates from the SMSR community', 'Notifications', 'Important announcements about programmes, registrations, scholarships, workshops and opportunities will appear here.'),
-  ('donate', 'Your support can keep a talented student learning.', 'Donate', 'Knowledge Review is a non-profit public charitable trust working to help students who lack the financial support to continue their education.'),
-  ('contact', 'We would love to hear from you.', 'Contact', 'Whether you have questions, suggestions or simply want to say hello, reach out to SMSR.'),
-  ('terms', 'Terms & conditions', 'SMSR policy', 'Please review the terms that apply to SMSR programmes and services.'),
-  ('privacy', 'Privacy policy', 'SMSR policy', 'We respect the information shared by students, educators, members and supporters.'),
-  ('refund', 'Refund policy', 'SMSR policy', 'Please review refund expectations before choosing a paid service or making a contribution.')
+  ('notifications', 'Updates from The SMSR community', 'Notifications', 'Important announcements about programmes, registrations, scholarships, workshops and opportunities will appear here.'),
+  ('donate', 'Your support can keep a talented student learning.', 'Donate', 'The SMSR is a non-profit public charitable trust working to help students who lack the financial support to continue their education.'),
+  ('contact', 'We would love to hear from you.', 'Contact', 'Whether you have questions, suggestions or simply want to say hello, reach out to The SMSR.'),
+  ('terms', 'Terms & conditions', 'The SMSR policy', 'Please review the terms that apply to The SMSR programmes and services.'),
+  ('privacy', 'Privacy policy', 'The SMSR policy', 'We respect the information shared by students, educators, members and supporters.'),
+  ('refund', 'Refund policy', 'The SMSR policy', 'Please review refund expectations before choosing a paid service or making a contribution.')
 on conflict (slug) do nothing;
 
 insert into public.notifications (id, title, body, published_at)
 values
   ('00000000-0000-0000-0000-000000000001', 'Membership registration', 'Applications are open for students, faculty members, graduates and supporters of education.', now()),
   ('00000000-0000-0000-0000-000000000002', 'Academic opportunities', 'Check this page for new workshops, research guidance, publication and training announcements.', now()),
-  ('00000000-0000-0000-0000-000000000003', 'Stay connected', 'For clarification, contact the SMSR office using the details in the footer.', now())
+  ('00000000-0000-0000-0000-000000000003', 'Stay connected', 'For clarification, contact The SMSR office using the details in the footer.', now())
 on conflict (id) do nothing;
 
 insert into public.gallery_items (id, title, description, sort_order)
@@ -451,14 +451,14 @@ on conflict (id) do nothing;
 
 insert into public.reviews (id, name, role, organization, service, quote, photo_url, sort_order)
 values
-  ('00000000-0000-0000-0000-000000000021', 'Bhaskar Nandi', 'Assistant Professor, Department of Basic Science and Humanities', 'University of Engineering and Management, New Town, Kolkata', 'Journal publication', 'Thanks to THE SMSR''s journal publication support, my paper reached the right audience. Their streamlined process and expert assistance made publishing fast and hassle-free.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794121696672-bhaskarnandi.jpg', 1),
+  ('00000000-0000-0000-0000-000000000021', 'Bhaskar Nandi', 'Assistant Professor, Department of Basic Science and Humanities', 'University of Engineering and Management, New Town, Kolkata', 'Journal publication', 'Thanks to The SMSR''s journal publication support, my paper reached the right audience. Their streamlined process and expert assistance made publishing fast and hassle-free.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794121696672-bhaskarnandi.jpg', 1),
   ('00000000-0000-0000-0000-000000000022', 'Dr. Shweta Dwivedi', 'Assistant Professor, Department of Computer Application', 'Integral University, Lucknow', 'Research guidance', 'The personalized research guidance I received was exceptional. The expert mentors provided profound insights and a clear roadmap that elevated the quality of my work.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794121713816-dr.shwetadwivedi.jpg', 2),
-  ('00000000-0000-0000-0000-000000000023', 'Dr. Partha Sen', 'Assistant Professor, Department of Optometry', 'Eminent College of Management and Technology, Barasat', 'Conference', 'The conference hosted by this Mathematical Society was a world-class event. It facilitated excellent academic discourse and provided fantastic networking opportunities with international peers.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794121733997-dr.parthasen.jpg', 3),
-  ('00000000-0000-0000-0000-000000000024', 'Dr. Paula Serdeira Azevedo', 'Associate Professor', 'University of Algarve, Portugal', 'Research guidance', 'The research collaboration from The Society of Mathematical Sciences and Research was pivotal for my work. Their mentors offered consistent support and technical expertise.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794121746965-dr.paulaserdeiraazevedo.png', 4),
-  ('00000000-0000-0000-0000-000000000025', 'Anonymous', '', 'Anonymous', 'Training & placement', 'The Faculty Development program at THE SMSR was instrumental. The academia and industry-focused FPD support were excellent.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794123234582-images.png', 5),
-  ('00000000-0000-0000-0000-000000000026', 'Jyoti Shaw', 'Management Trainee', 'Tata Consultancy Services, Kolkata', 'Research guidance', 'I am immensely thankful for the research guidance provided by THE SMSR. The one-on-one mentorship provided clarity and direction that accelerated my research progress.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794123463021-e862a9e5-8451-4898-b5fd-98d8b79f9e3f-2.jpeg', 6),
-  ('00000000-0000-0000-0000-000000000027', 'Dr. Moumita Saha', 'Assistant Professor, Department of Management', 'Brainware University, Barasat', 'Workshop', 'The workshop organized by THE SMSR was exceptionally well-managed and intellectually stimulating. It provided a valuable platform for educators to exchange ideas and foster collaborations.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794122420732-891dd7a5-7216-48da-93b5-103505b34444.jpg', 7),
-  ('00000000-0000-0000-0000-000000000028', 'Dr. Bishnupada Das', 'Secretary', 'Surendralal Das Teachers’ Training College, Howrah', 'Faculty development', 'The Faculty Development Program by THE SMSR was highly effective. It offered practical insights and innovative teaching methodologies that significantly enhanced my skills and classroom engagement.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794122675694-image.jpeg', 8)
+  ('00000000-0000-0000-0000-000000000023', 'Dr. Partha Sen', 'Assistant Professor, Department of Optometry', 'Eminent College of Management and Technology, Barasat', 'Conference', 'The conference hosted by The SMSR was a world-class event. It facilitated excellent academic discourse and provided fantastic networking opportunities with international peers.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794121733997-dr.parthasen.jpg', 3),
+  ('00000000-0000-0000-0000-000000000024', 'Dr. Paula Serdeira Azevedo', 'Associate Professor', 'University of Algarve, Portugal', 'Research guidance', 'The research collaboration from The SMSR was pivotal for my work. Their mentors offered consistent support and technical expertise.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794121746965-dr.paulaserdeiraazevedo.png', 4),
+  ('00000000-0000-0000-0000-000000000025', 'Anonymous', '', 'Anonymous', 'Training & placement', 'The Faculty Development program at The SMSR was instrumental. The academia and industry-focused FPD support were excellent.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794123234582-images.png', 5),
+  ('00000000-0000-0000-0000-000000000026', 'Jyoti Shaw', 'Management Trainee', 'Tata Consultancy Services, Kolkata', 'Research guidance', 'I am immensely thankful for the research guidance provided by The SMSR. The one-on-one mentorship provided clarity and direction that accelerated my research progress.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794123463021-e862a9e5-8451-4898-b5fd-98d8b79f9e3f-2.jpeg', 6),
+  ('00000000-0000-0000-0000-000000000027', 'Dr. Moumita Saha', 'Assistant Professor, Department of Management', 'Brainware University, Barasat', 'Workshop', 'The workshop organized by The SMSR was exceptionally well-managed and intellectually stimulating. It provided a valuable platform for educators to exchange ideas and foster collaborations.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794122420732-891dd7a5-7216-48da-93b5-103505b34444.jpg', 7),
+  ('00000000-0000-0000-0000-000000000028', 'Dr. Bishnupada Das', 'Secretary', 'Surendralal Das Teachers’ Training College, Howrah', 'Faculty development', 'The Faculty Development Program by The SMSR was highly effective. It offered practical insights and innovative teaching methodologies that significantly enhanced my skills and classroom engagement.', 'https://rxmfolrwycvqkuyddman.supabase.co/storage/v1/object/public/site-media/reviews/1794122675694-image.jpeg', 8)
 on conflict (id) do update set
   name = excluded.name,
   role = excluded.role,
@@ -474,26 +474,26 @@ values
   ('home', 'services-intro', 'The society is engaged to render', 'Services', 'From publishing your research to preparing for your first job, each service is run by the trust and open to learners and educators.', '', '', '', 1),
   ('home', 'hero-primary', '', '', '', '', 'Join as a student', '#/membership?role=Student&mode=register', 0),
   ('home', 'hero-secondary', '', '', '', '', 'Explore our services', '#/services', 1),
-  ('home', 'join-intro', 'Join the trust', 'Choose how you want to take part', 'Students, academic staff, graduates and supporters can all find a place in the SMSR community.', '', '', '', 1),
+  ('home', 'join-intro', 'Join the trust', 'Choose how you want to take part', 'Students, academic staff, graduates and supporters can all find a place in The SMSR community.', '', '', '', 1),
   ('home', 'join-student', '', 'Join as a student', 'Find guidance, scholarships, coaching, mock tests and career support built around your next step.', 'Student registration', 'Student registration', '#/membership?role=Student&mode=register', 2),
   ('home', 'join-faculty', '', 'Join as a faculty member', 'Contribute your experience through research, teaching, workshops, mentoring and our academic network.', 'Faculty registration', 'Faculty registration', '#/membership?role=Faculty&mode=register', 3),
-  ('home', 'gallery-intro', 'Gallery', 'A record of learning in motion', 'Explore the work, gatherings and people that make the SMSR community active.', '', '', '', 1),
+  ('home', 'gallery-intro', 'Gallery', 'A record of learning in motion', 'Explore the work, gatherings and people that make The SMSR community active.', '', '', '', 1),
   ('home', 'reviews-intro', 'Our community', 'People who have worked with us', 'Educators and professionals from colleges, universities and companies in India and abroad.', '', '', '', 1),
   ('services', 'services-intro', 'Our work', 'Services that open a path forward.', 'From publishing research to preparing for a first job, each service is run by the trust and open to learners and educators.', '', '', '', 1),
-  ('gallery', 'gallery-intro', 'Gallery', 'A record of learning in motion', 'Explore the work, gatherings and people that make the SMSR community active.', '', '', '', 1),
+  ('gallery', 'gallery-intro', 'Gallery', 'A record of learning in motion', 'Explore the work, gatherings and people that make The SMSR community active.', '', '', '', 1),
   ('reviews', 'reviews-intro', 'Our community', 'People who have worked with us', 'Educators and professionals from colleges, universities and companies in India and abroad.', '', '', '', 1),
-  ('about', 'history', '', 'HISTORY', 'KNOWLEDGE REVIEW started its journey on 8th August, 2008 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. Knowledge Review has disseminated educational light over 1,700 students. Many of them possessing highly intelligence, who were craving for educational dexterity but could not bear the tuition fees motivated us to form a KNOWLEDGE REVIEW, a public charitable trust.', 'Since the dawn of civilization, education has remained our alter ego. By and by, education has been the rudimentary and principal fulcrum for advances of our society. From the notched bones of early man to the educational advances brought about by settled agriculture --- the tale of education is an arduous and bewitching one. Given the crucial educational roles mentioned above, we will blaze the trail and bring about a revolutionary watershed in the arena of education.', '', '', 1),
+  ('about', 'history', '', 'HISTORY', 'THE SMSR started its journey on 8th August, 2018 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. The SMSR has disseminated educational light over 1,700 students. Many of them possessing highly intelligence, who were craving for educational dexterity but could not bear the tuition fees motivated us to form The SMSR, a public charitable trust.', 'Since the dawn of civilization, education has remained our alter ego. By and by, education has been the rudimentary and principal fulcrum for advances of our society. From the notched bones of early man to the educational advances brought about by settled agriculture --- the tale of education is an arduous and bewitching one. Given the crucial educational roles mentioned above, we will blaze the trail and bring about a revolutionary watershed in the arena of education.', '', '', 1),
   ('about', 'impact', '', '1,700+', 'students who have received educational light across the country', '', '', '', 2),
   ('about', 'mission', '', 'MISSION & VISION', 'Clarity of thought and pursuing assumptions is the prime motto of our educational vision. Access to exquisite education is every child’s right. If our various ways of thinking can be metamorphosed into educational thinking, myriad obstacles of our lives can be addressed. Our supreme goal is to impart education to the mass. It is our lofty objective to make people conscious of the pivotal role of education in everyday life.', 'Pupils, willing to grasp education irrespective of caste, creed, age, class, religion, will get access to our educational endeavor.', '', '', 3),
   ('donate', 'cause', '', 'Become part of the cause', 'Your contribution helps us provide scholarships, learning materials, coaching, mock tests, research support and educational opportunities.', 'We have 80G and 12A registration from the Income Tax Department. Donations may be made up to Rs. 2,000 by cash, cheque, DD or online transfer, and above Rs. 2,000 by cheque, DD or online transfer.', '', '', 1),
   ('donate', 'donation-panel', 'UPI ID', 'knowledgereview@icici', '', '', 'Donate online', 'https://forms.gle/yYs39ANV1ou3M1nR8', 2),
-  ('donate', 'refund', '', 'Refund policy', 'Refunds are generally not entertained. Please choose any paid service carefully; if SMSR is unable to provide a service, a refund may be considered under appropriate circumstances.', '', '', '', 3),
-  ('contact', 'phone', 'Phone number', '+91 8017555556', '', '', '', 'tel:+918017555556', 1),
-  ('contact', 'email', 'Email address', 'knowledgereview08@gmail.com', '', '', '', 'mailto:knowledgereview08@gmail.com', 2),
+  ('donate', 'refund', '', 'Refund policy', 'Refunds are generally not entertained. Please choose any paid service carefully; if The SMSR is unable to provide a service, a refund may be considered under appropriate circumstances.', '', '', '', 3),
+  ('contact', 'phone', 'Phone number', '+91 9674666666', '', '', '', 'tel:+919674666666', 1),
+  ('contact', 'email', 'Email address', 'thesmsr18@gmail.com', '', '', '', 'mailto:thesmsr18@gmail.com', 2),
   ('contact', 'address', 'Head office', '8/1/2 Dr. U.N. Brahmachari Street (Loudon Street), Kolkata 700017', '', '', '', '', 3),
-  ('terms', 'commitment', '', 'Our commitment', 'We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact the SMSR office if you need clarification about a policy.', 'These local pages are being prepared from the public information supplied by Knowledge Review and will be updated as the organisation provides final policy wording.', '', '', 1),
-  ('privacy', 'commitment', '', 'Our commitment', 'We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact the SMSR office if you need clarification about a policy.', 'These local pages are being prepared from the public information supplied by Knowledge Review and will be updated as the organisation provides final policy wording.', '', '', 1),
-  ('refund', 'commitment', '', 'Our commitment', 'We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact the SMSR office if you need clarification about a policy.', 'These local pages are being prepared from the public information supplied by Knowledge Review and will be updated as the organisation provides final policy wording.', '', '', 1)
+  ('terms', 'commitment', '', 'Our commitment', 'We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact The SMSR office if you need clarification about a policy.', 'These local pages are being prepared from the public information supplied by The SMSR and will be updated as the organisation provides final policy wording.', '', '', 1),
+  ('privacy', 'commitment', '', 'Our commitment', 'We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact The SMSR office if you need clarification about a policy.', 'These local pages are being prepared from the public information supplied by The SMSR and will be updated as the organisation provides final policy wording.', '', '', 1),
+  ('refund', 'commitment', '', 'Our commitment', 'We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact The SMSR office if you need clarification about a policy.', 'These local pages are being prepared from the public information supplied by The SMSR and will be updated as the organisation provides final policy wording.', '', '', 1)
 on conflict (page_slug, section_key) do nothing;
 
 insert into public.page_sections
@@ -519,7 +519,7 @@ values
   ('intelligence_test', 'section-3', 'A wider view of ability', 'The service is intended to help families understand a learner’s inborn abilities and preferred channels of learning beyond a single IQ score.', 3),
   ('merit_scholarship', 'section-1', 'Opportunity without the barrier', 'The scholarship service supports bright, motivated learners who need financial assistance to continue their education.', 1),
   ('merit_scholarship', 'section-2', 'What it can enable', 'Support may help students access tuition, learning materials, coaching and the confidence to pursue higher study.', 2),
-  ('merit_scholarship', 'section-3', 'A shared responsibility', 'Scholarships are part of SMSR’s wider purpose of making education more affordable and congenial for every learner.', 3),
+  ('merit_scholarship', 'section-3', 'A shared responsibility', 'Scholarships are part of The SMSR’s wider purpose of making education more affordable and congenial for every learner.', 3),
   ('coaching_institute', 'section-1', 'Courses for different goals', 'The institute supports students at different educational levels, including CBSE, ICSE, WBCHSE, WBJEE, JEE Main and JEE Advanced preparation.', 1),
   ('coaching_institute', 'section-2', 'More than lessons', 'Experienced teachers, study materials, interactive classes and regular assessments create a supportive learning environment.', 2),
   ('coaching_institute', 'section-3', 'Competitive examinations', 'The programme also includes preparation for NET, SET and GATE, alongside life skills such as problem-solving, communication and leadership.', 3),
@@ -528,7 +528,7 @@ values
   ('career-counseling', 'section-3', 'A clear next step', 'The aim is to reduce uncertainty and help each learner move toward a fulfilling path with realistic, useful guidance.', 3),
   ('teachers_bureau', 'section-1', 'For educators', 'The bureau is designed to help teachers find relevant opportunities and make their experience more visible to institutions.', 1),
   ('teachers_bureau', 'section-2', 'A stronger academic network', 'It brings educators, colleges and learners into closer contact around teaching, mentoring and development.', 2),
-  ('teachers_bureau', 'section-3', 'Keep opportunities moving', 'New openings and announcements can be shared through the SMSR notifications channel.', 3),
+  ('teachers_bureau', 'section-3', 'Keep opportunities moving', 'New openings and announcements can be shared through The SMSR notifications channel.', 3),
   ('mock_test', 'section-1', 'Practice with purpose', 'Mock tests help learners become familiar with timing, question formats and the pressure of completing an examination.', 1),
   ('mock_test', 'section-2', 'Learn from the result', 'Reviewing performance can reveal strengths, gaps and the topics that deserve focused revision.', 2),
   ('mock_test', 'section-3', 'For every stage', 'The service can support school, entrance and competitive exam preparation alongside coaching and research guidance.', 3),
@@ -539,12 +539,12 @@ on conflict (page_slug, section_key) do nothing;
 
 insert into public.site_settings (key, label, value)
 values
-  ('footer_eyebrow', 'Footer eyebrow', 'Contact SMSR'),
+  ('footer_eyebrow', 'Footer eyebrow', 'Contact The SMSR'),
   ('footer_title', 'Footer title', 'Let’s build access to learning together.'),
-  ('footer_phone', 'Footer phone', '+91 8017555556'),
-  ('footer_email', 'Footer email', 'knowledgereview08@gmail.com'),
+  ('footer_phone', 'Footer phone', '+91 9674666666'),
+  ('footer_email', 'Footer email', 'thesmsr18@gmail.com'),
   ('footer_address', 'Footer address', '8/1/2 Dr. U.N. Brahmachari Street (Loudon Street), Kolkata 700017'),
-  ('footer_copyright', 'Footer copyright', 'SMSR · Since 2008')
+  ('footer_copyright', 'Footer copyright', 'The SMSR · Since 2018')
 on conflict (key) do nothing;
 
 -- After creating a Supabase Auth user, promote that user from member to admin:

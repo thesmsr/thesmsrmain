@@ -5,7 +5,7 @@ const h = React.createElement;
 export default function Footer({ settings = [], session }) {
   const setting = (key, fallback) => settings.find(item => item.key === key)?.value || fallback;
   const explore = [
-    ["About SMSR", "#/about"],
+    ["About The SMSR", "#/about"],
     ["Gallery", "#/gallery"],
     ["Donation", "#/donate"],
     session?.user ? ["Dashboard", "#/dashboard"] : ["Membership", "#/membership"]
@@ -17,17 +17,17 @@ export default function Footer({ settings = [], session }) {
   ];
 
   const address = setting("footer_address", "8/1/2 Dr. U.N. Brahmachari Street (Loudon Street), Kolkata 700017");
-  const phone = setting("footer_phone", "+91 8017555556");
-  const email = setting("footer_email", "knowledgereview08@gmail.com");
+  const phone = setting("footer_phone", "+91 9674666666");
+  const email = setting("footer_email", "thesmsr18@gmail.com");
   const encodedAddress = encodeURIComponent(address.replace(/\(Loudon Street\)/i, "").trim());
   const mapEmbedUrl = `https://maps.google.com/maps?q=${encodedAddress}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
   const mapDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
 
   return h("footer", { id: "contact" },
     h("div", { className: "wrap footer-grid" },
-      // Column 1: Contact SMSR
+      // Column 1: Contact The SMSR
       h("div", { className: "footer-contact" },
-        h("p", { className: "eyebrow" }, setting("footer_eyebrow", "Contact SMSR")),
+        h("p", { className: "eyebrow" }, setting("footer_eyebrow", "Contact The SMSR")),
         h("h2", null, setting("footer_title", "Let’s build access to learning together.")),
         h("p", { className: "footer-contact-item" },
           h("a", { href: `tel:${phone.replace(/\s+/g, "")}` },
@@ -69,7 +69,7 @@ export default function Footer({ settings = [], session }) {
         h("div", { className: "footer-map-card" },
           h("div", { className: "footer-map-frame-wrap" },
             h("iframe", {
-              title: "SMSR Head Office Map",
+              title: "The SMSR Head Office Map",
               src: mapEmbedUrl,
               width: "100%",
               height: "170",
@@ -89,7 +89,7 @@ export default function Footer({ settings = [], session }) {
               href: mapDirectionsUrl,
               target: "_blank",
               rel: "noopener noreferrer",
-              "aria-label": "Open directions to SMSR in Google Maps"
+              "aria-label": "Open directions to The SMSR in Google Maps"
             },
               "Get directions",
               h("span", { style: { fontSize: "1.05em", marginLeft: "2px" } }, "↗")
@@ -100,7 +100,7 @@ export default function Footer({ settings = [], session }) {
 
       // Bottom Row: Copyright & Back to Top
       h("div", { className: "footer-bottom" },
-        h("span", null, setting("footer_copyright", "SMSR · Since 2008")),
+        h("span", null, setting("footer_copyright", "The SMSR · Since 2018")),
         session?.user ? null : h("a", { href: "#/home", className: "back-to-top" }, "Back to top ↑")
       )
     )

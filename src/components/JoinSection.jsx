@@ -36,7 +36,7 @@ export default function JoinSection({ sections, session }) {
 
   const headEyebrow = intro?.eyebrow || "Join the trust";
   const headTitle = intro?.title || "Choose how you want to take part";
-  const headBody = intro?.body || "Students, academic staff, graduates and supporters can all find a place in the SMSR community.";
+  const headBody = intro?.body || "Students, academic staff, graduates and supporters can all find a place in The SMSR community.";
 
   return h("section", { id: "join", className: "join-section" }, h("div", { className: "wrap" },
     h("div", { className: "head" },

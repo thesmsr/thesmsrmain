@@ -262,7 +262,7 @@ function AdminLogin({ onAuthenticated }) {
           "Secure Access"
         ),
         h("h1", null, "Admin Portal"),
-        h("p", null, "Sign in with an approved administrator account to manage SMSR content, services and members.")
+        h("p", null, "Sign in with an approved administrator account to manage The SMSR content, services and members.")
       ),
       h("button", { className: "admin-google-btn", type: "button", onClick: signInWithGoogle, disabled: busy },
         h(GoogleSvg, { size: 20 }),
@@ -958,7 +958,7 @@ function AdminNotificationsManager() {
       h("h2", null, "Notifications Page Text"),
       h("div", { style: { display: "grid", gap: "14px" } },
         h("label", null, "Eyebrow tag", h("input", { type: "text", value: header.eyebrow, placeholder: "e.g. Notifications", onChange: e => setHeader({ ...header, eyebrow: e.target.value }) })),
-        h("label", null, "Main Heading / Title", h("input", { type: "text", value: header.title, placeholder: "e.g. Updates from the SMSR community", onChange: e => setHeader({ ...header, title: e.target.value }) })),
+        h("label", null, "Main Heading / Title", h("input", { type: "text", value: header.title, placeholder: "e.g. Updates from The SMSR community", onChange: e => setHeader({ ...header, title: e.target.value }) })),
         h("label", null, "Introductory description", h("textarea", { rows: 2, value: header.body, placeholder: "e.g. Important announcements about programmes, registrations, scholarships...", onChange: e => setHeader({ ...header, body: e.target.value }) }))
       ),
       h("div", { className: "admin-editor-actions", style: { marginTop: "14px" } },
@@ -1430,7 +1430,7 @@ function AdminGalleryManager() {
       h("div", { style: { display: "grid", gap: "14px" } },
         h("label", null, "Eyebrow tag", h("input", { type: "text", value: intro.eyebrow, placeholder: "e.g. Gallery", onChange: e => setIntro({ ...intro, eyebrow: e.target.value }) })),
         h("label", null, "Main Heading / Title", h("input", { type: "text", value: intro.title, placeholder: "e.g. A record of learning in motion", onChange: e => setIntro({ ...intro, title: e.target.value }) })),
-        h("label", null, "Introductory description", h("textarea", { rows: 2, value: intro.body, placeholder: "e.g. Explore the work, gatherings and people that make the SMSR community active...", onChange: e => setIntro({ ...intro, body: e.target.value }) }))
+        h("label", null, "Introductory description", h("textarea", { rows: 2, value: intro.body, placeholder: "e.g. Explore the work, gatherings and people that make The SMSR community active...", onChange: e => setIntro({ ...intro, body: e.target.value }) }))
       ),
       h("div", { className: "admin-editor-actions", style: { marginTop: "14px" } },
         h("button", { className: "btn", type: "submit" }, "Save Gallery Header"),
@@ -1655,12 +1655,12 @@ function AdminMenuManager() {
 // Settings Manager
 function AdminSettingsManager() {
   const [form, setForm] = useState({
-    footer_eyebrow: "Contact SMSR",
+    footer_eyebrow: "Contact The SMSR",
     footer_title: "Let’s build access to learning together.",
-    footer_phone: "+91 8017555556",
-    footer_email: "knowledgereview08@gmail.com",
+    footer_phone: "+91 9674666666",
+    footer_email: "thesmsr18@gmail.com",
     footer_address: "8/1/2 Dr. U.N. Brahmachari Street (Loudon Street), Kolkata 700017",
-    footer_copyright: "SMSR · Since 2008",
+    footer_copyright: "The SMSR · Since 2018",
     site_logo: ""
   });
   const [status, setStatus] = useState("");
@@ -2084,7 +2084,7 @@ export default function AdminPage() {
         h("div", { className: "admin-header-title-box" },
           h("div", { className: "admin-header-badge" },
             h("span", { className: "admin-live-dot" }),
-            "SMSR Control Center"
+            "The SMSR Control Center"
           ),
           h("h1", null, "Admin Dashboard")
         ),

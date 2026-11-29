@@ -34,7 +34,7 @@ export function AdditionalSections({ sections, excluded = [] }) {
 }
 
 const defaultAboutHistory = [
-  "KNOWLEDGE REVIEW started its journey on 8th August, 2008 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. Knowledge Review has disseminated educational light over 1,700 students. Many of them possessing highly intelligence, who were craving for educational dexterity but could not bear the tuition fees motivated us to form a KNOWLEDGE REVIEW, a public charitable trust.",
+  "THE SMSR started its journey on 8th August, 2018 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. The SMSR has disseminated educational light over 1,700 students. Many of them possessing highly intelligence, who were craving for educational dexterity but could not bear the tuition fees motivated us to form The SMSR, a public charitable trust.",
   "Since the dawn of civilization, education has remained our alter ego. By and by, education has been the rudimentary and principal fulcrum for advances of our society. From the notched bones of early man to the educational advances brought about by settled agriculture --- the tale of education is an arduous and bewitching one. Given the crucial educational roles mentioned above, we will blaze the trail and bring about a revolutionary watershed in the arena of education."
 ];
 
@@ -107,13 +107,13 @@ function AboutPage({ content, sections }) {
     ? defaultAboutMission.pillars
     : (cmsMission.secondary_body ? [cmsMission.secondary_body] : defaultAboutMission.pillars);
 
-  const pageEyebrow = content?.eyebrow || "ABOUT KNOWLEDGE REVIEW";
+  const pageEyebrow = content?.eyebrow || "ABOUT THE SMSR";
   const pageTitle = (content?.title && content.title !== "Education is a right worth making accessible.")
     ? content.title
     : "Education is our alter ego and the rudimentary fulcrum of society.";
-  const pageIntroBody = (content?.body && !content.body.includes("Knowledge Review began its journey on 8 August 2008 with the purpose of promoting education at every level."))
+  const pageIntroBody = (content?.body && !content.body.includes("Knowledge Review began its journey on 8 August 2008") && !content.body.includes("The SMSR began its journey"))
     ? content.body
-    : "KNOWLEDGE REVIEW started its journey on 8th August, 2008 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. Knowledge Review has disseminated educational light over 1,700 students.";
+    : "THE SMSR started its journey on 8th August, 2018 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. The SMSR has disseminated educational light over 1,700 students.";
 
   return h("div", { className: "page-view" },
     h(PageIntro, { eyebrow: pageEyebrow, title: pageTitle }, pageIntroBody),
@@ -131,7 +131,7 @@ function AboutPage({ content, sections }) {
             h("span", null, "students who have received educational light across the country")
           ),
           h("div", { className: "stat-panel", style: { padding: "22px 28px" } },
-            h("strong", { style: { fontSize: "clamp(1.8rem, 3.6vw, 2.6rem)", color: "var(--accent)" } }, "8 Aug 2008"),
+            h("strong", { style: { fontSize: "clamp(1.8rem, 3.6vw, 2.6rem)", color: "var(--accent)" } }, "8 Aug 2018"),
             h("span", null, "started journey in Kolkata, West Bengal")
           ),
           h("div", { className: "stat-panel", style: { padding: "22px 28px" } },
@@ -183,10 +183,10 @@ function NotificationsPage({ items, content, sections }) {
   const notices = items === undefined ? [
     { title: "Membership registration", body: "Applications are open for students, faculty members, graduates and supporters of education." },
     { title: "Academic opportunities", body: "Check this page for new workshops, research guidance, publication and training announcements." },
-    { title: "Stay connected", body: "For clarification, contact the SMSR office using the details in the footer." }
+    { title: "Stay connected", body: "For clarification, contact The SMSR office using the details in the footer." }
   ] : items;
   return h("div", { className: "page-view" },
-    h(PageIntro, { eyebrow: content?.eyebrow || "Notifications", title: content?.title || "Updates from the SMSR community" }, content?.body || "Important announcements about programmes, registrations, scholarships, workshops and opportunities will appear here."),
+    h(PageIntro, { eyebrow: content?.eyebrow || "Notifications", title: content?.title || "Updates from The SMSR community" }, content?.body || "Important announcements about programmes, registrations, scholarships, workshops and opportunities will appear here."),
     h("section", { className: "page-section" }, h("div", { className: "wrap notice-list" }, notices.map((item, index) =>
       h("article", { className: "notice-item", key: item.id || item.title }, h("span", null, String(index + 1).padStart(2, "0")), h("div", null, h("h3", null, item.title), h("p", null, item.body)))
     ))),
@@ -219,7 +219,7 @@ function DonatePage({ content, sections }) {
         h("div", { className: "donate-mission-card" },
           h("h2", null, "Together We Can Make a Difference"),
           h("p", null,
-            "“KNOWLEDGE REVIEW” is a non-profit Public Charitable Trust situated in Kolkata. Main aim of the organization is to help impecunious talents. Myriad of geniuses who are devoid of proper infrastructure and opportunities to take higher education needs to be helped. Your little contribution can fortify their backbone and they can pursue their educational dreams. Our sole aim is to reach these talents with all probable assistance. Regarding this, your helping hands can be our strength. Together we can make a difference."
+            "“THE SMSR” is a non-profit Public Charitable Trust situated in Kolkata. Main aim of the organization is to help impecunious talents. Myriad of geniuses who are devoid of proper infrastructure and opportunities to take higher education needs to be helped. Your little contribution can fortify their backbone and they can pursue their educational dreams. Our sole aim is to reach these talents with all probable assistance. Regarding this, your helping hands can be our strength. Together we can make a difference."
           ),
           h("p", null,
             "We are endeavouring with utmost possible way to bring a drop of hope to the underprivileged thirsty merits who hold the potency to reach the apex of the educational experiments. You are awfully expected to add your blessings for these hapless budding geniuses with your valuable donations. They have fertile brain, they have strong volition, but they don't have firm economical backbone and that's why a lot of meritorious fellows are compelled to kill their educational dexterity reluctantly. Our combined essay can help them stand high and so high that they can feel ecstasy with their educational experiments and also bless others with this taste and that's how the betterment of the society is imperative."
@@ -258,10 +258,10 @@ function DonatePage({ content, sections }) {
           ),
 
           h("div", { className: "donate-bank-info" },
-            h("p", null, h("strong", null, "Merchant / Trust: "), "KNOWLEDGE REVIEW"),
+            h("p", null, h("strong", null, "Merchant / Trust: "), "THE SMSR"),
             h("p", null, h("strong", null, "UPI ID: "), "KNOWLEDGEREVIEW@icici"),
-            h("p", null, h("strong", null, "Helpline: "), "+91 8017555556"),
-            h("p", null, h("strong", null, "Email: "), "knowledgereview08@gmail.com")
+            h("p", null, h("strong", null, "Helpline: "), "+91 9674666666"),
+            h("p", null, h("strong", null, "Email: "), "thesmsr18@gmail.com")
           )
         ),
 
@@ -278,7 +278,7 @@ function DonatePage({ content, sections }) {
 
           h("div", { className: "qr-merchant-info" },
             h("span", { className: "qr-merchant-label" }, "Merchant Name"),
-            h("h3", { className: "qr-merchant-name" }, "KNOWLEDGE REVIEW"),
+            h("h3", { className: "qr-merchant-name" }, "THE SMSR"),
             h("div", { className: "qr-upi-pill" },
               h("span", { className: "qr-upi-label" }, "UPI ID:"),
               h("code", { className: "qr-upi-val" }, "KNOWLEDGEREVIEW@icici"),
@@ -295,7 +295,7 @@ function DonatePage({ content, sections }) {
           h("div", { className: "qr-code-frame" },
             h("img", {
               src: "/donation-qr.png",
-              alt: "KNOWLEDGE REVIEW ICICI Bank UPI QR Code",
+              alt: "THE SMSR ICICI Bank UPI QR Code",
               className: "qr-code-image"
             })
           ),
@@ -307,7 +307,7 @@ function DonatePage({ content, sections }) {
           h("div", { className: "qr-actions" },
             h("a", {
               className: "btn",
-              href: "upi://pay?pa=KNOWLEDGEREVIEW@icici&pn=KNOWLEDGE%20REVIEW&cu=INR",
+              href: "upi://pay?pa=KNOWLEDGEREVIEW@icici&pn=THE%20SMSR&cu=INR",
               style: { width: "100%", textAlign: "center" }
             }, "Pay via UPI App ↗")
           )
@@ -332,7 +332,7 @@ function DonatePage({ content, sections }) {
             ),
             h("li", null,
               h("span", { className: "refund-clause-num" }, "(iii)"),
-              h("p", null, "Be sure about choosing any paid service of KNOWLEDGEREVIEW as money will not be refunded in case of your changing decision in the middle of the service.")
+              h("p", null, "Be sure about choosing any paid service of THE SMSR as money will not be refunded in case of your changing decision in the middle of the service.")
             ),
             h("li", null,
               h("span", { className: "refund-clause-num" }, "(iv)"),
@@ -341,7 +341,7 @@ function DonatePage({ content, sections }) {
           ),
           h("p", { className: "refund-contact-note" },
             "For any queries regarding refund policy mail at ",
-            h("a", { href: "mailto:knowledgereview08@gmail.com", style: { color: "var(--accent)", fontWeight: 700 } }, "knowledgereview08@gmail.com")
+            h("a", { href: "mailto:thesmsr18@gmail.com", style: { color: "var(--accent)", fontWeight: 700 } }, "thesmsr18@gmail.com")
           )
         )
       )
@@ -359,8 +359,8 @@ function ContactPage({ content, sections }) {
   const [busy, setBusy] = useState(false);
 
   const defaultDetails = [
-    { section_key: "phone", eyebrow: "Phone number", title: "+91 8017555556", link_url: "tel:+918017555556" },
-    { section_key: "email", eyebrow: "Email address", title: "knowledgereview08@gmail.com", link_url: "mailto:knowledgereview08@gmail.com" },
+    { section_key: "phone", eyebrow: "Phone number", title: "+91 9674666666", link_url: "tel:+919674666666" },
+    { section_key: "email", eyebrow: "Email address", title: "thesmsr18@gmail.com", link_url: "mailto:thesmsr18@gmail.com" },
     { section_key: "address", eyebrow: "Head office", title: "8/1/2 Dr. U.N. Brahmachari Street (Loudon Street), Kolkata 700017" }
   ];
   const details = Array.isArray(sections) && sections.length ? sections : defaultDetails;
@@ -379,7 +379,7 @@ function ContactPage({ content, sections }) {
         message: form.message
       });
       if (error) throw error;
-      setStatus("Thank you! Your message has been sent to SMSR. Our team will get back to you shortly.");
+      setStatus("Thank you! Your message has been sent to The SMSR. Our team will get back to you shortly.");
       setForm({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (err) {
       setStatus(err.message || "Failed to submit. Please try again.");
@@ -403,7 +403,7 @@ function ContactPage({ content, sections }) {
     h("section", { className: "page-section page-section-tint" },
       h("div", { className: "wrap", style: { maxWidth: "760px" } },
         h("h2", { style: { marginBottom: "10px" } }, "Send us a message"),
-        h("p", { style: { color: "var(--muted)", marginBottom: "24px" } }, "Fill in the details below and an SMSR team member will connect with you."),
+        h("p", { style: { color: "var(--muted)", marginBottom: "24px" } }, "Fill in the details below and a The SMSR team member will connect with you."),
         h("form", { onSubmit: handleSubmit, style: { display: "grid", gap: "16px" } },
           h("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "14px" } },
             h("label", { style: { display: "grid", gap: "6px", fontWeight: "600", fontSize: "0.86rem" } }, "Your Name",
@@ -415,7 +415,7 @@ function ContactPage({ content, sections }) {
           ),
           h("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "14px" } },
             h("label", { style: { display: "grid", gap: "6px", fontWeight: "600", fontSize: "0.86rem" } }, "Contact Phone / WhatsApp",
-              h("input", { type: "tel", value: form.phone, placeholder: "+91 8017555556", onChange: e => setForm({ ...form, phone: e.target.value }), style: { padding: "11px 12px", border: "1px solid var(--line)", borderRadius: "9px", background: "var(--surface)", color: "var(--ink)" } })
+              h("input", { type: "tel", value: form.phone, placeholder: "+91 9674666666", onChange: e => setForm({ ...form, phone: e.target.value }), style: { padding: "11px 12px", border: "1px solid var(--line)", borderRadius: "9px", background: "var(--surface)", color: "var(--ink)" } })
             ),
             h("label", { style: { display: "grid", gap: "6px", fontWeight: "600", fontSize: "0.86rem" } }, "Subject",
               h("input", { type: "text", value: form.subject, placeholder: "Inquiry topic", onChange: e => setForm({ ...form, subject: e.target.value }), style: { padding: "11px 12px", border: "1px solid var(--line)", borderRadius: "9px", background: "var(--surface)", color: "var(--ink)" } })
@@ -505,8 +505,8 @@ function LoginPage({ session }) {
   const options = [
     ["01", "Student", "Access student services, applications and learning support."],
     ["02", "Faculty", "Manage faculty participation, research and academic programmes."],
-    ["03", "Member", "Access your SMSR membership and community information."],
-    ["04", "Admin", "Use the administration portal for authorised SMSR staff."]
+    ["03", "Member", "Access your The SMSR membership and community information."],
+    ["04", "Admin", "Use the administration portal for authorised The SMSR staff."]
   ];
   const selectedOption = options.find(option => option[1] === selected);
   const resetSelection = () => {
@@ -637,7 +637,7 @@ function LoginPage({ session }) {
     h("div", { className: "page-intro" },
       h("p", { className: "eyebrow" }, registering ? "Member registration" : "Secure access"),
       h("h1", null, registering ? (selected ? `${selected} Registration` : "Member Registration") : (selected ? `${selected} Portal` : "Choose your login")),
-      h("p", null, registering ? "Complete your application below to become an official registered member of SMSR." : "Select the portal that matches your role in the SMSR community.")
+      h("p", null, registering ? "Complete your application below to become an official registered member of The SMSR." : "Select the portal that matches your role in The SMSR community.")
     ),
     h("section", { className: "page-section" }, h("div", { className: "wrap" },
       h("div", { className: "login-shell" + (selected ? " has-selection" : " choose-mode") },
@@ -733,7 +733,7 @@ function RegistrationForm({ category, onBack }) {
     setSubmittedCopy("");
     const id = typeof crypto?.randomUUID === "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const registrationCopy = [
-      "SMSR membership registration",
+      "The SMSR membership registration",
       `Registration ID: ${id}`,
       `Category: ${category}`,
       ...registrationFields.map(([key, label]) => `${label}: ${form[key] || ""}`)
@@ -820,7 +820,7 @@ function RegistrationForm({ category, onBack }) {
   return h("form", { className: "login-selected registration-form", onSubmit: submit },
     h("p", { className: "eyebrow" }, `Registration / ${category} membership`),
     h("h2", null, `${category} Membership Form`),
-    h("p", { className: "registration-intro" }, "To, The Chairman, KNOWLEDGE REVIEW, 8/1/2 Dr. U.N. Brahmachari Street, Kolkata-700017. I am seeking to be a Life Member of KNOWLEDGE REVIEW and agree to follow the rules and regulations of the organization."),
+    h("p", { className: "registration-intro" }, "To, The Chairman, THE SMSR, 8/1/2 Dr. U.N. Brahmachari Street, Kolkata-700017. I am seeking to be a Life Member of THE SMSR and agree to follow the rules and regulations of the organization."),
     h("div", { className: "registration-grid" }, registrationFields.map(renderField)),
     h("label", null, "Highest Qualification (Enclose Photocopy)", h("input", { type: "file", required: true, accept: "application/pdf,image/*", onChange: event => chooseFile("qualification", event) }), files.qualification && h("small", null, files.qualification.name)),
     h("label", null, "Signature of the Candidate", h("input", { type: "file", required: true, accept: "image/*", onChange: event => chooseFile("signature", event) }), files.signature && h("small", null, files.signature.name)),
@@ -915,20 +915,20 @@ function AccountPage({ cms = {}, session: appSession }) {
     Faculty: {
       eyebrow: "Faculty dashboard",
       title: "Your academic workspace",
-      intro: "Keep track of faculty programmes, research guidance and SMSR opportunities.",
+      intro: "Keep track of faculty programmes, research guidance and The SMSR opportunities.",
       cards: [
         ["Faculty programmes", "Explore faculty development and training services.", "#/services"],
-        ["Research updates", "Read the latest SMSR announcements and academic opportunities.", "#/notifications"],
+        ["Research updates", "Read the latest The SMSR announcements and academic opportunities.", "#/notifications"],
         application ? ["Your registration", `Registration ${application.status}.`, "#/membership"] : ["Your registration", "Registration linked to your account.", "#/membership"]
       ]
     },
     Member: {
       eyebrow: "Member dashboard",
-      title: "Your SMSR membership",
-      intro: "View your profile, membership registration and the latest SMSR community information.",
+      title: "Your The SMSR membership",
+      intro: "View your profile, membership registration and the latest The SMSR community information.",
       cards: [
         application ? ["Membership", `Registration ${application.status}.`, "#/membership"] : ["Membership", "Registration linked to your account.", "#/membership"],
-        ["Community news", "See the latest SMSR news, notices and opportunities.", "#/notifications"],
+        ["Community news", "See the latest The SMSR news, notices and opportunities.", "#/notifications"],
         ["Services", "Browse the services and programmes available to members.", "#/services"]
       ]
     }
@@ -938,7 +938,7 @@ function AccountPage({ cms = {}, session: appSession }) {
   const dashboardSlug = `${(profile?.category || "Member").toLowerCase()}-dashboard`;
   const configuredCards = cms.pageSections?.filter(section => section.page_slug === dashboardSlug) || [];
   let dashboardCards = configuredCards.length
-    ? configuredCards.map(section => [section.title || "SMSR information", section.body || "", section.link_url || "#/services"])
+    ? configuredCards.map(section => [section.title || "The SMSR information", section.body || "", section.link_url || "#/services"])
     : (application ? dashboard.cards : dashboard.cards.filter(card => !(card[0] && card[0].toLowerCase().includes("registration") && card[1] && card[1].toLowerCase().includes("complete"))));
   if (isAdmin) {
     dashboardCards = [
@@ -956,7 +956,7 @@ function AccountPage({ cms = {}, session: appSession }) {
   }
   if (isRevoked) {
     return h("div", { className: "page-view account-page" },
-      h(PageIntro, { eyebrow: "Account access", title: "Access unavailable" }, "Your account access has been revoked. Please contact SMSR administration for assistance."),
+      h(PageIntro, { eyebrow: "Account access", title: "Access unavailable" }, "Your account access has been revoked. Please contact The SMSR administration for assistance."),
       h("div", { className: "wrap account-actions" }, h("button", { className: "btn", type: "button", onClick: signOut }, "Sign out"))
     );
   }
@@ -1024,8 +1024,8 @@ function AccountPage({ cms = {}, session: appSession }) {
 
 function RefundPolicyPage() {
   return h("div", { className: "page-view policy-page" },
-    h(PageIntro, { eyebrow: "SMSR Policy", title: "Refund Policy" },
-      "Official terms and conditions regarding donations and educational services of KNOWLEDGE REVIEW."
+    h(PageIntro, { eyebrow: "The SMSR Policy", title: "Refund Policy" },
+      "Official terms and conditions regarding donations and educational services of THE SMSR."
     ),
     h("section", { className: "page-section" },
       h("div", { className: "wrap policy-copy" },
@@ -1042,7 +1042,7 @@ function RefundPolicyPage() {
             ),
             h("li", null,
               h("span", { className: "refund-clause-num" }, "(iii)"),
-              h("p", null, "Be sure about choosing any paid service of KNOWLEDGEREVIEW as money will not be refunded in case of your changing decision in the middle of the service.")
+              h("p", null, "Be sure about choosing any paid service of THE SMSR as money will not be refunded in case of your changing decision in the middle of the service.")
             ),
             h("li", null,
               h("span", { className: "refund-clause-num" }, "(iv)"),
@@ -1051,7 +1051,7 @@ function RefundPolicyPage() {
           ),
           h("p", { className: "refund-contact-note" },
             "For any queries regarding refund policy mail at ",
-            h("a", { href: "mailto:knowledgereview08@gmail.com", style: { color: "var(--accent)", fontWeight: 700 } }, "knowledgereview08@gmail.com")
+            h("a", { href: "mailto:thesmsr18@gmail.com", style: { color: "var(--accent)", fontWeight: 700 } }, "thesmsr18@gmail.com")
           )
         )
       )
@@ -1066,11 +1066,11 @@ function RefundPolicyPage() {
 function PolicyPage({ content, sections, fallbackTitle, fallbackBody }) {
   const commitment = sections?.find(section => section.section_key === "commitment") || (sections === undefined ? {
     title: "Our commitment",
-    body: "We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact the SMSR office if you need clarification about a policy.",
-    secondary_body: "These local pages are being prepared from the public information supplied by Knowledge Review and will be updated as the organisation provides final policy wording."
+    body: "We aim to communicate clearly, handle information responsibly and provide educational services with care. Please contact The SMSR office if you need clarification about a policy.",
+    secondary_body: "These local pages are being prepared from the public information supplied by The SMSR and will be updated as the organisation provides final policy wording."
   } : null);
   return h("div", { className: "page-view" },
-    h(PageIntro, { eyebrow: content?.eyebrow || "SMSR policy", title: content?.title || fallbackTitle }, content?.body || fallbackBody),
+    h(PageIntro, { eyebrow: content?.eyebrow || "The SMSR policy", title: content?.title || fallbackTitle }, content?.body || fallbackBody),
     commitment && h("section", { className: "page-section" }, h("div", { className: "wrap policy-copy" },
       h("h2", null, commitment.title),
       h("p", null, commitment.body),
@@ -1112,7 +1112,7 @@ export default function LocalPage({ page, cms = {}, session }) {
   if (page === "account" || page === "dashboard") return h(AccountPage, { cms, session });
   if (page === "donate") return h(DonatePage, { content: cms.pages?.find(pageItem => pageItem.slug === "donate"), sections: sectionsFor("donate") });
   if (page === "contact") return h(ContactPage, { content: cms.pages?.find(pageItem => pageItem.slug === "contact"), sections: sectionsFor("contact") });
-  if (page === "terms") return h(PolicyPage, { content: cms.pages?.find(pageItem => pageItem.slug === "terms"), sections: sectionsFor("terms"), fallbackTitle: "Terms & conditions", fallbackBody: "Please review the terms that apply to SMSR programmes and services." });
+  if (page === "terms") return h(PolicyPage, { content: cms.pages?.find(pageItem => pageItem.slug === "terms"), sections: sectionsFor("terms"), fallbackTitle: "Terms & conditions", fallbackBody: "Please review the terms that apply to The SMSR programmes and services." });
   if (page === "privacy") return h(PolicyPage, { content: cms.pages?.find(pageItem => pageItem.slug === "privacy"), sections: sectionsFor("privacy"), fallbackTitle: "Privacy policy", fallbackBody: "We respect the information shared by students, educators, members and supporters." });
   if (page === "refund") return h(RefundPolicyPage);
   return null;

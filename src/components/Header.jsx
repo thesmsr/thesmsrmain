@@ -78,7 +78,7 @@ export default function Header({ open, setOpen, activeSection, onSelectSection, 
     h("a", {
       className: "logo",
       href: "#/home",
-      "aria-label": "SMSR home",
+      "aria-label": "The SMSR home",
       onClick: () => {
         setOpen(false);
         if (onSelectSection) onSelectSection("#home");
