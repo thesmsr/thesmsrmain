@@ -421,7 +421,7 @@ on conflict (slug) do update set
 
 insert into public.site_content (slug, title, eyebrow, body)
 values
-  ('home', 'Education should not depend on who can pay for it.', 'A public charitable trust', 'Since 2018, THE SMSR has supported students, teachers and researchers.'),
+  ('home', 'The Society started its journey with the conspicuous purpose of promoting education', 'A public charitable organization', 'Since 2018, THE SMSR has supported students, teachers and researchers.'),
   ('about', 'Education is our alter ego and the rudimentary fulcrum of society.', 'ABOUT THE SMSR', 'THE SMSR started its journey on 8th August, 2018 in Kolkata with the conspicuous purpose of promoting education at all levels in the country. THE SMSR has disseminated educational light over 1,700 students.'),
   ('services', 'Services that open a path forward.', 'Our work', 'From publishing research to preparing for a first job, each service is run by the trust and open to learners and educators.'),
   ('notifications', 'Updates from THE SMSR community', 'Notifications', 'Important announcements about programmes, registrations, scholarships, workshops and opportunities will appear here.'),

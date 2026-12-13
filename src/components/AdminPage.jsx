@@ -542,7 +542,7 @@ function AdminPageManager({ pageSlug, pageTitle, isContact }) {
       h("p", { className: "eyebrow" }, "Page Intro & Header"),
       h("h2", null, pageTitle),
       h("div", { style: { display: "grid", gap: "14px" } },
-        h("label", null, "Eyebrow tag", h("input", { type: "text", value: header.eyebrow, placeholder: "e.g. A public charitable trust", onChange: e => setHeader({ ...header, eyebrow: e.target.value }) })),
+        h("label", null, "Eyebrow tag", h("input", { type: "text", value: header.eyebrow, placeholder: "e.g. A public charitable Organization", onChange: e => setHeader({ ...header, eyebrow: e.target.value }) })),
         h("label", null, "Main Heading / Title", h("input", { type: "text", required: true, value: header.title, placeholder: "Main heading", onChange: e => setHeader({ ...header, title: e.target.value }) })),
         h("label", null, "Introductory text", h("textarea", { value: header.body, rows: 3, placeholder: "Description", onChange: e => setHeader({ ...header, body: e.target.value }) })),
         h("div", null,
@@ -1670,7 +1670,7 @@ function AdminMenuManager() {
 // Settings Manager
 function AdminSettingsManager() {
   const [form, setForm] = useState({
-    footer_eyebrow: "Contact THE SMSR",
+    footer_eyebrow: "Contact Us",
     footer_title: "Let’s build access to learning together.",
     footer_phone: "+91 9674666666",
     footer_email: "thesmsr18@gmail.com",

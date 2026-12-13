@@ -20,9 +20,9 @@ export default function ServicesSection({ items, section }) {
 
   return h("section", { id: "services", className: "services-section" }, h("div", { className: "wrap" },
     h("div", { className: "head" },
-      h("p", { className: "eyebrow" }, section?.eyebrow || "The society is engaged to render"),
-      h("h2", null, section?.title || "Services"),
-      h("p", null, section?.body || "From publishing your research to preparing for your first job, each service is run by the trust and open to learners and educators.")
+      h("p", { className: "eyebrow" }, "The society is engaged to render"),
+      h("h2", null, "Services"),
+      h("p", null, "Driving excellence through Knowledge, innovation and impowerment"),
     ),
     h("div", { className: "services-grid" }, serviceItems.map((service, index) => h(Card, {
       key: service[0] || index,

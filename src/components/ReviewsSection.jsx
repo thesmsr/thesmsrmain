@@ -33,9 +33,9 @@ export default function ReviewsSection({ items, section }) {
   const next = () => setIndex(current => (current + 1) % reviewData.length);
 
   return h("section", { id: "reviews", className: "reviews-section" }, h("div", { className: "wrap" },
-    h("div", { className: "head" }, h("p", { className: "eyebrow" }, section?.eyebrow || "Our community"), h("h2", null, section?.title || "People who have worked with us"),
-      h("p", null, section?.body || "Educators and professionals from colleges, universities and companies in India and abroad.")),
-    active && h("div", { className: "review-carousel", onFocus: () => setPaused(true), onBlur: () => setPaused(false) },
+    h("div", { className: "head" }, h("p", { className: "eyebrow" }, " OUR DIVERSE"), h("h2", null, "Service Users"),
+      h("p", null, "Diverse minds, united by knowledge.")),
+    active && h("div", { className: "review-carousel", onFocus: () => setPaused(true), onBlur: () => setPaused(false), onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false) },
       h("article", { className: "review-slide", key: active[0], "aria-live": "polite" },
         h("div", { className: "review-person" },
           h("div", { className: "review-portrait" },

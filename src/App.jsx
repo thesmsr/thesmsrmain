@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef } from "react";
 import Header from "./components/Header";
 import HomeSection from "./components/HomeSection";
 import ServicesSection from "./components/ServicesSection";
-import JoinSection from "./components/JoinSection";
 import GallerySection from "./components/GallerySection";
 import ReviewsSection from "./components/ReviewsSection";
 import Footer from "./components/Footer";
@@ -304,7 +303,6 @@ export default function App() {
     page === "admin" ? h("main", null, h(AdminPage)) : page === "home" ? h("main", null,
       h(HomeSection, { content: pageContent("home"), sections: homeSections, session }),
       h(ServicesSection, { items: cms.services, section: homeSections?.find(section => section.section_key === "services-intro") }),
-      h(JoinSection, { sections: homeSections || undefined, session }),
       h(GallerySection, { items: cms.gallery, section: homeSections?.find(section => section.section_key === "gallery-intro") }),
       h(ReviewsSection, { items: cms.reviews, section: homeSections?.find(section => section.section_key === "reviews-intro") }),
       h(AdditionalSections, { sections: homeSections, excluded: ["hero-primary", "hero-secondary", "services-intro", "join-intro", "join-student", "join-faculty", "gallery-intro", "reviews-intro"] })

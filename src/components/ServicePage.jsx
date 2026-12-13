@@ -43,7 +43,7 @@ const upcomingDetails = {
     desc: "Upcoming schedule for academic seminars, global webinars, faculty development programmes, and student symposiums will be updated shortly."
   },
   "gatepass": {
-    title: "GATEpass Academy",
+    title: "Mathematics Study Hub",
     tagline: "Gateway access to academic resources, exams and institutional opportunities.",
     desc: "The GATEpass academic assessment and resource access system is launching soon. Registration details will be available on this portal."
   },

@@ -40,8 +40,8 @@ export default function Header({ open, setOpen, activeSection, onSelectSection, 
     { href: "#/about", label: "About" },
     { href: "#/services", label: "Services" },
     { href: "#/notifications", label: "Notifications" },
-    { href: "#/reviews", label: "Reviews" },
     { href: "#/gallery", label: "Gallery" },
+    { href: "#/reviews", label: "Reviews" },
     { href: "#/contact", label: "Contact" }
   ];
 

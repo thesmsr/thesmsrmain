@@ -27,7 +27,9 @@ const legacySeedTitles = new Set([
   "training and placement",
   "career counselling",
   "career counseling",
-  "fdp, seminar, webinar & workshop"
+  "fdp, seminar, webinar & workshop",
+  "gatepass academy",
+  "iq test"
 ]);
 
 export function mergeServices(dbServices = []) {

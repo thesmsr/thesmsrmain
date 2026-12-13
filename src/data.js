@@ -63,7 +63,7 @@ export const canonicalServices = [
   },
   {
     slug: "gatepass",
-    title: "GATEpass Academy",
+    title: "Mathematics Study Hub",
     summary: "Gateway access to academic resources, exams and institutional opportunities.",
     sort_order: 11
   },
@@ -75,7 +75,7 @@ export const canonicalServices = [
   },
   {
     slug: "intelligence_test",
-    title: "IQ Test",
+    title: "IQ & EQ Test",
     summary: "Brain Fingerprinting Analysis (BFA) and Dermatoglyphics Multiple Intelligence Test (DMIT).",
     sort_order: 13
   },

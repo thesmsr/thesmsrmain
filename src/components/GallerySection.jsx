@@ -14,9 +14,9 @@ export default function GallerySection({ items, section }) {
   return h("section", { id: "gallery", className: "gallery-section" },
     h("div", { className: "wrap" },
       h("div", { className: "head" },
-        h("p", { className: "eyebrow" }, section?.eyebrow || "Gallery"),
-        h("h2", null, section?.title || "A record of learning in motion"),
-        h("p", null, section?.body || "Explore the work, gatherings and people that make THE SMSR community active.")
+        h("p", { className: "eyebrow" }, "Get a glimpse of"),
+        h("h2", null, " Gallery"),
+        h("p", null, " Explore our organisation through photographs"),
       ),
       h("div", { className: "gallery-grid" },
         albums.map((album, index) => {
