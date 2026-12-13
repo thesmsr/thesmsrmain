@@ -39,7 +39,7 @@ nav{display:flex;gap:clamp(4px,0.55vw,8px);align-items:center}
 .home-section{padding:0;min-height:calc(100svh - 68px);min-height:calc(100dvh - 68px);display:flex;flex-direction:column;justify-content:center}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;padding:clamp(24px,4vh,44px) 0;width:100%}
 .copy{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.copy h1{font-size:clamp(2.4rem,5.2vw,4.3rem);line-height:1.03;font-weight:700;max-width:14ch;text-align:justify;text-justify:inter-word}
+.copy h1{font-size:clamp(2.4rem,5.2vw,4.3rem);line-height:1.03;font-weight:700;max-width:14ch}
 .copy p{color:var(--muted);max-width:46ch;margin:22px 0 30px;font-size:1.15rem}
 .eyebrow{margin:0 0 14px;color:var(--accent);font:600 .75rem/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .row{display:flex;flex-wrap:wrap;gap:12px}
@@ -936,16 +936,16 @@ footer{border-top:1px solid #263A5C;background:#0D1B3D;padding:34px 0 26px;color
 .footer-contact-item a:hover{color:#FFFFFF}
 .footer-item-icon{flex-shrink:0;font-size:1rem}
 
-.footer-col h3,.footer-map-col h3{font-size:1rem;color:#DCE5FF;margin-bottom:10px;font-weight:700;letter-spacing:-.01em}
-footer p,footer li{margin:0 0 7px;font-size:.93rem}
+.footer-contact h3,.footer-col h3,.footer-map-col h3{font-size:1rem;line-height:1.2;color:#DCE5FF;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+footer p,footer li{margin:0 0 8px;font-size:.93rem;line-height:1.45}
 footer ul{list-style:none;margin:0;padding:0}
 footer a{color:#CBD5E1;text-decoration:none;transition:color .2s ease}
 footer a:hover{color:#FFFFFF}
 
 /* Footer Map Card */
-.footer-map-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;box-shadow:0 12px 32px -12px rgba(0,0,0,.5);transition:border-color .2s ease,box-shadow .2s ease}
+.footer-map-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px;box-shadow:0 12px 32px -12px rgba(0,0,0,.5);transition:border-color .2s ease,box-shadow .2s ease}
 .footer-map-card:hover{border-color:rgba(255,255,255,.24);box-shadow:0 16px 40px -10px rgba(0,0,0,.65)}
-.footer-map-frame-wrap{position:relative;width:100%;height:155px;border-radius:10px;overflow:hidden;background:#091226}
+.footer-map-frame-wrap{position:relative;width:100%;height:112px;border-radius:10px;overflow:hidden;background:#091226}
 .footer-map-frame-wrap iframe{width:100%;height:100%;border:0;display:block;filter:contrast(1.05) saturate(1.1)}
 .footer-map-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px 2px}
 .footer-map-loc{display:inline-flex;align-items:center;gap:6px;color:#E2E8F0;font-size:.84rem;font-weight:600}

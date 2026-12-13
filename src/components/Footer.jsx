@@ -23,19 +23,40 @@ export default function Footer({ settings = [], session }) {
   const mapEmbedUrl = `https://maps.google.com/maps?q=${encodedAddress}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
   const mapDirectionsUrl = "https://maps.app.goo.gl/9kfBPbc6bbkZS8L97";
 
-  const socialIcons = {
-    facebook: "M12 2.04c-5.52 0-10 4.48-10 10.02 0 4.99 3.66 9.17 8.44 9.9v-7.02H8.06V12.05H6.04v-2.47h2.02V8.87c0-2.54 1.58-3.9 3.87-3.9 1.09 0 2.16.07 2.43.15v2.12h3.04l-2.35 2.62H9.25v2.63h4.58v3.28h-4.58V24c6.78-.77 12-5.64 12-11.95z",
-    instagram: "M12 0c-6.62 0-12 5.38-12 12s5.38 12 12 12 12-5.38 12-12S18.62 0 12 0zm0 2c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z",
-    youtube: "M23.498 6.247c-1.798-2.09-4.766-3.076-8.243-2.052C11.248 4.79 6.002 5.248 2.498 6.69c-2.682 1.113-3.79 3.352-2.956 6.194.793 2.695 4.005 4.742 7.952 5.082 3.116.266 6.32-.234 9.06-2.196 3.026-2.177 3.816-5.565 2.34-7.888-.46-.717-.92-1.435-1.396-2.145zM8.834 10.493l2.552 1.432v-5.68l-2.552 1.432z",
-    linkedin: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.75v20.491C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.242V1.754C24 .774 23.2 0 22.222 0z",
-    twitter: "M23.954 4.569c-.885.389-1.83.654-2.825.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.097-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.761 1.579 7.9-.458-1.126-.78-2.4-.78-3.79 0-.907.184-1.76.498-2.558-1.07-.19-2.107-.336-3.086-.336-2.589 0-4.803 1.94-4.803 4.137 0 .284.033.564.096.842-3.355-.55-6.623-1.72-8.566-3.413-.527 1.002-.176 2.144.538 2.866-.155-.044-.306-.078-.465-.078-.116 0-.228.014-.34.037 1.297 2.034 4.283 3.366 6.945 3.432-3.607 2.38-8.127 1.843-10.497-.554-.474 2.627.878 5.102 2.537c-2.676-.245-5.205-1.3-6.934-2.634 1.09 3.41 4.36 5.843 8.064 5.912-3.816 2.977-8.584 2.52-11.951-.478 4.019 1.646 8.786 2.618 13.826 2.326-.985-1.532-1.57-3.349-1.57-5.326 0-.918.128-1.838.338-2.745 2.403 2.418 5.794 3.998 9.635 3.998 11.578 0 17.923-9.894 17.923-18.494 0-.282-.006-.562-.014-.843.957-1.154 1.832-2.362 2.604-3.65z"
+  const renderSocialIcon = name => {
+    const props = { viewBox: "0 0 24 24", width: 18, height: 18, style: { display: "block" } };
+    if (name === "facebook") {
+      return h("svg", { ...props, fill: "currentColor" },
+        h("path", { d: "M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.28-1.73 1.76-1.73z" })
+      );
+    }
+    if (name === "instagram") {
+      return h("svg", { ...props, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" },
+        h("rect", { x: 2, y: 2, width: 20, height: 20, rx: 5, ry: 5 }),
+        h("circle", { cx: 12, cy: 12, r: 4 }),
+        h("circle", { cx: 17.5, cy: 6.5, r: 1, fill: "currentColor", stroke: "none" })
+      );
+    }
+    if (name === "youtube") {
+      return h("svg", { ...props, fill: "currentColor" },
+        h("path", { d: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" })
+      );
+    }
+    if (name === "linkedin") {
+      return h("svg", { ...props, fill: "currentColor" },
+        h("path", { d: "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" })
+      );
+    }
+    return h("svg", { ...props, fill: "currentColor" },
+      h("path", { d: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" })
+    );
   };
 
   return h("footer", { id: "contact" },
     h("div", { className: "wrap footer-grid" },
       // Column 1: Contact
       h("div", { className: "footer-contact" },
-        h("p", { className: "eyebrow" }, "Contact"),
+        h("h3", null, "Contact"),
         h("p", { className: "footer-contact-item" },
           h("a", { href: `tel:${phone.replace(/\s+/g, "")}` },
             h("span", { className: "footer-item-icon" }, "📞"),
@@ -79,7 +100,7 @@ export default function Footer({ settings = [], session }) {
               title: "THE SMSR Head Office Map",
               src: mapEmbedUrl,
               width: "100%",
-              height: "155",
+              height: "112",
               style: { border: 0 },
               allowFullScreen: false,
               loading: "lazy",
@@ -109,31 +130,11 @@ export default function Footer({ settings = [], session }) {
       h("div", { className: "footer-bottom" },
         h("span", null, "Copyright © " + new Date().getFullYear() + " - All Rights Reserved - THE SOCIETY OF MATHEMATICAL SCIENCES AND RESEARCH"),
         h("div", { className: "footer-socials" },
-          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "Facebook" },
-            h("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "currentColor", style: { display: "block" } },
-              h("path", { d: socialIcons.facebook })
-            )
-          ),
-          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "Instagram" },
-            h("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "currentColor", style: { display: "block" } },
-              h("path", { d: socialIcons.instagram })
-            )
-          ),
-          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "YouTube" },
-            h("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "currentColor", style: { display: "block" } },
-              h("path", { d: socialIcons.youtube })
-            )
-          ),
-          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "LinkedIn" },
-            h("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "currentColor", style: { display: "block" } },
-              h("path", { d: socialIcons.linkedin })
-            )
-          ),
-          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "Twitter" },
-            h("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "currentColor", style: { display: "block" } },
-              h("path", { d: socialIcons.twitter })
-            )
-          ),
+          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "Facebook" }, renderSocialIcon("facebook")),
+          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "Instagram" }, renderSocialIcon("instagram")),
+          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "YouTube" }, renderSocialIcon("youtube")),
+          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "LinkedIn" }, renderSocialIcon("linkedin")),
+          h("a", { href: "#", target: "_blank", rel: "noopener noreferrer", "aria-label": "Twitter" }, renderSocialIcon("twitter"))
         ),
         session?.user ? null : h("a", { href: "#/home", className: "back-to-top" }, "Back to top ↑")
       )
