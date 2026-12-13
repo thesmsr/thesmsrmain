@@ -39,7 +39,7 @@ nav{display:flex;gap:clamp(4px,0.55vw,8px);align-items:center}
 .home-section{padding:0;min-height:calc(100svh - 68px);min-height:calc(100dvh - 68px);display:flex;flex-direction:column;justify-content:center}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;padding:clamp(24px,4vh,44px) 0;width:100%}
 .copy{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.copy h1{font-size:clamp(2.4rem,5.2vw,4.3rem);line-height:1.03;font-weight:700;max-width:14ch}
+.copy h1{font-size:clamp(2.4rem,5.2vw,4.3rem);line-height:1.03;font-weight:700;max-width:14ch;text-align:justify;text-justify:inter-word}
 .copy p{color:var(--muted);max-width:46ch;margin:22px 0 30px;font-size:1.15rem}
 .eyebrow{margin:0 0 14px;color:var(--accent);font:600 .75rem/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .row{display:flex;flex-wrap:wrap;gap:12px}
